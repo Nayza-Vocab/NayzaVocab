@@ -6,10 +6,11 @@ list(APPEND FLUTTER_PLUGIN_LIST
   app_links
   audioplayers_windows
   firebase_core
+  firebase_remote_config
   flutter_timezone
   flutter_tts
-  share_plus
   url_launcher_windows
+  share_plus
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

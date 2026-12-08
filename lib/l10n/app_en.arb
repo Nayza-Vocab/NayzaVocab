@@ -161,7 +161,7 @@
   "englishLang": "English",
   "arabicLang": "Arabic",
   "russianLang": "Russian",
-  "uzbekLang": "Uzbek (TTS off)",
+  "uzbekLang": "Uzbek",
   "germanLang": "German",
   "koreanLang": "Korean",
   "wordPlaceholder": "Word",
@@ -233,7 +233,7 @@
   "communityAndUpdates": "COMMUNITY & UPDATES",
   "telegramChannel": "Telegram Channel",
   "telegramSubtitle": "Join for tips, updates and resources",
-  "checkForUpdates": "Check for Updates",
+  "checkForUpdates": "Check for updates",
   "checkForUpdatesSubtitle": "Get the latest version of Nayza Vocab",
   "onboardingPage4Title": "How it works?",
   "onboardingPage4Subtitle": "Master words through systematic repetition. Hard words come back more often until you know them by heart.",
@@ -309,8 +309,6 @@
   "rankAdvanced": "⚔️ Advanced Fighter",
   "rankCommander": "🔱 Nayza Commander",
   "rankWordMaster": "👑 Vocabulary Master",
-  "uzbekLang": "Uzbek",
-  "checkForUpdates": "Check for updates",
   "latestVersionInstalled": "You have the latest version installed",
   "updateAvailable": "Update available",
   "updateNow": "Update now",
@@ -321,5 +319,7 @@
   "audioSpeed": "Audio Speed",
   "speedSlow": "Slow (0.75x)",
   "speedNormal": "Normal (1.0x)",
-  "speedFast": "Fast (1.25x)"
+  "speedFast": "Fast (1.25x)",
+  "dailyReminderNotifTitle": "📚 Nayza Vocab: Repetition Time!",
+  "dailyReminderNotifBody": "Don't forget to practice your difficult words today 🚀"
 }

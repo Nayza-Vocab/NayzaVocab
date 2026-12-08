@@ -319,5 +319,7 @@
   "audioSpeed": "Audiogeschwindigkeit",
   "speedSlow": "Langsam (0.75x)",
   "speedNormal": "Normal (1.0x)",
-  "speedFast": "Schnell (1.25x)"
+  "speedFast": "Schnell (1.25x)",
+  "dailyReminderNotifTitle": "📚 Nayza Vocab: Zeit zum Wiederholen!",
+  "dailyReminderNotifBody": "Vergiss nicht, heute deine schwierigen Wörter zu üben 🚀"
 }

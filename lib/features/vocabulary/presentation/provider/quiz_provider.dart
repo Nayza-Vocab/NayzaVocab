@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:nayza_vocab/core/services/analytics_service.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/word_model.dart';
 
 class QuizProvider with ChangeNotifier {
@@ -22,6 +23,10 @@ class QuizProvider with ChangeNotifier {
     _correctCount = 0;
     _incorrectCount = 0;
     notifyListeners();
+    AnalyticsService().logQuizStarted(
+      mode: 'session',
+      wordCount: words.length,
+    );
   }
 
   void prepareDifficultSession(List<WordModel> difficultWords) {

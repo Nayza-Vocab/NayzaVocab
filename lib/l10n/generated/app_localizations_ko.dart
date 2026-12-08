@@ -676,4 +676,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get speedFast => '빠르게 (1.25x)';
+
+  @override
+  String get dailyReminderNotifTitle => '📚 Nayza Vocab: 복습 시간이에요!';
+
+  @override
+  String get dailyReminderNotifBody => '오늘 어려운 단어를 연습하는 것을 잊지 마세요 🚀';
 }

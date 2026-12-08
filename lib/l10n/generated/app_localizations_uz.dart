@@ -696,4 +696,11 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get speedFast => 'Tez (1.25x)';
+
+  @override
+  String get dailyReminderNotifTitle => '📚 Nayza Vocab: Takrorlash vaqti!';
+
+  @override
+  String get dailyReminderNotifBody =>
+      'Bugun qiyin so\'zlarni mashq qilishni unutmang 🚀';
 }

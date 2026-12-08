@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:nayza_vocab/core/services/analytics_service.dart';
+import 'package:nayza_vocab/core/services/review_service.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
 import 'package:nayza_vocab/core/widgets/nayza_widgets.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/pages/quiz_screen.dart';
@@ -8,7 +10,7 @@ import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
 
-class QuizSummaryScreen extends StatelessWidget {
+class QuizSummaryScreen extends StatefulWidget {
   final String? title;
   final QuizMode? mode;
   final QuizDirection? direction;
@@ -21,12 +23,42 @@ class QuizSummaryScreen extends StatelessWidget {
   });
 
   @override
+  State<QuizSummaryScreen> createState() => _QuizSummaryScreenState();
+}
+
+class _QuizSummaryScreenState extends State<QuizSummaryScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final provider = context.read<QuizProvider>();
+      final total = provider.correctCount + provider.incorrectCount;
+      final accuracy = total == 0 ? 0 : (provider.correctCount / total * 100).toInt();
+
+      AnalyticsService().logQuizCompleted(
+        mode: widget.mode?.name ?? 'standard',
+        total: total,
+        correct: provider.correctCount,
+      );
+
+      Future.delayed(const Duration(milliseconds: 1200), () {
+        if (!mounted) return;
+        ReviewService().recordQuizCompletedAndMaybePrompt(
+          accuracy: accuracy,
+          totalWords: total,
+        );
+      });
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final provider = context.watch<QuizProvider>();
     final l10n = AppLocalizations.of(context)!;
     final total = provider.correctCount + provider.incorrectCount;
     final accuracy = total == 0 ? 0 : (provider.correctCount / total * 100).toInt();
-    final displayTitle = title ?? l10n.summaryTitle;
+    final displayTitle = widget.title ?? l10n.summaryTitle;
 
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -79,13 +111,13 @@ class QuizSummaryScreen extends StatelessWidget {
                 icon: LucideIcons.refreshCcw,
                 onPressed: () {
                    provider.retryFailedWords();
-                   final targetRoute = mode == QuizMode.flashcard 
+                   final targetRoute = widget.mode == QuizMode.flashcard 
                      ? 'flashcard-quiz' 
-                     : (mode == QuizMode.matching ? 'matching-game' : 'quiz');
+                     : (widget.mode == QuizMode.matching ? 'matching-game' : 'quiz');
                      
                    context.pushReplacementNamed(targetRoute, extra: {
-                     'mode': mode ?? QuizMode.choice,
-                     'direction': direction ?? QuizDirection.originalToTranslation,
+                     'mode': widget.mode ?? QuizMode.choice,
+                     'direction': widget.direction ?? QuizDirection.originalToTranslation,
                    });
                 },
               ),

@@ -1329,6 +1329,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fast (1.25x)'**
   String get speedFast;
+
+  /// No description provided for @dailyReminderNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'📚 Nayza Vocab: Repetition Time!'**
+  String get dailyReminderNotifTitle;
+
+  /// No description provided for @dailyReminderNotifBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t forget to practice your difficult words today 🚀'**
+  String get dailyReminderNotifBody;
 }
 
 class _AppLocalizationsDelegate

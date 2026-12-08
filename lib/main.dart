@@ -10,7 +10,9 @@ import 'package:nayza_vocab/features/vocabulary/data/models/word_model.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/folder_model.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/provider/vocab_set_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:nayza_vocab/core/services/fcm_service.dart';
 import 'package:nayza_vocab/core/services/notification_service.dart';
+import 'package:nayza_vocab/core/services/remote_config_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:nayza_vocab/features/settings/presentation/provider/settings_provider.dart';
@@ -39,6 +41,7 @@ void main() async {
       FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
       return true;
     };
+    await RemoteConfigService().init();
   } catch (e, stack) {
     debugPrint('Firebase init error: $e\n$stack');
   }
@@ -51,10 +54,23 @@ void main() async {
   }
 
   // Initialize Supabase
-  await Supabase.initialize(
-    url: SupabaseConstants.supabaseUrl,
-    anonKey: SupabaseConstants.supabaseAnonKey,
-  );
+  try {
+    final supabaseUrl = SupabaseConstants.supabaseUrl;
+    final supabaseAnonKey = SupabaseConstants.supabaseAnonKey;
+    if (supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty) {
+      await Supabase.initialize(
+        url: supabaseUrl,
+        anonKey: supabaseAnonKey,
+      );
+    } else {
+      debugPrint('Supabase init skipped: URL or AnonKey is empty');
+    }
+  } catch (e, stack) {
+    debugPrint('Supabase init error: $e\n$stack');
+    try {
+      FirebaseCrashlytics.instance.recordError(e, stack, fatal: false);
+    } catch (_) {}
+  }
   await Hive.initFlutter();
   Hive.registerAdapter(VocabSetModelAdapter());
   Hive.registerAdapter(WordModelAdapter());
@@ -71,6 +87,11 @@ void main() async {
 
   // Initialize SharedPreferences
   final prefs = await SharedPreferences.getInstance();
+
+  // Initialize Firebase Cloud Messaging (FCM)
+  await FcmService().init(
+    languageCode: prefs.getString('language_code') ?? 'uz',
+  );
 
   runApp(MyApp(vocabSetBox: vocabSetBox, folderBox: folderBox, prefs: prefs));
 }

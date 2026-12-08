@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:nayza_vocab/core/services/analytics_service.dart';
 import 'package:nayza_vocab/core/router/quiz_routes.dart';
 import 'package:nayza_vocab/core/router/route_transitions.dart';
 import 'package:nayza_vocab/features/navigation/presentation/main_screen.dart';
@@ -21,8 +22,10 @@ class AppRouter {
   static GoRouter? _router;
 
   static GoRouter getRouter(SettingsProvider settings) {
+    final analyticsObserver = AnalyticsService().observer;
     _router ??= GoRouter(
       initialLocation: '/',
+      observers: [if (analyticsObserver != null) analyticsObserver],
       refreshListenable: settings,
       redirect: (context, state) {
         final bool onOnboarding = state.matchedLocation == '/onboarding';

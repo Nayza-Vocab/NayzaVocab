@@ -319,5 +319,7 @@
   "audioSpeed": "Talaffuz tezligi",
   "speedSlow": "Sekin (0.75x)",
   "speedNormal": "Standart (1.0x)",
-  "speedFast": "Tez (1.25x)"
+  "speedFast": "Tez (1.25x)",
+  "dailyReminderNotifTitle": "📚 Nayza Vocab: Takrorlash vaqti!",
+  "dailyReminderNotifBody": "Bugun qiyin so'zlarni mashq qilishni unutmang 🚀"
 }

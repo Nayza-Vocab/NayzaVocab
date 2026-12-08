@@ -695,4 +695,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get speedFast => 'Fast (1.25x)';
+
+  @override
+  String get dailyReminderNotifTitle => '📚 Nayza Vocab: Repetition Time!';
+
+  @override
+  String get dailyReminderNotifBody =>
+      'Don\'t forget to practice your difficult words today 🚀';
 }

@@ -319,5 +319,7 @@
   "audioSpeed": "سرعة النطق",
   "speedSlow": "بطيء (0.75x)",
   "speedNormal": "عادي (1.0x)",
-  "speedFast": "سريع (1.25x)"
+  "speedFast": "سريع (1.25x)",
+  "dailyReminderNotifTitle": "📚 Nayza Vocab: حان وقت المراجعة!",
+  "dailyReminderNotifBody": "لا تنسَ التدرب على كلماتك الصعبة اليوم 🚀"
 }

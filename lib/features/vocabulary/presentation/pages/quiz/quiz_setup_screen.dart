@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nayza_vocab/core/widgets/nayza_button.dart';
 import 'package:nayza_vocab/features/vocabulary/domain/entities/quiz_models.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/pages/quiz/widgets/quiz_direction_tile.dart';

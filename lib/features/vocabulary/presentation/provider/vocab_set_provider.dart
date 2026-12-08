@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:hive/hive.dart';
+import 'package:nayza_vocab/core/services/analytics_service.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/folder_model.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/vocab_set_model.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/word_model.dart';
@@ -107,6 +108,7 @@ class VocabSetProvider with ChangeNotifier {
     final stamped = set.words.map((w) => w.copyWith(setId: set.id)).toList();
     await _vocabSetBox.put(set.id, set.copyWith(words: stamped));
     _loadData();
+    AnalyticsService().logSetCreated(wordCount: stamped.length);
   }
 
   Future<void> deleteVocabSet(String setId) async {

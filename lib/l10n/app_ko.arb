@@ -319,5 +319,7 @@
   "audioSpeed": "발음 속도",
   "speedSlow": "느리게 (0.75x)",
   "speedNormal": "보통 (1.0x)",
-  "speedFast": "빠르게 (1.25x)"
+  "speedFast": "빠르게 (1.25x)",
+  "dailyReminderNotifTitle": "📚 Nayza Vocab: 복습 시간이에요!",
+  "dailyReminderNotifBody": "오늘 어려운 단어를 연습하는 것을 잊지 마세요 🚀"
 }

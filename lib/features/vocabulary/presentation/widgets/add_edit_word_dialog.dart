@@ -4,7 +4,7 @@ import 'package:nayza_vocab/core/widgets/nayza_widgets.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/word_model.dart';
 import 'package:uuid/uuid.dart';
 import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AddEditWordDialog extends StatefulWidget {
   final WordModel? word;

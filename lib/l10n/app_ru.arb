@@ -319,5 +319,7 @@
   "audioSpeed": "Скорость озвучки",
   "speedSlow": "Медленно (0.75x)",
   "speedNormal": "Обычная (1.0x)",
-  "speedFast": "Быстро (1.25x)"
+  "speedFast": "Быстро (1.25x)",
+  "dailyReminderNotifTitle": "📚 Nayza Vocab: Время повторения!",
+  "dailyReminderNotifBody": "Не забудьте повторить сложные слова сегодня 🚀"
 }

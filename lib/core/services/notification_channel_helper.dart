@@ -44,14 +44,14 @@ class NotificationChannelHelper {
   }
 
   static tz.TZDateTime nextTime(int hour, int minute) {
-    final localNow = DateTime.now();
-    var localTarget =
-        DateTime(localNow.year, localNow.month, localNow.day, hour, minute);
+    final now = tz.TZDateTime.now(tz.local);
+    var scheduled =
+        tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);
 
-    if (localTarget.isBefore(localNow)) {
-      localTarget = localTarget.add(const Duration(days: 1));
+    if (!scheduled.isAfter(now)) {
+      scheduled = scheduled.add(const Duration(days: 1));
     }
 
-    return tz.TZDateTime.from(localTarget, tz.UTC);
+    return scheduled;
   }
 }

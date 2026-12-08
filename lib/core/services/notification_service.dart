@@ -1,7 +1,11 @@
+import 'dart:ui' show Locale;
+
 import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:nayza_vocab/core/services/notification_channel_helper.dart';
 import 'package:nayza_vocab/core/services/notification_storage.dart';
+import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 
 class NotificationService {
@@ -61,12 +65,6 @@ class NotificationService {
         } catch (e) {
           debugPrint('🔔 [NotificationService] Notification permission error: $e');
         }
-
-        try {
-          await android.requestExactAlarmsPermission();
-        } catch (e) {
-          debugPrint('🔔 [NotificationService] Exact alarm permission error: $e');
-        }
       }
     } catch (e) {
       debugPrint('🔔 [NotificationService] requestPermissions general error: $e');
@@ -98,6 +96,16 @@ class NotificationService {
     );
   }
 
+  Future<AppLocalizations> _getLocalizedStrings() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final code = prefs.getString('language_code') ?? 'uz';
+      return lookupAppLocalizations(Locale(code));
+    } catch (_) {
+      return lookupAppLocalizations(const Locale('en'));
+    }
+  }
+
   Future<void> scheduleDailyReminder({
     required int hour,
     required int minute,
@@ -106,13 +114,14 @@ class NotificationService {
 
     await NotificationStorage.saveReminderTime(hour, minute);
     final scheduled = NotificationChannelHelper.nextTime(hour, minute);
+    final l10n = await _getLocalizedStrings();
 
     await _notificationsPlugin.cancel(id: 100);
 
     await _notificationsPlugin.zonedSchedule(
       id: 100,
-      title: '📚 Nayza Vocab: Repetition Time!',
-      body: 'Don\'t forget to practice your difficult words today 🚀',
+      title: l10n.dailyReminderNotifTitle,
+      body: l10n.dailyReminderNotifBody,
       scheduledDate: scheduled,
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
@@ -122,11 +131,12 @@ class NotificationService {
           priority: Priority.max,
         ),
       ),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      matchDateTimeComponents: DateTimeComponents.time,
       payload: 'daily_reminder',
     );
 
-    debugPrint('⏰ [NotificationService] One-shot scheduled: $scheduled');
+    debugPrint('⏰ [NotificationService] Daily repeating scheduled: $scheduled');
   }
 
   Future<void> checkAndRescheduleOnLaunch() async {
@@ -144,9 +154,10 @@ class NotificationService {
       if (now.isAfter(reminderToday)) {
         debugPrint(
             '⚠️ [NotificationService] Missed reminder detected — showing fallback');
+        final l10n = await _getLocalizedStrings();
         await showInstantNotification(
-          '📚 Nayza Vocab Reminder',
-          'Don\'t forget to practice your difficult words today 🚀',
+          l10n.dailyReminderNotifTitle,
+          l10n.dailyReminderNotifBody,
         );
         await NotificationStorage.markShownToday();
       }
