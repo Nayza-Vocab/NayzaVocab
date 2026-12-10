@@ -34,7 +34,8 @@ class NotificationChannelHelper {
 
   static Future<void> initTimezone() async {
     try {
-      final name = (await FlutterTimezone.getLocalTimezone()).toString();
+      final tzInfo = await FlutterTimezone.getLocalTimezone();
+      final name = tzInfo.identifier;
       tz.setLocalLocation(tz.getLocation(name));
       debugPrint('🔔 [NotificationService] Timezone: $name');
     } catch (e) {

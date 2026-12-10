@@ -71,7 +71,8 @@ class _RecentSetChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final progress = set.progressPercentage;
+    final progress = set.progressPercentage.round();
+    final l10n = AppLocalizations.of(context)!;
 
     return Container(
       width: 170,
@@ -113,10 +114,15 @@ class _RecentSetChip extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      '${set.words.length} words',
-                      style: const TextStyle(color: AppTheme.textDim, fontSize: 12),
+                    Expanded(
+                      child: Text(
+                        l10n.wordCountLabel(set.words.length),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: AppTheme.textDim, fontSize: 12),
+                      ),
                     ),
+                    const SizedBox(width: 6),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(

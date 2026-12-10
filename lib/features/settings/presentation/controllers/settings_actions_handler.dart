@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nayza_vocab/core/services/data_service.dart';
+import 'package:nayza_vocab/core/services/notification_service.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
 import 'package:nayza_vocab/features/settings/presentation/dialogs/reset_confirm_dialog.dart';
 import 'package:nayza_vocab/features/settings/presentation/provider/settings_provider.dart';
@@ -36,6 +37,9 @@ class SettingsActionsHandler {
     );
 
     if (picked == null || !context.mounted) return;
+    if (!await NotificationService().areNotificationsEnabled()) {
+      await NotificationService().requestPermissions();
+    }
     await provider.saveReminderTime(picked.hour, picked.minute);
     if (!context.mounted) return;
 
