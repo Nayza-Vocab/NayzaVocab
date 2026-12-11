@@ -360,5 +360,65 @@
     }
   },
   "voiceUnavailable": "На вашем устройстве нет голоса для этого языка.",
-  "libraryUnavailable": "Онлайн-библиотека сейчас недоступна."
+  "libraryUnavailable": "Онлайн-библиотека сейчас недоступна.",
+  "leaveTitle": "Выйти?",
+  "leaveFormMessage": "Введённые слова ещё не сохранены и будут потеряны.",
+  "leaveQuizMessage": "Тест не закончен. Уже данные ответы учтены.",
+  "leave": "Выйти",
+  "stay": "Остаться",
+  "saveFailed": "Не удалось сохранить. Попробуйте ещё раз.",
+  "wordDeleted": "Удалено: {word}",
+  "@wordDeleted": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Вернуть",
+  "listen": "Прослушать",
+  "soundIsOff": "Звук в приложении выключен.",
+  "deleteFolderTitle": "Удалить папку «{title}»?",
+  "@deleteFolderTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteEmptyFolderMessage": "Папка пуста.",
+  "deleteFolderMessage": "Внутри наборов: {sets}, слов: {words}. Можно оставить их и удалить только папку.",
+  "@deleteFolderMessage": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteFolderOnly": "Только папку",
+  "deleteFolderWithSets": "Удалить с наборами",
+  "wordLimitTitle": "Количество слов",
+  "allWordsCount": "Все ({count})",
+  "@allWordsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "continueLabel": "Продолжить",
+  "showAnswer": "Показать ответ",
+  "wordsToReview": "Слова для повторения",
+  "repeatMistakes": "Повторить ошибки ({count})",
+  "@repeatMistakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatAll": "Повторить всё"
 }

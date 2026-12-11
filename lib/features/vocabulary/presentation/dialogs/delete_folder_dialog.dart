@@ -20,33 +20,48 @@ class DeleteFolderDialog extends StatelessWidget {
     );
   }
 
+  void _delete(BuildContext context, {required bool keepSets}) {
+    context.read<VocabSetProvider>().deleteFolder(folder.id, keepSets: keepSets);
+    Navigator.pop(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final sets = context.read<VocabSetProvider>().getSetsByFolder(folder.id);
+    final wordCount = sets.fold<int>(0, (sum, s) => sum + s.words.length);
 
     return AlertDialog(
+      scrollable: true,
       backgroundColor: AppTheme.surfaceNavy,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       title: Text(
-        l10n.dangerZone,
-        style: const TextStyle(color: AppTheme.error, fontWeight: FontWeight.bold),
+        l10n.deleteFolderTitle(folder.title),
+        style: const TextStyle(color: AppTheme.textMain, fontWeight: FontWeight.bold),
       ),
       content: Text(
-        l10n.deleteFolderConfirm,
+        sets.isEmpty
+            ? l10n.deleteEmptyFolderMessage
+            : l10n.deleteFolderMessage(sets.length, wordCount),
         style: const TextStyle(color: AppTheme.textMain),
       ),
+      actionsOverflowButtonSpacing: 8,
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
           child: Text(l10n.cancel, style: const TextStyle(color: AppTheme.textDim)),
         ),
+        if (sets.isNotEmpty)
+          TextButton(
+            onPressed: () => _delete(context, keepSets: false),
+            child: Text(
+              l10n.deleteFolderWithSets,
+              style: const TextStyle(color: AppTheme.error),
+            ),
+          ),
         ElevatedButton(
-          style: ElevatedButton.styleFrom(backgroundColor: AppTheme.error),
-          onPressed: () {
-            context.read<VocabSetProvider>().deleteFolder(folder.id);
-            Navigator.pop(context);
-          },
-          child: Text(l10n.delete),
+          onPressed: () => _delete(context, keepSets: true),
+          child: Text(sets.isEmpty ? l10n.delete : l10n.deleteFolderOnly),
         ),
       ],
     );

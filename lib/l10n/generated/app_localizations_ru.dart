@@ -743,4 +743,81 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get libraryUnavailable => 'Онлайн-библиотека сейчас недоступна.';
+
+  @override
+  String get leaveTitle => 'Выйти?';
+
+  @override
+  String get leaveFormMessage =>
+      'Введённые слова ещё не сохранены и будут потеряны.';
+
+  @override
+  String get leaveQuizMessage => 'Тест не закончен. Уже данные ответы учтены.';
+
+  @override
+  String get leave => 'Выйти';
+
+  @override
+  String get stay => 'Остаться';
+
+  @override
+  String get saveFailed => 'Не удалось сохранить. Попробуйте ещё раз.';
+
+  @override
+  String wordDeleted(String word) {
+    return 'Удалено: $word';
+  }
+
+  @override
+  String get undo => 'Вернуть';
+
+  @override
+  String get listen => 'Прослушать';
+
+  @override
+  String get soundIsOff => 'Звук в приложении выключен.';
+
+  @override
+  String deleteFolderTitle(String title) {
+    return 'Удалить папку «$title»?';
+  }
+
+  @override
+  String get deleteEmptyFolderMessage => 'Папка пуста.';
+
+  @override
+  String deleteFolderMessage(int sets, int words) {
+    return 'Внутри наборов: $sets, слов: $words. Можно оставить их и удалить только папку.';
+  }
+
+  @override
+  String get deleteFolderOnly => 'Только папку';
+
+  @override
+  String get deleteFolderWithSets => 'Удалить с наборами';
+
+  @override
+  String get wordLimitTitle => 'Количество слов';
+
+  @override
+  String allWordsCount(int count) {
+    return 'Все ($count)';
+  }
+
+  @override
+  String get continueLabel => 'Продолжить';
+
+  @override
+  String get showAnswer => 'Показать ответ';
+
+  @override
+  String get wordsToReview => 'Слова для повторения';
+
+  @override
+  String repeatMistakes(int count) {
+    return 'Повторить ошибки ($count)';
+  }
+
+  @override
+  String get repeatAll => 'Повторить всё';
 }

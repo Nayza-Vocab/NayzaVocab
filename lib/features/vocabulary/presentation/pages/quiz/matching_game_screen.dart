@@ -1,12 +1,16 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nayza_vocab/core/router/quiz_route_args.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
 import 'package:nayza_vocab/core/utils/audio_helper.dart';
-import 'package:nayza_vocab/features/settings/presentation/provider/settings_provider.dart';
+import 'package:nayza_vocab/core/widgets/leave_guard.dart';
+import 'package:nayza_vocab/core/widgets/nayza_progress_bar.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/word_model.dart';
 import 'package:nayza_vocab/features/vocabulary/domain/entities/matching_item.dart';
 import 'package:nayza_vocab/features/vocabulary/domain/entities/quiz_models.dart';
+import 'package:nayza_vocab/features/vocabulary/domain/services/matching_stages.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/pages/quiz/widgets/matching_game_app_bar.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/pages/quiz/widgets/matching_grid.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/provider/quiz_provider.dart';
@@ -34,31 +38,22 @@ class _MatchingGameScreenState extends State<MatchingGameScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _prepareStage());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _prepareStage();
+    });
   }
 
   void _prepareStage() {
-    final allWords = context.read<QuizProvider>().trainingList;
-    final int start = _stageIndex * 6;
-    if (start >= allWords.length) {
+    final words = context.read<QuizProvider>().trainingList;
+    final items = MatchingStages.build(words, _stageIndex);
+    if (items.isEmpty) {
       _showSummary();
       return;
     }
-
-    final int end = (start + 6).clamp(0, allWords.length);
-    final stageWords = allWords.sublist(start, end);
-    final List<MatchingItem> items = [];
-    for (final w in stageWords) {
-      items.add(MatchingItem(text: w.original, pairId: w.id, isOriginal: true));
-      items.add(MatchingItem(text: w.translation, pairId: w.id, isOriginal: false));
-    }
-    items.shuffle();
-    if (mounted) {
-      setState(() {
-        _currentItems = items;
-        _firstSelection = null;
-      });
-    }
+    setState(() {
+      _currentItems = items;
+      _firstSelection = null;
+    });
   }
 
   Future<void> _handleTap(MatchingItem item) async {
@@ -94,7 +89,7 @@ class _MatchingGameScreenState extends State<MatchingGameScreen> {
     final quiz = context.read<QuizProvider>();
     final word = quiz.trainingList.where((w) => w.id == first.pairId).firstOrNull;
 
-    if (first.pairId == item.pairId) {
+    if (first.isPairWith(item)) {
       await _onMatchSuccess(first, item, word);
     } else {
       await _onMatchFailure(first, item, word);
@@ -149,36 +144,43 @@ class _MatchingGameScreenState extends State<MatchingGameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final settingsProvider = context.watch<SettingsProvider>();
+    final words = context.watch<QuizProvider>().trainingList;
+    final stageCount = MatchingStages.count(words);
+    final currentStage = math.min(_stageIndex + 1, stageCount);
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: MatchingGameAppBar(
-        onToggleMute: () {
-          settingsProvider.toggleMute();
-          _audioHelper.isMuted = settingsProvider.isMuted;
-        },
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            Text(
-              '${l10n.findPairsLabel} (${l10n.stageLabel(_stageIndex + 1)})',
-              style: const TextStyle(color: AppTheme.textDim, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 16),
-            Expanded(
-              child: MatchingGrid(
-                items: _currentItems,
-                correctSelection: _correctSelection,
-                secondCorrectSelection: _secondCorrectSelection,
-                wrongSelection: _wrongSelection,
-                secondWrongSelection: _secondWrongSelection,
-                onTap: _handleTap,
+    return LeaveGuard(
+      shouldConfirm: () =>
+          _stageIndex > 0 || _currentItems.any((item) => item.isMatched),
+      message: l10n.leaveQuizMessage,
+      child: Scaffold(
+        appBar: const MatchingGameAppBar(),
+        body: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            children: [
+              NayzaProgressBar(current: _stageIndex, total: stageCount),
+              const SizedBox(height: 12),
+              Text(
+                '${l10n.findPairsLabel} ($currentStage / $stageCount)',
+                style: const TextStyle(
+                  color: AppTheme.textDim,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
-          ],
+              const SizedBox(height: 16),
+              Expanded(
+                child: MatchingGrid(
+                  items: _currentItems,
+                  correctSelection: _correctSelection,
+                  secondCorrectSelection: _secondCorrectSelection,
+                  wrongSelection: _wrongSelection,
+                  secondWrongSelection: _secondWrongSelection,
+                  onTap: _handleTap,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

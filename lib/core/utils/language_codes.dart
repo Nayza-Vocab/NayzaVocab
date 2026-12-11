@@ -24,6 +24,9 @@ class LanguageCodes {
     return _locales[code.trim().toLowerCase().split(RegExp('[-_]')).first];
   }
 
+  /// Whether words of this language are written from right to left.
+  static bool isRtl(String? code) => normalize(code) == 'ar-SA';
+
   /// Picks the voice for [text]. The script is checked first because library
   /// words saved by older versions are all marked as English.
   static String speechLocale(String? code, String text) {

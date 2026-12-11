@@ -360,5 +360,65 @@
     }
   },
   "voiceUnavailable": "기기에 이 언어의 음성이 없습니다.",
-  "libraryUnavailable": "지금은 온라인 라이브러리를 사용할 수 없습니다."
+  "libraryUnavailable": "지금은 온라인 라이브러리를 사용할 수 없습니다.",
+  "leaveTitle": "나가시겠습니까?",
+  "leaveFormMessage": "입력한 단어가 아직 저장되지 않았으며 사라집니다.",
+  "leaveQuizMessage": "테스트가 끝나지 않았습니다. 지금까지의 답은 이미 반영되었습니다.",
+  "leave": "나가기",
+  "stay": "머무르기",
+  "saveFailed": "저장하지 못했습니다. 다시 시도하세요.",
+  "wordDeleted": "삭제됨: {word}",
+  "@wordDeleted": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "실행 취소",
+  "listen": "듣기",
+  "soundIsOff": "앱 소리가 꺼져 있습니다.",
+  "deleteFolderTitle": "\"{title}\" 폴더를 삭제할까요?",
+  "@deleteFolderTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteEmptyFolderMessage": "폴더가 비어 있습니다.",
+  "deleteFolderMessage": "포함된 단어장: {sets}, 단어: {words}. 이들은 유지하고 폴더만 삭제할 수 있습니다.",
+  "@deleteFolderMessage": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteFolderOnly": "폴더만",
+  "deleteFolderWithSets": "단어장까지 삭제",
+  "wordLimitTitle": "단어 수",
+  "allWordsCount": "전체 ({count})",
+  "@allWordsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "continueLabel": "계속",
+  "showAnswer": "정답 보기",
+  "wordsToReview": "복습할 단어",
+  "repeatMistakes": "틀린 단어 다시 풀기 ({count})",
+  "@repeatMistakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatAll": "전체 다시 풀기"
 }

@@ -733,4 +733,81 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get libraryUnavailable => 'المكتبة عبر الإنترنت غير متاحة حاليًا.';
+
+  @override
+  String get leaveTitle => 'هل تريد الخروج؟';
+
+  @override
+  String get leaveFormMessage => 'الكلمات التي أدخلتها لم تُحفظ بعد وستفقدها.';
+
+  @override
+  String get leaveQuizMessage =>
+      'لم ينته الاختبار. تم احتساب إجاباتك حتى الآن.';
+
+  @override
+  String get leave => 'خروج';
+
+  @override
+  String get stay => 'البقاء';
+
+  @override
+  String get saveFailed => 'تعذر الحفظ. حاول مرة أخرى.';
+
+  @override
+  String wordDeleted(String word) {
+    return 'تم الحذف: $word';
+  }
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get listen => 'استماع';
+
+  @override
+  String get soundIsOff => 'الصوت مغلق في التطبيق.';
+
+  @override
+  String deleteFolderTitle(String title) {
+    return 'حذف المجلد "$title"؟';
+  }
+
+  @override
+  String get deleteEmptyFolderMessage => 'المجلد فارغ.';
+
+  @override
+  String deleteFolderMessage(int sets, int words) {
+    return 'المجموعات في الداخل: $sets، الكلمات: $words. يمكنك الاحتفاظ بها وحذف المجلد فقط.';
+  }
+
+  @override
+  String get deleteFolderOnly => 'المجلد فقط';
+
+  @override
+  String get deleteFolderWithSets => 'حذف مع المجموعات';
+
+  @override
+  String get wordLimitTitle => 'عدد الكلمات';
+
+  @override
+  String allWordsCount(int count) {
+    return 'الكل ($count)';
+  }
+
+  @override
+  String get continueLabel => 'متابعة';
+
+  @override
+  String get showAnswer => 'إظهار الإجابة';
+
+  @override
+  String get wordsToReview => 'كلمات للمراجعة';
+
+  @override
+  String repeatMistakes(int count) {
+    return 'تكرار الأخطاء ($count)';
+  }
+
+  @override
+  String get repeatAll => 'إعادة الكل';
 }

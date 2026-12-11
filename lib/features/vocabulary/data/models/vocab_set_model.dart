@@ -44,12 +44,15 @@ class VocabSetModel extends HiveObject {
     };
   }
 
+  /// A null [folderId] keeps the current folder; pass [clearFolder] to take
+  /// the set out of it.
   VocabSetModel copyWith({
     String? id,
     String? title,
     List<WordModel>? words,
     DateTime? createdAt,
     String? folderId,
+    bool clearFolder = false,
     String? sourceUnitId,
   }) {
     return VocabSetModel(
@@ -57,7 +60,7 @@ class VocabSetModel extends HiveObject {
       title: title ?? this.title,
       words: words ?? this.words,
       createdAt: createdAt ?? this.createdAt,
-      folderId: folderId ?? this.folderId,
+      folderId: clearFolder ? null : (folderId ?? this.folderId),
       sourceUnitId: sourceUnitId ?? this.sourceUnitId,
     );
   }

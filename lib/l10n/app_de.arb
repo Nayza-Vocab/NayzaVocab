@@ -360,5 +360,65 @@
     }
   },
   "voiceUnavailable": "Auf deinem Gerät gibt es keine Stimme für diese Sprache.",
-  "libraryUnavailable": "Die Online-Bibliothek ist derzeit nicht verfügbar."
+  "libraryUnavailable": "Die Online-Bibliothek ist derzeit nicht verfügbar.",
+  "leaveTitle": "Seite verlassen?",
+  "leaveFormMessage": "Deine Wörter sind noch nicht gespeichert und gehen verloren.",
+  "leaveQuizMessage": "Der Test ist nicht beendet. Deine bisherigen Antworten sind schon gezählt.",
+  "leave": "Verlassen",
+  "stay": "Bleiben",
+  "saveFailed": "Speichern fehlgeschlagen. Bitte versuche es erneut.",
+  "wordDeleted": "Gelöscht: {word}",
+  "@wordDeleted": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Rückgängig",
+  "listen": "Anhören",
+  "soundIsOff": "Der Ton ist in der App ausgeschaltet.",
+  "deleteFolderTitle": "Ordner „{title}“ löschen?",
+  "@deleteFolderTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteEmptyFolderMessage": "Der Ordner ist leer.",
+  "deleteFolderMessage": "Sammlungen im Ordner: {sets}, Wörter: {words}. Du kannst sie behalten und nur den Ordner löschen.",
+  "@deleteFolderMessage": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteFolderOnly": "Nur den Ordner",
+  "deleteFolderWithSets": "Mit Sammlungen löschen",
+  "wordLimitTitle": "Anzahl der Wörter",
+  "allWordsCount": "Alle ({count})",
+  "@allWordsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "continueLabel": "Weiter",
+  "showAnswer": "Antwort zeigen",
+  "wordsToReview": "Wörter zum Wiederholen",
+  "repeatMistakes": "Fehler wiederholen ({count})",
+  "@repeatMistakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatAll": "Alles wiederholen"
 }

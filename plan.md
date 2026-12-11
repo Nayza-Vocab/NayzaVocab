@@ -375,14 +375,18 @@ Tekshiruv natijasi ([smart_paste_dialog.dart](lib/features/vocabulary/presentati
 
 ### 2-bosqich: asosiy yo'llar (P1)
 
-- [ ] B-1, B-2, B-4 umumiy tugma
-- [ ] P-1, P-5, P-6 to'plam sahifasi
-- [ ] Y-4 dan Y-8 gacha, Y-13, Y-17, Y-19 so'z kiritish
-- [ ] T-3, T-4, T-5, T-10 dan T-13 gacha test oqimi
-- [ ] F-3, F-4, F-5 va M-1, M-2, M-3
-- [ ] E-1, E-2, E-3 natija sahifasi
-- [ ] P-2, P-3, Q-1, Q-2 papka va qiyin so'zlar
-- [ ] A-2, E-N1, E-N2 ovoz va eslatma
+**Holati (2026-12-11):** kod va unit testlar yozildi, lekin 1-bosqich kabi hali kompilyatsiya qilinmagan va ishga tushirilmagan.
+
+- [x] B-1, B-2, B-4 umumiy tugma
+- [x] P-1, P-5, P-6 to'plam sahifasi
+- [x] Y-4 dan Y-8 gacha, Y-13, Y-17, Y-19 so'z kiritish
+- [x] T-3, T-4, T-5, T-10 dan T-13 gacha test oqimi
+- [x] F-3, F-4, F-5 va M-1, M-2, M-3
+- [x] E-1, E-2, E-3 natija sahifasi
+- [x] P-2, P-3, Q-1, Q-2 papka va qiyin so'zlar
+- [x] A-2, E-N1, E-N2 ovoz va eslatma
+- [x] To'plam so'zlari, matching, test raundlari, yaratish formasi va papka o'chirishga unit testlar (ekranlar, ovoz va eslatma uchun test yo'q, qo'lda tekshiriladi)
+- [ ] `flutter gen-l10n`, `flutter analyze` va `flutter test`ni ishga tushirib, natijani tekshirish
 
 **Tayyor mezoni:** yangi foydalanuvchi 1 daqiqada to'plam yaratib, testni yordamsiz boshlay oladi.
 

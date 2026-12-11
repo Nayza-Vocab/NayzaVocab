@@ -21,18 +21,19 @@ class LanguageSelectorDropdown extends StatelessWidget {
     return DropdownButtonFormField<String>(
       // Null for an unsupported code: the field stays empty instead of failing.
       initialValue: LanguageCodes.normalize(selectedLangCode),
+      isExpanded: true,
       decoration: InputDecoration(
         labelText: l10n.languageLabel,
         prefixIcon: const Icon(LucideIcons.languages, size: 20, color: AppTheme.electricGold),
       ),
       dropdownColor: AppTheme.surfaceNavy,
       items: [
-        DropdownMenuItem(value: 'en-US', child: Text(l10n.englishLang)),
-        DropdownMenuItem(value: 'ar-SA', child: Text(l10n.arabicLang)),
-        DropdownMenuItem(value: 'de-DE', child: Text(l10n.germanLang)),
-        DropdownMenuItem(value: 'ko-KR', child: Text(l10n.koreanLang)),
-        DropdownMenuItem(value: 'ru-RU', child: Text(l10n.russianLang)),
-        DropdownMenuItem(value: 'uz-UZ', child: Text(l10n.uzbekLang)),
+        DropdownMenuItem(value: 'en-US', child: Text(l10n.englishLang, overflow: TextOverflow.ellipsis)),
+        DropdownMenuItem(value: 'ar-SA', child: Text(l10n.arabicLang, overflow: TextOverflow.ellipsis)),
+        DropdownMenuItem(value: 'de-DE', child: Text(l10n.germanLang, overflow: TextOverflow.ellipsis)),
+        DropdownMenuItem(value: 'ko-KR', child: Text(l10n.koreanLang, overflow: TextOverflow.ellipsis)),
+        DropdownMenuItem(value: 'ru-RU', child: Text(l10n.russianLang, overflow: TextOverflow.ellipsis)),
+        DropdownMenuItem(value: 'uz-UZ', child: Text(l10n.uzbekLang, overflow: TextOverflow.ellipsis)),
       ],
       onChanged: (v) {
         if (v != null) onChanged(v);

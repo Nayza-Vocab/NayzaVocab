@@ -167,7 +167,7 @@ class _ExportSelectionPageState extends State<ExportSelectionPage> {
             child: NayzaButton(
               text: l10n.exportAction(_selectedSetIds.length),
               icon: LucideIcons.download,
-              onPressed: _handleExport,
+              onPressed: _selectedSetIds.isEmpty ? null : _handleExport,
             ),
           ),
         ],

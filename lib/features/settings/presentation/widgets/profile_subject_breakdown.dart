@@ -43,8 +43,8 @@ class _ProfileSubjectBreakdownState extends State<ProfileSubjectBreakdown> {
               ),
             ),
             if (allSets.length > 5)
-              GestureDetector(
-                onTap: () => setState(() => _showAll = !_showAll),
+              TextButton(
+                onPressed: () => setState(() => _showAll = !_showAll),
                 child: Text(
                   _showAll ? l10n.showLess : l10n.showAllWithCount(allSets.length),
                   style: const TextStyle(

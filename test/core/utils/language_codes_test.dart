@@ -16,6 +16,13 @@ void main() {
     });
   });
 
+  test('LanguageCodes.isRtl is true only for Arabic', () {
+    expect(LanguageCodes.isRtl('ar'), isTrue);
+    expect(LanguageCodes.isRtl('ar-SA'), isTrue);
+    expect(LanguageCodes.isRtl('en-US'), isFalse);
+    expect(LanguageCodes.isRtl(null), isFalse);
+  });
+
   group('LanguageCodes.speechLocale', () {
     test('uses the language of the word', () {
       expect(LanguageCodes.speechLocale('de-DE', 'Apfel'), 'de-DE');

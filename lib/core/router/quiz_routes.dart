@@ -58,10 +58,7 @@ List<RouteBase> getQuizRoutes() {
       name: 'quiz-results',
       pageBuilder: (context, state) {
         final args = QuizRouteArgs.from(state.extra);
-        return buildCustomPageTransition(QuizSummaryScreen(
-          mode: args.mode,
-          direction: args.direction,
-        ));
+        return buildCustomPageTransition(QuizSummaryScreen(args: args));
       },
     ),
   ];

@@ -39,6 +39,9 @@ class AudioHelper {
     }
   }
 
+  /// Applies the saved state at startup, without sound or vibration.
+  void restoreMuted(bool value) => _isMuted = value;
+
   bool get isMuted => _isMuted;
   double get speechRate => _speechRate;
 

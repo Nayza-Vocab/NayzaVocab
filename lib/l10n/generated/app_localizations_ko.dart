@@ -714,4 +714,80 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get libraryUnavailable => '지금은 온라인 라이브러리를 사용할 수 없습니다.';
+
+  @override
+  String get leaveTitle => '나가시겠습니까?';
+
+  @override
+  String get leaveFormMessage => '입력한 단어가 아직 저장되지 않았으며 사라집니다.';
+
+  @override
+  String get leaveQuizMessage => '테스트가 끝나지 않았습니다. 지금까지의 답은 이미 반영되었습니다.';
+
+  @override
+  String get leave => '나가기';
+
+  @override
+  String get stay => '머무르기';
+
+  @override
+  String get saveFailed => '저장하지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String wordDeleted(String word) {
+    return '삭제됨: $word';
+  }
+
+  @override
+  String get undo => '실행 취소';
+
+  @override
+  String get listen => '듣기';
+
+  @override
+  String get soundIsOff => '앱 소리가 꺼져 있습니다.';
+
+  @override
+  String deleteFolderTitle(String title) {
+    return '"$title" 폴더를 삭제할까요?';
+  }
+
+  @override
+  String get deleteEmptyFolderMessage => '폴더가 비어 있습니다.';
+
+  @override
+  String deleteFolderMessage(int sets, int words) {
+    return '포함된 단어장: $sets, 단어: $words. 이들은 유지하고 폴더만 삭제할 수 있습니다.';
+  }
+
+  @override
+  String get deleteFolderOnly => '폴더만';
+
+  @override
+  String get deleteFolderWithSets => '단어장까지 삭제';
+
+  @override
+  String get wordLimitTitle => '단어 수';
+
+  @override
+  String allWordsCount(int count) {
+    return '전체 ($count)';
+  }
+
+  @override
+  String get continueLabel => '계속';
+
+  @override
+  String get showAnswer => '정답 보기';
+
+  @override
+  String get wordsToReview => '복습할 단어';
+
+  @override
+  String repeatMistakes(int count) {
+    return '틀린 단어 다시 풀기 ($count)';
+  }
+
+  @override
+  String get repeatAll => '전체 다시 풀기';
 }

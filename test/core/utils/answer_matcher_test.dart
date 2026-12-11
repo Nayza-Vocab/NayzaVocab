@@ -19,5 +19,19 @@ void main() {
       expect(AnswerMatcher.matches('olma', 'nok'), isFalse);
       expect(AnswerMatcher.matches('', 'olma'), isFalse);
     });
+
+    test('matchesAny accepts one or several of the listed meanings', () {
+      const expected = 'kitob, daftar; jurnal';
+      for (final answer in ['kitob', ' Daftar ', 'jurnal, kitob', expected]) {
+        expect(AnswerMatcher.matchesAny(answer, expected), isTrue, reason: answer);
+      }
+    });
+
+    test('matchesAny rejects wrong, partial and empty answers', () {
+      const expected = 'kitob, daftar';
+      for (final answer in ['', ' ', ',', 'kit', 'kitob, olma']) {
+        expect(AnswerMatcher.matchesAny(answer, expected), isFalse, reason: answer);
+      }
+    });
   });
 }

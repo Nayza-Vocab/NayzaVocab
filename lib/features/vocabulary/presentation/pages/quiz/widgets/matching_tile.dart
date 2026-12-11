@@ -46,41 +46,42 @@ class MatchingTile extends StatelessWidget {
       child: AnimatedOpacity(
         duration: const Duration(milliseconds: 300),
         opacity: isMatched ? 0.0 : 1.0,
-        child: GestureDetector(
-          onTap: isMatched ? null : onTap,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            decoration: BoxDecoration(
-              color: tileColor,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: borderColor,
-                width: isSelected ? 3 : 1.5,
+        child: Semantics(
+          button: true,
+          selected: isSelected,
+          child: GestureDetector(
+            onTap: isMatched ? null : onTap,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              decoration: BoxDecoration(
+                color: tileColor,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: borderColor,
+                  width: isSelected ? 3 : 1.5,
+                ),
+                boxShadow: isSelected && !isMatched
+                    ? [
+                        BoxShadow(
+                          color: borderColor.withValues(alpha: 0.3),
+                          blurRadius: 15,
+                          spreadRadius: 2,
+                        ),
+                      ]
+                    : null,
               ),
-              boxShadow: isSelected && !isMatched
-                  ? [
-                      BoxShadow(
-                        color: borderColor.withValues(alpha: 0.3),
-                        blurRadius: 15,
-                        spreadRadius: 2,
-                      ),
-                    ]
-                  : null,
-            ),
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
                   child: Text(
                     item.text,
                     textAlign: TextAlign.center,
-                    maxLines: 2,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 14,
+                      height: 1.2,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 0.5,
                       color: textColor,
                     ),
                   ),

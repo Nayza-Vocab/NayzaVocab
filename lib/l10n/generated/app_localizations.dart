@@ -1389,6 +1389,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The online library is not available right now.'**
   String get libraryUnavailable;
+
+  /// No description provided for @leaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this screen?'**
+  String get leaveTitle;
+
+  /// No description provided for @leaveFormMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The words you entered are not saved yet and will be lost.'**
+  String get leaveFormMessage;
+
+  /// No description provided for @leaveQuizMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The test is not finished. Your answers so far are already counted.'**
+  String get leaveQuizMessage;
+
+  /// No description provided for @leave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get leave;
+
+  /// No description provided for @stay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get stay;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. Please try again.'**
+  String get saveFailed;
+
+  /// No description provided for @wordDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted: {word}'**
+  String wordDeleted(String word);
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @listen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get listen;
+
+  /// No description provided for @soundIsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound is off in the app.'**
+  String get soundIsOff;
+
+  /// No description provided for @deleteFolderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the folder "{title}"?'**
+  String deleteFolderTitle(String title);
+
+  /// No description provided for @deleteEmptyFolderMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The folder is empty.'**
+  String get deleteEmptyFolderMessage;
+
+  /// No description provided for @deleteFolderMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets inside: {sets}, words: {words}. You can keep them and delete only the folder.'**
+  String deleteFolderMessage(int sets, int words);
+
+  /// No description provided for @deleteFolderOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the folder'**
+  String get deleteFolderOnly;
+
+  /// No description provided for @deleteFolderWithSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete with sets'**
+  String get deleteFolderWithSets;
+
+  /// No description provided for @wordLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of words'**
+  String get wordLimitTitle;
+
+  /// No description provided for @allWordsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String allWordsCount(int count);
+
+  /// No description provided for @continueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueLabel;
+
+  /// No description provided for @showAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show answer'**
+  String get showAnswer;
+
+  /// No description provided for @wordsToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Words to review'**
+  String get wordsToReview;
+
+  /// No description provided for @repeatMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat mistakes ({count})'**
+  String repeatMistakes(int count);
+
+  /// No description provided for @repeatAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat all'**
+  String get repeatAll;
 }
 
 class _AppLocalizationsDelegate

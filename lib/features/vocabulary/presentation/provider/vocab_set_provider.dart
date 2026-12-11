@@ -100,9 +100,13 @@ class VocabSetProvider with ChangeNotifier {
     _loadData();
   }
 
-  Future<void> deleteFolder(String id) async {
-    for (var set in getSetsByFolder(id)) {
-      await _vocabSetBox.delete(set.id);
+  Future<void> deleteFolder(String id, {required bool keepSets}) async {
+    for (final set in getSetsByFolder(id)) {
+      if (keepSets) {
+        await _vocabSetBox.put(set.id, set.copyWith(clearFolder: true));
+      } else {
+        await _vocabSetBox.delete(set.id);
+      }
     }
     await _folderBox.delete(id);
     _loadData();
@@ -121,11 +125,12 @@ class VocabSetProvider with ChangeNotifier {
   }
 
   Future<void> updateVocabSet(VocabSetModel updatedSet) async {
-    await _vocabSetBox.put(updatedSet.id, updatedSet);
     final setIndex = _vocabSets.indexWhere((s) => s.id == updatedSet.id);
     if (setIndex != -1) _vocabSets[setIndex] = updatedSet;
     _clearCache();
+    // Before the disk write: a swiped tile must leave the list at once.
     notifyListeners();
+    await _vocabSetBox.put(updatedSet.id, updatedSet);
   }
 
   Future<void> updateWordStats(WordModel word, {bool isCorrect = true}) async {

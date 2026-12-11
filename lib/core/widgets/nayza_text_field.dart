@@ -12,6 +12,7 @@ class NayzaTextField extends StatefulWidget {
   final FocusNode? focusNode;
   final TextInputType? keyboardType;
   final AutovalidateMode? autovalidateMode;
+  final TextInputAction? textInputAction;
 
   const NayzaTextField({
     super.key,
@@ -25,6 +26,7 @@ class NayzaTextField extends StatefulWidget {
     this.focusNode,
     this.keyboardType,
     this.autovalidateMode,
+    this.textInputAction,
   });
 
   @override
@@ -96,6 +98,7 @@ class _NayzaTextFieldState extends State<NayzaTextField> {
         onFieldSubmitted: widget.onSubmitted,
         validator: widget.validator,
         autovalidateMode: widget.autovalidateMode,
+        textInputAction: widget.textInputAction,
         textDirection: widget.isRtl ? TextDirection.rtl : TextDirection.ltr,
         style: const TextStyle(color: AppTheme.textMain),
         decoration: InputDecoration(

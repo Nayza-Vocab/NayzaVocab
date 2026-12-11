@@ -6,6 +6,7 @@ class WordRowControllers {
   final TextEditingController original;
   final TextEditingController translation;
   final FocusNode focusNode = FocusNode();
+  final FocusNode translationFocusNode = FocusNode();
 
   WordRowControllers({String original = '', String translation = ''})
       : original = TextEditingController(text: original),
@@ -14,6 +15,8 @@ class WordRowControllers {
   bool get hasOriginal => original.text.trim().isNotEmpty;
   bool get hasTranslation => translation.text.trim().isNotEmpty;
   bool get isEmpty => !hasOriginal && !hasTranslation;
+
+  bool get isComplete => hasOriginal && hasTranslation;
 
   /// Only one of the two fields is filled in.
   bool get isIncomplete => hasOriginal != hasTranslation;
@@ -31,5 +34,6 @@ class WordRowControllers {
     original.dispose();
     translation.dispose();
     focusNode.dispose();
+    translationFocusNode.dispose();
   }
 }

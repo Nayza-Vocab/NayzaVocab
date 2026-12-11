@@ -81,9 +81,8 @@ void main() async {
   // Initialize Notifications
   await NotificationService().init();
 
-  // ✅ FALLBACK: Har ochilishda missed reminder tekshir + alarm yo'qolgan bo'lsa tiklash
-  // OEM (Xiaomi, Samsung) app o'ldirganda alarm ketadi — bu recovery mexanizmi
-  await NotificationService().checkAndRescheduleOnLaunch();
+  // OEM (Xiaomi, Samsung) app o'ldirganda alarm ketadi — qayta rejalashtiramiz
+  await NotificationService().rescheduleOnLaunch();
 
   // Initialize SharedPreferences
   final prefs = await SharedPreferences.getInstance();

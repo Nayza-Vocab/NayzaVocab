@@ -9,6 +9,10 @@ class WordRowItem extends StatelessWidget {
   final WordRowControllers controllers;
   final VoidCallback onRemove;
 
+  /// Called when the keyboard button is pressed in the translation field.
+  final VoidCallback onSubmitted;
+  final bool isOriginalRtl;
+
   /// Marks the missing field of a half-filled row.
   final bool showErrors;
 
@@ -16,6 +20,8 @@ class WordRowItem extends StatelessWidget {
     super.key,
     required this.controllers,
     required this.onRemove,
+    required this.onSubmitted,
+    this.isOriginalRtl = false,
     this.showErrors = false,
   });
 
@@ -34,6 +40,10 @@ class WordRowItem extends StatelessWidget {
             child: NayzaTextField(
               controller: controllers.original,
               focusNode: controllers.focusNode,
+              isRtl: isOriginalRtl,
+              textInputAction: TextInputAction.next,
+              onSubmitted: (_) =>
+                  controllers.translationFocusNode.requestFocus(),
               label: l10n.wordPlaceholder,
               hint: l10n.wordPlaceholder,
               autovalidateMode: autovalidateMode,
@@ -47,6 +57,10 @@ class WordRowItem extends StatelessWidget {
           Expanded(
             child: NayzaTextField(
               controller: controllers.translation,
+              focusNode: controllers.translationFocusNode,
+              isRtl: Directionality.of(context) == TextDirection.rtl,
+              textInputAction: TextInputAction.next,
+              onSubmitted: (_) => onSubmitted(),
               label: l10n.translationPlaceholder,
               hint: l10n.translationPlaceholder,
               autovalidateMode: autovalidateMode,
@@ -58,6 +72,7 @@ class WordRowItem extends StatelessWidget {
           ),
           IconButton(
             onPressed: onRemove,
+            tooltip: l10n.delete,
             icon: const Icon(LucideIcons.trash2, color: AppTheme.error, size: 20),
           ),
         ],

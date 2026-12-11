@@ -4,6 +4,7 @@ import 'package:nayza_vocab/core/services/analytics_service.dart';
 import 'package:nayza_vocab/core/services/fcm_service.dart';
 import 'package:nayza_vocab/core/services/notification_service.dart';
 import 'package:nayza_vocab/core/utils/audio_helper.dart';
+import 'package:nayza_vocab/features/vocabulary/domain/entities/quiz_setup.dart';
 
 class SettingsProvider with ChangeNotifier {
   final SharedPreferences _prefs;
@@ -33,6 +34,7 @@ class SettingsProvider with ChangeNotifier {
 
   void _loadSettings() {
     _isMuted = _prefs.getBool('is_muted') ?? false;
+    AudioHelper().restoreMuted(_isMuted);
     _languageCode = _prefs.getString('language_code') ?? 'uz';
     _hasSeenOnboarding = _prefs.getBool('has_seen_onboarding') ?? false;
     _speechRate = _prefs.getDouble('tts_speech_rate') ?? 0.5;
@@ -67,8 +69,21 @@ class SettingsProvider with ChangeNotifier {
 
   Future<void> toggleMute() async {
     _isMuted = !_isMuted;
+    AudioHelper().isMuted = _isMuted;
     await _prefs.setBool('is_muted', _isMuted);
     notifyListeners();
+  }
+
+  QuizSetup get lastQuizSetup => QuizSetup.fromStored(
+        mode: _prefs.getString('last_quiz_mode'),
+        direction: _prefs.getString('last_quiz_direction'),
+        wordLimit: _prefs.getInt('last_quiz_word_limit'),
+      );
+
+  Future<void> saveQuizSetup(QuizSetup setup) async {
+    await _prefs.setString('last_quiz_mode', setup.mode.name);
+    await _prefs.setString('last_quiz_direction', setup.direction.name);
+    await _prefs.setInt('last_quiz_word_limit', setup.wordLimit ?? 0);
   }
 
   Future<void> setLanguage(String code) async {

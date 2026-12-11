@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
 import 'package:nayza_vocab/core/utils/language_codes.dart';
 import 'package:nayza_vocab/core/widgets/nayza_widgets.dart';
@@ -11,7 +12,19 @@ class AddEditWordDialog extends StatefulWidget {
   final WordModel? word;
   final String? setId;
 
-  const AddEditWordDialog({super.key, this.word, this.setId});
+  /// Language of a new word, usually the one used in the set.
+  final String? initialLangCode;
+
+  /// Shows a delete button; called after the dialog is closed.
+  final VoidCallback? onDelete;
+
+  const AddEditWordDialog({
+    super.key,
+    this.word,
+    this.setId,
+    this.initialLangCode,
+    this.onDelete,
+  });
 
   @override
   State<AddEditWordDialog> createState() => _AddEditWordDialogState();
@@ -28,7 +41,7 @@ class _AddEditWordDialogState extends State<AddEditWordDialog> {
     super.initState();
     _originalController = TextEditingController(text: widget.word?.original ?? '');
     _translationController = TextEditingController(text: widget.word?.translation ?? '');
-    final langCode = widget.word?.langCode;
+    final langCode = widget.word?.langCode ?? widget.initialLangCode;
     _selectedLangCode =
         LanguageCodes.normalize(langCode) ?? langCode ?? LanguageCodes.fallback;
   }
@@ -61,14 +74,33 @@ class _AddEditWordDialogState extends State<AddEditWordDialog> {
     );
     Navigator.of(context).pop(newWord);
   }
+
+  void _delete() {
+    Navigator.of(context).pop();
+    widget.onDelete?.call();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return AlertDialog(
+      scrollable: true,
       backgroundColor: AppTheme.surfaceNavy,
-      title: Text(
-        widget.word == null ? l10n.addWord : l10n.editWord,
-        style: const TextStyle(color: AppTheme.electricGold),
+      title: Row(
+        children: [
+          Expanded(
+            child: Text(
+              widget.word == null ? l10n.addWord : l10n.editWord,
+              style: const TextStyle(color: AppTheme.electricGold),
+            ),
+          ),
+          if (widget.onDelete != null)
+            IconButton(
+              icon: const Icon(LucideIcons.trash2, color: AppTheme.error, size: 20),
+              tooltip: l10n.delete,
+              onPressed: _delete,
+            ),
+        ],
       ),
       content: Form(
         key: _formKey,
@@ -77,6 +109,8 @@ class _AddEditWordDialogState extends State<AddEditWordDialog> {
           children: [
             NayzaTextField(
               controller: _originalController,
+              isRtl: LanguageCodes.isRtl(_selectedLangCode),
+              textInputAction: TextInputAction.next,
               label: l10n.wordPlaceholder,
               hint: l10n.wordPlaceholder,
               validator: (v) => (v ?? '').trim().isEmpty ? l10n.fieldRequired : null,
@@ -84,6 +118,8 @@ class _AddEditWordDialogState extends State<AddEditWordDialog> {
             const SizedBox(height: 16),
             NayzaTextField(
               controller: _translationController,
+              isRtl: Directionality.of(context) == TextDirection.rtl,
+              onSubmitted: (_) => _save(),
               label: l10n.translationPlaceholder,
               hint: l10n.translationPlaceholder,
               validator: (v) => (v ?? '').trim().isEmpty ? l10n.fieldRequired : null,

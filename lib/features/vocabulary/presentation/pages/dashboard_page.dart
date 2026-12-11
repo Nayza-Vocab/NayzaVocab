@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
-import 'package:nayza_vocab/core/utils/audio_helper.dart';
-import 'package:nayza_vocab/features/settings/presentation/provider/settings_provider.dart';
+import 'package:nayza_vocab/core/widgets/mute_button.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/folder_model.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/dialogs/create_or_rename_folder_dialog.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/dialogs/delete_folder_dialog.dart';
@@ -60,7 +59,6 @@ class _DashboardPageState extends State<DashboardPage> {
   @override
   Widget build(BuildContext context) {
     final vocabSetProvider = context.watch<VocabSetProvider>();
-    final settings = context.watch<SettingsProvider>();
     final l10n = AppLocalizations.of(context)!;
 
     final filteredFolders = vocabSetProvider.folders.where((f) {
@@ -73,17 +71,7 @@ class _DashboardPageState extends State<DashboardPage> {
       appBar: AppBar(
         title: Text(l10n.appTitle.toUpperCase()),
         actions: [
-          IconButton(
-            icon: Icon(
-              settings.isMuted ? LucideIcons.volumeX : LucideIcons.volume2,
-              color: AppTheme.electricGold,
-            ),
-            tooltip: settings.isMuted ? l10n.muteOn : l10n.muteOff,
-            onPressed: () {
-              settings.toggleMute();
-              AudioHelper().isMuted = settings.isMuted;
-            },
-          ),
+          const MuteButton(),
           IconButton(
             icon: const Icon(LucideIcons.folderPlus, color: AppTheme.electricGold),
             tooltip: l10n.createFolder,

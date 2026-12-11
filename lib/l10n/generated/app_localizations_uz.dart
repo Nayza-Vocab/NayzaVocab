@@ -736,4 +736,82 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get libraryUnavailable => 'Onlayn kutubxona hozircha mavjud emas.';
+
+  @override
+  String get leaveTitle => 'Chiqib ketasizmi?';
+
+  @override
+  String get leaveFormMessage =>
+      'Yozgan so\'zlaringiz hali saqlanmagan, chiqsangiz yo\'qoladi.';
+
+  @override
+  String get leaveQuizMessage =>
+      'Test tugamagan. Hozirgacha bergan javoblaringiz hisobga olingan.';
+
+  @override
+  String get leave => 'Chiqish';
+
+  @override
+  String get stay => 'Qolish';
+
+  @override
+  String get saveFailed => 'Saqlab bo\'lmadi. Qayta urinib ko\'ring.';
+
+  @override
+  String wordDeleted(String word) {
+    return 'O\'chirildi: $word';
+  }
+
+  @override
+  String get undo => 'Qaytarish';
+
+  @override
+  String get listen => 'Eshitish';
+
+  @override
+  String get soundIsOff => 'Ilovada ovoz o\'chirilgan.';
+
+  @override
+  String deleteFolderTitle(String title) {
+    return '"$title" papkasi o\'chirilsinmi?';
+  }
+
+  @override
+  String get deleteEmptyFolderMessage => 'Papka bo\'sh.';
+
+  @override
+  String deleteFolderMessage(int sets, int words) {
+    return 'Ichida $sets ta to\'plam, $words ta so\'z bor. Ularni qoldirib, faqat papkani o\'chirish mumkin.';
+  }
+
+  @override
+  String get deleteFolderOnly => 'Faqat papkani';
+
+  @override
+  String get deleteFolderWithSets => 'To\'plamlari bilan o\'chirish';
+
+  @override
+  String get wordLimitTitle => 'So\'zlar soni';
+
+  @override
+  String allWordsCount(int count) {
+    return 'Hammasi ($count)';
+  }
+
+  @override
+  String get continueLabel => 'Davom etish';
+
+  @override
+  String get showAnswer => 'Javobni ko\'rish';
+
+  @override
+  String get wordsToReview => 'Takrorlash kerak bo\'lgan so\'zlar';
+
+  @override
+  String repeatMistakes(int count) {
+    return 'Xatolarni takrorlash ($count)';
+  }
+
+  @override
+  String get repeatAll => 'Hammasini qaytadan';
 }

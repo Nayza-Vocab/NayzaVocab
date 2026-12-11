@@ -11,6 +11,13 @@ class QuizRouteArgs {
     this.direction = QuizDirection.originalToTranslation,
   });
 
+  /// Route of the screen that runs this kind of test.
+  String get routeName => switch (mode) {
+        QuizMode.flashcard => 'flashcard-quiz',
+        QuizMode.matching => 'matching-game',
+        QuizMode.choice || QuizMode.input || null => 'quiz',
+      };
+
   /// Falls back to defaults when [extra] is missing or has another type.
   factory QuizRouteArgs.from(Object? extra) {
     return extra is QuizRouteArgs ? extra : const QuizRouteArgs();

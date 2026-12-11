@@ -1,6 +1,6 @@
 import 'dart:ui' show Locale;
 
-import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
+import 'package:flutter/foundation.dart' show ValueNotifier, debugPrint, kIsWeb;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:nayza_vocab/core/services/notification_channel_helper.dart';
 import 'package:nayza_vocab/core/services/notification_storage.dart';
@@ -16,7 +16,10 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin _notificationsPlugin =
       FlutterLocalNotificationsPlugin();
 
-  static String? lastPayload;
+  static const String dailyReminderPayload = 'daily_reminder';
+
+  /// Payload of a tapped notification that the UI has not handled yet.
+  static final ValueNotifier<String?> pendingPayload = ValueNotifier(null);
   bool _initialized = false;
   bool _isRequestingPermission = false;
 
@@ -40,16 +43,22 @@ class NotificationService {
 
     await _notificationsPlugin.initialize(
       settings: settings,
-      onDidReceiveNotificationResponse: (NotificationResponse response) async {
+      onDidReceiveNotificationResponse: (NotificationResponse response) {
         debugPrint('🔔 [NotificationService] Tapped: ${response.payload}');
-        lastPayload = response.payload;
-        if (response.payload == 'daily_reminder') {
-          await _rescheduleFromPrefs();
-        }
+        pendingPayload.value = response.payload;
       },
     );
 
     await NotificationChannelHelper.createChannels(_notificationsPlugin);
+    await _readLaunchPayload();
+  }
+
+  /// A tap that starts a closed app is not reported to the callback above.
+  Future<void> _readLaunchPayload() async {
+    final details =
+        await _notificationsPlugin.getNotificationAppLaunchDetails();
+    if (details == null || !details.didNotificationLaunchApp) return;
+    pendingPayload.value = details.notificationResponse?.payload;
   }
 
   Future<void> requestPermissions() async {
@@ -133,46 +142,20 @@ class NotificationService {
       ),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,
-      payload: 'daily_reminder',
+      payload: dailyReminderPayload,
     );
 
     debugPrint('⏰ [NotificationService] Daily repeating scheduled: $scheduled');
   }
 
-  Future<void> checkAndRescheduleOnLaunch() async {
+  /// Some phones drop scheduled alarms when the app is killed, so the saved
+  /// reminder is scheduled again at every start.
+  Future<void> rescheduleOnLaunch() async {
     if (kIsWeb) return;
 
     final reminder = await NotificationStorage.getReminderTime();
     if (reminder == null) return;
-
-    final wasShown = await NotificationStorage.wasShownToday();
-    if (!wasShown) {
-      final now = DateTime.now();
-      final reminderToday =
-          DateTime(now.year, now.month, now.day, reminder.hour, reminder.minute);
-
-      if (now.isAfter(reminderToday)) {
-        debugPrint(
-            '⚠️ [NotificationService] Missed reminder detected — showing fallback');
-        final l10n = await _getLocalizedStrings();
-        await showInstantNotification(
-          l10n.dailyReminderNotifTitle,
-          l10n.dailyReminderNotifBody,
-        );
-        await NotificationStorage.markShownToday();
-      }
-    }
-
     await scheduleDailyReminder(hour: reminder.hour, minute: reminder.minute);
-  }
-
-  Future<void> _rescheduleFromPrefs() async {
-    final reminder = await NotificationStorage.getReminderTime();
-    if (reminder == null) return;
-
-    await NotificationStorage.markShownToday();
-    await scheduleDailyReminder(hour: reminder.hour, minute: reminder.minute);
-    debugPrint('🔁 [NotificationService] Rescheduled for tomorrow');
   }
 
   Future<void> cancelAll() async {

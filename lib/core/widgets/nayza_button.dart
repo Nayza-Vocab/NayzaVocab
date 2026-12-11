@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
 
+/// Use [filled] for the single main action of a screen and [outlined] for
+/// everything next to it.
+enum NayzaButtonVariant { filled, outlined }
+
 class NayzaButton extends StatefulWidget {
   final String text;
-  final VoidCallback onPressed;
+
+  /// Null makes the button look and behave as disabled.
+  final VoidCallback? onPressed;
+  final NayzaButtonVariant variant;
+  final bool isLoading;
   final IconData? icon;
   final Color? color;
   final bool isFullWidth;
@@ -16,6 +24,8 @@ class NayzaButton extends StatefulWidget {
     super.key,
     required this.text,
     required this.onPressed,
+    this.variant = NayzaButtonVariant.filled,
+    this.isLoading = false,
     this.icon,
     this.color,
     this.isFullWidth = true,
@@ -29,96 +39,113 @@ class NayzaButton extends StatefulWidget {
   State<NayzaButton> createState() => _NayzaButtonState();
 }
 
-class _NayzaButtonState extends State<NayzaButton> with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _scaleAnimation;
+class _NayzaButtonState extends State<NayzaButton> {
+  static const double _disabledOpacity = 0.4;
+  static final BorderRadius _radius = BorderRadius.circular(16);
 
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 150),
-    );
-    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.95).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
-  }
+  bool _isPressed = false;
 
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+  bool get _isEnabled => widget.onPressed != null && !widget.isLoading;
+  bool get _isFilled => widget.variant == NayzaButtonVariant.filled;
+  Color get _color => widget.color ?? AppTheme.electricGold;
+  Color get _contentColor => _isFilled ? AppTheme.surfaceNavy : _color;
 
   @override
   Widget build(BuildContext context) {
-    final double buttonHeight = widget.height ?? 54.0;
-    final double iconSz = widget.iconSize ?? 18.0;
-    final double fontSz = widget.fontSize ?? 14.0;
-
-    return GestureDetector(
-      onTapDown: (_) => _controller.forward(),
-      onTapUp: (_) => _controller.reverse(),
-      onTapCancel: () => _controller.reverse(),
-      onTap: widget.onPressed,
-      child: ScaleTransition(
-        scale: _scaleAnimation,
-        child: Container(
-          width: widget.isFullWidth ? double.infinity : null,
-          height: buttonHeight,
-          padding: widget.padding ?? const EdgeInsets.symmetric(horizontal: 12),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                widget.color ?? AppTheme.electricGold,
-                (widget.color ?? AppTheme.electricGold).withValues(alpha: 0.85),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+    return Semantics(
+      button: true,
+      enabled: _isEnabled,
+      child: AnimatedScale(
+        scale: _isPressed ? 0.95 : 1,
+        duration: const Duration(milliseconds: 150),
+        curve: Curves.easeInOut,
+        child: Opacity(
+          opacity: _isEnabled || widget.isLoading ? 1 : _disabledOpacity,
+          child: Material(
+            color: Colors.transparent,
+            child: Ink(
+              width: widget.isFullWidth ? double.infinity : null,
+              height: widget.height ?? 54,
+              decoration: _buildDecoration(),
+              child: InkWell(
+                onTap: _isEnabled ? widget.onPressed : null,
+                onHighlightChanged: (isPressed) {
+                  if (mounted) setState(() => _isPressed = isPressed);
+                },
+                borderRadius: _radius,
+                child: Padding(
+                  padding: widget.padding ??
+                      const EdgeInsets.symmetric(horizontal: 12),
+                  child: _buildContent(),
+                ),
+              ),
             ),
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: (widget.color ?? AppTheme.electricGold).withValues(alpha: 0.3),
-                blurRadius: 12,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: widget.isFullWidth ? MainAxisSize.max : MainAxisSize.min,
-            children: [
-              if (widget.icon != null) ...[
-                Icon(
-                  widget.icon,
-                  color: AppTheme.surfaceNavy,
-                  size: iconSz,
-                ),
-                const SizedBox(width: 8),
-              ],
-              Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.center,
-                  child: Text(
-                    widget.text.toUpperCase(),
-                    maxLines: 1,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppTheme.surfaceNavy,
-                      fontWeight: FontWeight.bold,
-                      fontSize: fontSz,
-                      letterSpacing: 0.8,
-                    ),
-                  ),
-                ),
-              ),
-            ],
           ),
         ),
       ),
+    );
+  }
+
+  BoxDecoration _buildDecoration() {
+    if (!_isFilled) {
+      return BoxDecoration(
+        borderRadius: _radius,
+        border: Border.all(color: _color, width: 1.5),
+      );
+    }
+    return BoxDecoration(
+      borderRadius: _radius,
+      gradient: LinearGradient(
+        colors: [_color, _color.withValues(alpha: 0.85)],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ),
+      boxShadow: [
+        if (_isEnabled)
+          BoxShadow(
+            color: _color.withValues(alpha: 0.3),
+            blurRadius: 12,
+            offset: const Offset(0, 6),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildContent() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: widget.isFullWidth ? MainAxisSize.max : MainAxisSize.min,
+      children: [
+        if (widget.isLoading) ...[
+          SizedBox.square(
+            dimension: 18,
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              color: _contentColor,
+            ),
+          ),
+          const SizedBox(width: 8),
+        ] else if (widget.icon != null) ...[
+          Icon(widget.icon, color: _contentColor, size: widget.iconSize ?? 18),
+          const SizedBox(width: 8),
+        ],
+        Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              widget.text.toUpperCase(),
+              maxLines: 1,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: _contentColor,
+                fontWeight: FontWeight.bold,
+                fontSize: widget.fontSize ?? 14,
+                letterSpacing: 0.8,
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

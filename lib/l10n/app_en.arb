@@ -360,5 +360,65 @@
     }
   },
   "voiceUnavailable": "Your device has no voice for this language.",
-  "libraryUnavailable": "The online library is not available right now."
+  "libraryUnavailable": "The online library is not available right now.",
+  "leaveTitle": "Leave this screen?",
+  "leaveFormMessage": "The words you entered are not saved yet and will be lost.",
+  "leaveQuizMessage": "The test is not finished. Your answers so far are already counted.",
+  "leave": "Leave",
+  "stay": "Stay",
+  "saveFailed": "Could not save. Please try again.",
+  "wordDeleted": "Deleted: {word}",
+  "@wordDeleted": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "listen": "Listen",
+  "soundIsOff": "Sound is off in the app.",
+  "deleteFolderTitle": "Delete the folder \"{title}\"?",
+  "@deleteFolderTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteEmptyFolderMessage": "The folder is empty.",
+  "deleteFolderMessage": "Sets inside: {sets}, words: {words}. You can keep them and delete only the folder.",
+  "@deleteFolderMessage": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteFolderOnly": "Only the folder",
+  "deleteFolderWithSets": "Delete with sets",
+  "wordLimitTitle": "Number of words",
+  "allWordsCount": "All ({count})",
+  "@allWordsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "continueLabel": "Continue",
+  "showAnswer": "Show answer",
+  "wordsToReview": "Words to review",
+  "repeatMistakes": "Repeat mistakes ({count})",
+  "@repeatMistakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatAll": "Repeat all"
 }

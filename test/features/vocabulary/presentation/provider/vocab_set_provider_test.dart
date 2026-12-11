@@ -73,6 +73,41 @@ void main() {
       verify(() => mockBox.put('s', set)).called(1);
     });
 
+    group('deleteFolder', () {
+      setUp(() {
+        final set = VocabSetModel(
+          id: 's',
+          title: 'S',
+          words: [],
+          createdAt: DateTime(2026),
+          folderId: 'f',
+        );
+        when(() => mockBox.values).thenReturn([set]);
+        when(() => mockFolderBox.values).thenReturn([
+          FolderModel(id: 'f', title: 'F', createdAt: DateTime(2026)),
+        ]);
+        when(() => mockBox.delete(any<dynamic>())).thenAnswer((_) async => {});
+        when(() => mockFolderBox.delete(any<dynamic>())).thenAnswer((_) async => {});
+        provider = VocabSetProvider(mockBox, mockFolderBox);
+      });
+
+      test('keeps the sets and takes them out of the folder', () async {
+        await provider.deleteFolder('f', keepSets: true);
+
+        final saved = verify(() => mockBox.put('s', captureAny())).captured;
+        expect((saved.single as VocabSetModel).folderId, isNull);
+        verifyNever(() => mockBox.delete(any<dynamic>()));
+        verify(() => mockFolderBox.delete('f')).called(1);
+      });
+
+      test('deletes the sets when asked to', () async {
+        await provider.deleteFolder('f', keepSets: false);
+
+        verify(() => mockBox.delete('s')).called(1);
+        verify(() => mockFolderBox.delete('f')).called(1);
+      });
+    });
+
     test('deleteVocabSet removes from box and reloads', () async {
       when(() => mockBox.delete(any<dynamic>())).thenAnswer((_) async => {});
       

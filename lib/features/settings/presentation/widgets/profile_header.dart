@@ -50,16 +50,16 @@ class ProfileHeader extends StatelessWidget {
                 child: NayzaIcon(size: 42, color: AppTheme.electricGold),
               ),
             ),
-            GestureDetector(
-              onTap: () => EditProfileDialog.show(context, settings),
-              child: Container(
-                padding: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  color: AppTheme.electricGold,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppTheme.darkNavy, width: 2),
-                ),
-                child: const Icon(LucideIcons.edit2, size: 14, color: AppTheme.darkNavy),
+            Material(
+              color: AppTheme.electricGold,
+              shape: const CircleBorder(
+                side: BorderSide(color: AppTheme.darkNavy, width: 2),
+              ),
+              child: IconButton(
+                icon: const Icon(LucideIcons.edit2, size: 16, color: AppTheme.darkNavy),
+                tooltip: l10n.editProfile,
+                constraints: const BoxConstraints.tightFor(width: 44, height: 44),
+                onPressed: () => EditProfileDialog.show(context, settings),
               ),
             ),
           ],
@@ -76,13 +76,6 @@ class ProfileHeader extends StatelessWidget {
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0.5,
               ),
-            ),
-            const SizedBox(width: 6),
-            IconButton(
-              icon: const Icon(LucideIcons.pencil, size: 16, color: AppTheme.textDim),
-              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-              padding: EdgeInsets.zero,
-              onPressed: () => EditProfileDialog.show(context, settings),
             ),
           ],
         ),

@@ -740,4 +740,83 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get libraryUnavailable =>
       'Die Online-Bibliothek ist derzeit nicht verfügbar.';
+
+  @override
+  String get leaveTitle => 'Seite verlassen?';
+
+  @override
+  String get leaveFormMessage =>
+      'Deine Wörter sind noch nicht gespeichert und gehen verloren.';
+
+  @override
+  String get leaveQuizMessage =>
+      'Der Test ist nicht beendet. Deine bisherigen Antworten sind schon gezählt.';
+
+  @override
+  String get leave => 'Verlassen';
+
+  @override
+  String get stay => 'Bleiben';
+
+  @override
+  String get saveFailed =>
+      'Speichern fehlgeschlagen. Bitte versuche es erneut.';
+
+  @override
+  String wordDeleted(String word) {
+    return 'Gelöscht: $word';
+  }
+
+  @override
+  String get undo => 'Rückgängig';
+
+  @override
+  String get listen => 'Anhören';
+
+  @override
+  String get soundIsOff => 'Der Ton ist in der App ausgeschaltet.';
+
+  @override
+  String deleteFolderTitle(String title) {
+    return 'Ordner „$title“ löschen?';
+  }
+
+  @override
+  String get deleteEmptyFolderMessage => 'Der Ordner ist leer.';
+
+  @override
+  String deleteFolderMessage(int sets, int words) {
+    return 'Sammlungen im Ordner: $sets, Wörter: $words. Du kannst sie behalten und nur den Ordner löschen.';
+  }
+
+  @override
+  String get deleteFolderOnly => 'Nur den Ordner';
+
+  @override
+  String get deleteFolderWithSets => 'Mit Sammlungen löschen';
+
+  @override
+  String get wordLimitTitle => 'Anzahl der Wörter';
+
+  @override
+  String allWordsCount(int count) {
+    return 'Alle ($count)';
+  }
+
+  @override
+  String get continueLabel => 'Weiter';
+
+  @override
+  String get showAnswer => 'Antwort zeigen';
+
+  @override
+  String get wordsToReview => 'Wörter zum Wiederholen';
+
+  @override
+  String repeatMistakes(int count) {
+    return 'Fehler wiederholen ($count)';
+  }
+
+  @override
+  String get repeatAll => 'Alles wiederholen';
 }

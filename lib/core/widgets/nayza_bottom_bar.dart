@@ -74,31 +74,35 @@ class NayzaBottomBar extends StatelessWidget {
   }
 
   Widget _buildCentralButton(BuildContext context) {
-    return GestureDetector(
-      onTap: onCentralTap,
-      child: Container(
-        width: 58,
-        height: 58,
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [AppTheme.electricGold, Color(0xFFFFD700)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          shape: BoxShape.circle,
-          border: Border.all(color: AppTheme.surfaceNavy, width: 4),
-          boxShadow: [
-            BoxShadow(
-              color: AppTheme.electricGold.withValues(alpha: 0.45),
-              blurRadius: 14,
-              offset: const Offset(0, 4),
+    return Semantics(
+      button: true,
+      label: AppLocalizations.of(context)!.library,
+      child: GestureDetector(
+        onTap: onCentralTap,
+        child: Container(
+          width: 58,
+          height: 58,
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [AppTheme.electricGold, AppTheme.electricGold],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
             ),
-          ],
-        ),
-        child: const Center(
-          child: NayzaIcon(
-            color: AppTheme.surfaceNavy,
-            size: 26,
+            shape: BoxShape.circle,
+            border: Border.all(color: AppTheme.surfaceNavy, width: 4),
+            boxShadow: [
+              BoxShadow(
+                color: AppTheme.electricGold.withValues(alpha: 0.45),
+                blurRadius: 14,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: const Center(
+            child: NayzaIcon(
+              color: AppTheme.surfaceNavy,
+              size: 26,
+            ),
           ),
         ),
       ),

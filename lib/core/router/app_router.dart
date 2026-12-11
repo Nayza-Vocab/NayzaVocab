@@ -75,7 +75,11 @@ class AppRouter {
           path: '/difficult-set-details',
           name: 'difficult-set-details',
           pageBuilder: (context, state) {
-            final set = state.extra as VocabSetModel;
+            final set = state.extra;
+            // The extra is lost when the app is restored from the background.
+            if (set is! VocabSetModel) {
+              return buildCustomPageTransition(const DifficultWordsScreen());
+            }
             return buildCustomPageTransition(
                 DifficultSetDetailsScreen(virtualSet: set));
           },

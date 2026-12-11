@@ -2,6 +2,8 @@ import 'package:nayza_vocab/features/vocabulary/data/models/word_model.dart';
 
 enum QuizMode { choice, input, flashcard, matching }
 
+enum QuizAnswerState { waiting, correct, wrong }
+
 enum QuizDirection { originalToTranslation, translationToOriginal, random }
 
 class QuizQuestion {

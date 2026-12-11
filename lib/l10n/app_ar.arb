@@ -360,5 +360,65 @@
     }
   },
   "voiceUnavailable": "لا يوجد صوت لهذه اللغة على جهازك.",
-  "libraryUnavailable": "المكتبة عبر الإنترنت غير متاحة حاليًا."
+  "libraryUnavailable": "المكتبة عبر الإنترنت غير متاحة حاليًا.",
+  "leaveTitle": "هل تريد الخروج؟",
+  "leaveFormMessage": "الكلمات التي أدخلتها لم تُحفظ بعد وستفقدها.",
+  "leaveQuizMessage": "لم ينته الاختبار. تم احتساب إجاباتك حتى الآن.",
+  "leave": "خروج",
+  "stay": "البقاء",
+  "saveFailed": "تعذر الحفظ. حاول مرة أخرى.",
+  "wordDeleted": "تم الحذف: {word}",
+  "@wordDeleted": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "تراجع",
+  "listen": "استماع",
+  "soundIsOff": "الصوت مغلق في التطبيق.",
+  "deleteFolderTitle": "حذف المجلد \"{title}\"؟",
+  "@deleteFolderTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteEmptyFolderMessage": "المجلد فارغ.",
+  "deleteFolderMessage": "المجموعات في الداخل: {sets}، الكلمات: {words}. يمكنك الاحتفاظ بها وحذف المجلد فقط.",
+  "@deleteFolderMessage": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteFolderOnly": "المجلد فقط",
+  "deleteFolderWithSets": "حذف مع المجموعات",
+  "wordLimitTitle": "عدد الكلمات",
+  "allWordsCount": "الكل ({count})",
+  "@allWordsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "continueLabel": "متابعة",
+  "showAnswer": "إظهار الإجابة",
+  "wordsToReview": "كلمات للمراجعة",
+  "repeatMistakes": "تكرار الأخطاء ({count})",
+  "@repeatMistakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatAll": "إعادة الكل"
 }

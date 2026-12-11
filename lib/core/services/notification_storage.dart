@@ -19,19 +19,6 @@ class NotificationStorage {
     return (hour: hour, minute: minute);
   }
 
-  static Future<void> markShownToday() async {
-    final prefs = await SharedPreferences.getInstance();
-    final now = DateTime.now();
-    await prefs.setString(_prefLastShown, '${now.year}-${now.month}-${now.day}');
-  }
-
-  static Future<bool> wasShownToday() async {
-    final prefs = await SharedPreferences.getInstance();
-    final now = DateTime.now();
-    final todayStr = '${now.year}-${now.month}-${now.day}';
-    return prefs.getString(_prefLastShown) == todayStr;
-  }
-
   static Future<void> clearAll() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_prefHour);

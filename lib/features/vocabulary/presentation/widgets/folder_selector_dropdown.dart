@@ -23,14 +23,23 @@ class FolderSelectorDropdown extends StatelessWidget {
       builder: (context, provider, child) {
         return DropdownButtonFormField<String?>(
           initialValue: selectedFolderId,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.folderName,
             prefixIcon: const Icon(LucideIcons.folder, size: 20, color: AppTheme.electricGold),
           ),
           dropdownColor: AppTheme.surfaceNavy,
           items: [
-            DropdownMenuItem(value: null, child: Text(l10n.noFolder)),
-            ...provider.folders.map((f) => DropdownMenuItem(value: f.id, child: Text(f.title))),
+            DropdownMenuItem(
+              value: null,
+              child: Text(l10n.noFolder, overflow: TextOverflow.ellipsis),
+            ),
+            ...provider.folders.map(
+              (f) => DropdownMenuItem(
+                value: f.id,
+                child: Text(f.title, overflow: TextOverflow.ellipsis),
+              ),
+            ),
           ],
           onChanged: onChanged,
         );

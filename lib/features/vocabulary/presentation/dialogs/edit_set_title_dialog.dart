@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/vocab_set_model.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/provider/vocab_set_provider.dart';
+import 'package:nayza_vocab/features/vocabulary/presentation/widgets/folder_selector_dropdown.dart';
 import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
 import 'package:provider/provider.dart';
 
@@ -47,6 +47,7 @@ class _EditSetTitleDialogState extends State<EditSetTitleDialog> {
           widget.set.copyWith(
             title: newTitle,
             folderId: _selectedFolderId,
+            clearFolder: _selectedFolderId == null,
           ),
         );
     Navigator.of(context).pop();
@@ -57,6 +58,7 @@ class _EditSetTitleDialogState extends State<EditSetTitleDialog> {
     final l10n = AppLocalizations.of(context)!;
 
     return AlertDialog(
+      scrollable: true,
       backgroundColor: AppTheme.surfaceNavy,
       title: Text(
         l10n.editSetTitle,
@@ -72,22 +74,9 @@ class _EditSetTitleDialogState extends State<EditSetTitleDialog> {
             textInputAction: TextInputAction.next,
           ),
           const SizedBox(height: 16),
-          Consumer<VocabSetProvider>(
-            builder: (context, provider, child) {
-              return DropdownButtonFormField<String?>(
-                initialValue: _selectedFolderId,
-                decoration: InputDecoration(
-                  labelText: l10n.folderName,
-                  prefixIcon: const Icon(LucideIcons.folder, size: 20, color: AppTheme.electricGold),
-                ),
-                dropdownColor: AppTheme.surfaceNavy,
-                items: [
-                  DropdownMenuItem(value: null, child: Text(l10n.noFolder)),
-                  ...provider.folders.map((f) => DropdownMenuItem(value: f.id, child: Text(f.title))),
-                ],
-                onChanged: (v) => setState(() => _selectedFolderId = v),
-              );
-            },
+          FolderSelectorDropdown(
+            selectedFolderId: _selectedFolderId,
+            onChanged: (v) => setState(() => _selectedFolderId = v),
           ),
         ],
       ),

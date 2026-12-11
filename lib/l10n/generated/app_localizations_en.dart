@@ -736,4 +736,82 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get libraryUnavailable =>
       'The online library is not available right now.';
+
+  @override
+  String get leaveTitle => 'Leave this screen?';
+
+  @override
+  String get leaveFormMessage =>
+      'The words you entered are not saved yet and will be lost.';
+
+  @override
+  String get leaveQuizMessage =>
+      'The test is not finished. Your answers so far are already counted.';
+
+  @override
+  String get leave => 'Leave';
+
+  @override
+  String get stay => 'Stay';
+
+  @override
+  String get saveFailed => 'Could not save. Please try again.';
+
+  @override
+  String wordDeleted(String word) {
+    return 'Deleted: $word';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get listen => 'Listen';
+
+  @override
+  String get soundIsOff => 'Sound is off in the app.';
+
+  @override
+  String deleteFolderTitle(String title) {
+    return 'Delete the folder "$title"?';
+  }
+
+  @override
+  String get deleteEmptyFolderMessage => 'The folder is empty.';
+
+  @override
+  String deleteFolderMessage(int sets, int words) {
+    return 'Sets inside: $sets, words: $words. You can keep them and delete only the folder.';
+  }
+
+  @override
+  String get deleteFolderOnly => 'Only the folder';
+
+  @override
+  String get deleteFolderWithSets => 'Delete with sets';
+
+  @override
+  String get wordLimitTitle => 'Number of words';
+
+  @override
+  String allWordsCount(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get showAnswer => 'Show answer';
+
+  @override
+  String get wordsToReview => 'Words to review';
+
+  @override
+  String repeatMistakes(int count) {
+    return 'Repeat mistakes ($count)';
+  }
+
+  @override
+  String get repeatAll => 'Repeat all';
 }

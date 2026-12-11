@@ -2,19 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:nayza_vocab/core/utils/audio_helper.dart';
 import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
 
-/// Speaks [text] and tells the user when the device has no voice for it,
-/// instead of reading the word with an English accent.
+/// Speaks [text] and tells the user when nothing can be heard: the sound is
+/// off, or the device has no voice for the language.
 void speakWithFeedback(BuildContext context, String text, {String? langCode}) {
   final messenger = ScaffoldMessenger.of(context);
-  final message = AppLocalizations.of(context)!.voiceUnavailable;
+  final l10n = AppLocalizations.of(context)!;
+
+  void showMessage(String message) {
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  if (AudioHelper().isMuted) {
+    showMessage(l10n.soundIsOff);
+    return;
+  }
 
   AudioHelper().speak(
     text,
     langCode: langCode,
-    onVoiceUnavailable: () {
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(message)));
-    },
+    onVoiceUnavailable: () => showMessage(l10n.voiceUnavailable),
   );
 }

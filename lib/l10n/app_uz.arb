@@ -360,5 +360,65 @@
     }
   },
   "voiceUnavailable": "Telefoningizda bu til uchun ovoz yo'q.",
-  "libraryUnavailable": "Onlayn kutubxona hozircha mavjud emas."
+  "libraryUnavailable": "Onlayn kutubxona hozircha mavjud emas.",
+  "leaveTitle": "Chiqib ketasizmi?",
+  "leaveFormMessage": "Yozgan so'zlaringiz hali saqlanmagan, chiqsangiz yo'qoladi.",
+  "leaveQuizMessage": "Test tugamagan. Hozirgacha bergan javoblaringiz hisobga olingan.",
+  "leave": "Chiqish",
+  "stay": "Qolish",
+  "saveFailed": "Saqlab bo'lmadi. Qayta urinib ko'ring.",
+  "wordDeleted": "O'chirildi: {word}",
+  "@wordDeleted": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Qaytarish",
+  "listen": "Eshitish",
+  "soundIsOff": "Ilovada ovoz o'chirilgan.",
+  "deleteFolderTitle": "\"{title}\" papkasi o'chirilsinmi?",
+  "@deleteFolderTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteEmptyFolderMessage": "Papka bo'sh.",
+  "deleteFolderMessage": "Ichida {sets} ta to'plam, {words} ta so'z bor. Ularni qoldirib, faqat papkani o'chirish mumkin.",
+  "@deleteFolderMessage": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteFolderOnly": "Faqat papkani",
+  "deleteFolderWithSets": "To'plamlari bilan o'chirish",
+  "wordLimitTitle": "So'zlar soni",
+  "allWordsCount": "Hammasi ({count})",
+  "@allWordsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "continueLabel": "Davom etish",
+  "showAnswer": "Javobni ko'rish",
+  "wordsToReview": "Takrorlash kerak bo'lgan so'zlar",
+  "repeatMistakes": "Xatolarni takrorlash ({count})",
+  "@repeatMistakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatAll": "Hammasini qaytadan"
 }
