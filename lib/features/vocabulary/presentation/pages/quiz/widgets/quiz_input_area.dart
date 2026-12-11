@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
+import 'package:nayza_vocab/core/utils/answer_matcher.dart';
 import 'package:nayza_vocab/core/widgets/nayza_button.dart';
 import 'package:nayza_vocab/features/vocabulary/domain/entities/quiz_models.dart';
 import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
@@ -25,7 +26,7 @@ class QuizInputArea extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final isCorrect =
-        selectedAnswer?.trim().toLowerCase() == question.correctAnswer.toLowerCase();
+        AnswerMatcher.matches(selectedAnswer ?? '', question.correctAnswer);
 
     return Column(
       children: [

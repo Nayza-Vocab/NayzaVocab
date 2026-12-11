@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
+import 'package:nayza_vocab/core/utils/language_codes.dart';
 import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
 
 class LanguageSelectorDropdown extends StatelessWidget {
@@ -18,10 +19,11 @@ class LanguageSelectorDropdown extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return DropdownButtonFormField<String>(
-      initialValue: selectedLangCode,
+      // Null for an unsupported code: the field stays empty instead of failing.
+      initialValue: LanguageCodes.normalize(selectedLangCode),
       decoration: InputDecoration(
         labelText: l10n.languageLabel,
-        prefixIcon: const Icon(LucideIcons.languages, size: 20, color: Color(0xFFFFD700)),
+        prefixIcon: const Icon(LucideIcons.languages, size: 20, color: AppTheme.electricGold),
       ),
       dropdownColor: AppTheme.surfaceNavy,
       items: [

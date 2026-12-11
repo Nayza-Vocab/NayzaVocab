@@ -1341,6 +1341,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Don\'t forget to practice your difficult words today 🚀'**
   String get dailyReminderNotifBody;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill this in'**
+  String get fieldRequired;
+
+  /// No description provided for @incompleteRowsWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete rows: {count}. Enter both the word and its translation.'**
+  String incompleteRowsWarning(int count);
+
+  /// No description provided for @pasteReadyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to add: {count}'**
+  String pasteReadyCount(int count);
+
+  /// No description provided for @pasteSkippedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recognized: {count}. Put - or = between the word and translation.'**
+  String pasteSkippedCount(int count);
+
+  /// No description provided for @importInvalidFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a Nayza Vocab backup or it is damaged.'**
+  String get importInvalidFile;
+
+  /// No description provided for @downloadPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded {done} of {total}. Try again for the rest.'**
+  String downloadPartial(int done, int total);
+
+  /// No description provided for @voiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your device has no voice for this language.'**
+  String get voiceUnavailable;
+
+  /// No description provided for @libraryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The online library is not available right now.'**
+  String get libraryUnavailable;
 }
 
 class _AppLocalizationsDelegate

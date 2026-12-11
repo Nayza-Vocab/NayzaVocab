@@ -321,5 +321,44 @@
   "speedNormal": "عادي (1.0x)",
   "speedFast": "سريع (1.25x)",
   "dailyReminderNotifTitle": "📚 Nayza Vocab: حان وقت المراجعة!",
-  "dailyReminderNotifBody": "لا تنسَ التدرب على كلماتك الصعبة اليوم 🚀"
+  "dailyReminderNotifBody": "لا تنسَ التدرب على كلماتك الصعبة اليوم 🚀",
+  "fieldRequired": "املأ هذا الحقل",
+  "incompleteRowsWarning": "صفوف غير مكتملة: {count}. أدخل الكلمة وترجمتها.",
+  "@incompleteRowsWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteReadyCount": "جاهز للإضافة: {count}",
+  "@pasteReadyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteSkippedCount": "لم يتم التعرف على: {count}. ضع - أو = بين الكلمة والترجمة.",
+  "@pasteSkippedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importInvalidFile": "هذا الملف ليس نسخة احتياطية من Nayza Vocab أو أنه تالف.",
+  "downloadPartial": "تم تنزيل {done} من {total}. حاول مرة أخرى لتنزيل الباقي.",
+  "@downloadPartial": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceUnavailable": "لا يوجد صوت لهذه اللغة على جهازك.",
+  "libraryUnavailable": "المكتبة عبر الإنترنت غير متاحة حاليًا."
 }

@@ -2,28 +2,28 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/provider/library_provider.dart';
-import 'package:nayza_vocab/features/vocabulary/presentation/provider/vocab_set_provider.dart';
 import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
 import 'package:provider/provider.dart';
 
 class LibraryUnitItem extends StatelessWidget {
   final Map<String, dynamic> unit;
+  final bool isInstalled;
   final VoidCallback onDownload;
 
   const LibraryUnitItem({
     super.key,
     required this.unit,
+    required this.isInstalled,
     required this.onDownload,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Consumer2<LibraryProvider, VocabSetProvider>(
-      builder: (context, libraryProvider, vocabProvider, child) {
+    return Consumer<LibraryProvider>(
+      builder: (context, libraryProvider, child) {
         final l10n = AppLocalizations.of(context)!;
         final unitId = unit['id'].toString();
         final isDownloading = libraryProvider.isUnitDownloading(unitId);
-        final isInstalled = vocabProvider.vocabSets.any((s) => s.title == unit['title']);
 
         return Card(
           margin: const EdgeInsets.only(bottom: 8),

@@ -111,13 +111,11 @@ class BookDetailsHeader extends StatelessWidget {
                     child: ElevatedButton.icon(
                       onPressed: onDownloadAll,
                       icon: const Icon(LucideIcons.downloadCloud, size: 18),
-                      label: Flexible(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            l10n.downloadAll,
-                            style: const TextStyle(fontWeight: FontWeight.bold),
-                          ),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          l10n.downloadAll,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ),
                       style: ElevatedButton.styleFrom(

@@ -321,5 +321,44 @@
   "speedNormal": "Standart (1.0x)",
   "speedFast": "Tez (1.25x)",
   "dailyReminderNotifTitle": "📚 Nayza Vocab: Takrorlash vaqti!",
-  "dailyReminderNotifBody": "Bugun qiyin so'zlarni mashq qilishni unutmang 🚀"
+  "dailyReminderNotifBody": "Bugun qiyin so'zlarni mashq qilishni unutmang 🚀",
+  "fieldRequired": "To'ldiring",
+  "incompleteRowsWarning": "To'liq emas: {count} ta qator. So'zni ham, tarjimasini ham kiriting.",
+  "@incompleteRowsWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteReadyCount": "Qo'shishga tayyor: {count}",
+  "@pasteReadyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteSkippedCount": "Tushunilmadi: {count}. So'z va tarjima orasiga - yoki = qo'ying.",
+  "@pasteSkippedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importInvalidFile": "Bu fayl Nayza Vocab zaxirasi emas yoki buzilgan.",
+  "downloadPartial": "{total} tadan {done} tasi yuklandi. Qolganini qayta yuklab ko'ring.",
+  "@downloadPartial": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceUnavailable": "Telefoningizda bu til uchun ovoz yo'q.",
+  "libraryUnavailable": "Onlayn kutubxona hozircha mavjud emas."
 }

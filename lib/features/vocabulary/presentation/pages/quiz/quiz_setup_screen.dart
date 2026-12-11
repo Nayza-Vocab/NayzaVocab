@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:nayza_vocab/core/router/quiz_route_args.dart';
 import 'package:nayza_vocab/core/widgets/nayza_button.dart';
 import 'package:nayza_vocab/features/vocabulary/domain/entities/quiz_models.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/pages/quiz/widgets/quiz_direction_tile.dart';
@@ -27,16 +28,15 @@ class _QuizSetupScreenState extends State<QuizSetupScreen> {
   }
 
   void _startTraining() {
-    if (_selectedMode == QuizMode.flashcard) {
-      context.pushReplacementNamed('flashcard-quiz');
-    } else if (_selectedMode == QuizMode.matching) {
-      context.pushReplacementNamed('matching-game');
-    } else {
-      context.pushReplacementNamed('quiz', extra: {
-        'mode': _selectedMode,
-        'direction': _selectedDirection,
-      });
-    }
+    final routeName = switch (_selectedMode) {
+      QuizMode.flashcard => 'flashcard-quiz',
+      QuizMode.matching => 'matching-game',
+      QuizMode.choice || QuizMode.input => 'quiz',
+    };
+    context.pushReplacementNamed(
+      routeName,
+      extra: QuizRouteArgs(mode: _selectedMode, direction: _selectedDirection),
+    );
   }
 
   @override

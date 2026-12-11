@@ -80,7 +80,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   return LibraryEmptyState(
                     icon: provider.error != null ? LucideIcons.wifiOff : LucideIcons.searchX,
                     title: provider.error != null ? l10n.connectionError : l10n.noResultsFound,
-                    message: provider.error != null ? l10n.noInternetMessage : l10n.noResultsFound,
+                    message: !provider.isAvailable
+                        ? l10n.libraryUnavailable
+                        : provider.error != null
+                            ? l10n.noInternetMessage
+                            : l10n.noResultsFound,
                     buttonText: l10n.tryAgain,
                     onRetry: () {
                       if (provider.error != null) {

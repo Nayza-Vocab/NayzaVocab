@@ -705,4 +705,39 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get dailyReminderNotifBody =>
       'Vergiss nicht, heute deine schwierigen Wörter zu üben 🚀';
+
+  @override
+  String get fieldRequired => 'Bitte ausfüllen';
+
+  @override
+  String incompleteRowsWarning(int count) {
+    return 'Unvollständige Zeilen: $count. Gib Wort und Übersetzung ein.';
+  }
+
+  @override
+  String pasteReadyCount(int count) {
+    return 'Bereit zum Hinzufügen: $count';
+  }
+
+  @override
+  String pasteSkippedCount(int count) {
+    return 'Nicht erkannt: $count. Setze - oder = zwischen Wort und Übersetzung.';
+  }
+
+  @override
+  String get importInvalidFile =>
+      'Diese Datei ist keine Nayza-Vocab-Sicherung oder beschädigt.';
+
+  @override
+  String downloadPartial(int done, int total) {
+    return '$done von $total heruntergeladen. Versuche den Rest erneut.';
+  }
+
+  @override
+  String get voiceUnavailable =>
+      'Auf deinem Gerät gibt es keine Stimme für diese Sprache.';
+
+  @override
+  String get libraryUnavailable =>
+      'Die Online-Bibliothek ist derzeit nicht verfügbar.';
 }

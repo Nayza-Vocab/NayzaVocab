@@ -1,20 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
-import 'package:nayza_vocab/core/utils/audio_helper.dart';
+import 'package:nayza_vocab/core/utils/speech_feedback.dart';
 import 'package:nayza_vocab/features/vocabulary/domain/entities/quiz_models.dart';
 import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
 
 class QuizPromptCard extends StatelessWidget {
   final QuizQuestion question;
   final bool canPlayAudio;
-  final AudioHelper audioHelper;
 
   const QuizPromptCard({
     super.key,
     required this.question,
     required this.canPlayAudio,
-    required this.audioHelper,
   });
 
   @override
@@ -96,7 +94,8 @@ class QuizPromptCard extends StatelessWidget {
             Material(
               color: Colors.transparent,
               child: InkWell(
-                onTap: () => audioHelper.speak(
+                onTap: () => speakWithFeedback(
+                  context,
                   question.displayWord,
                   langCode: question.displayLangCode,
                 ),

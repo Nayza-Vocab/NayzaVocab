@@ -700,4 +700,37 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get dailyReminderNotifBody =>
       'لا تنسَ التدرب على كلماتك الصعبة اليوم 🚀';
+
+  @override
+  String get fieldRequired => 'املأ هذا الحقل';
+
+  @override
+  String incompleteRowsWarning(int count) {
+    return 'صفوف غير مكتملة: $count. أدخل الكلمة وترجمتها.';
+  }
+
+  @override
+  String pasteReadyCount(int count) {
+    return 'جاهز للإضافة: $count';
+  }
+
+  @override
+  String pasteSkippedCount(int count) {
+    return 'لم يتم التعرف على: $count. ضع - أو = بين الكلمة والترجمة.';
+  }
+
+  @override
+  String get importInvalidFile =>
+      'هذا الملف ليس نسخة احتياطية من Nayza Vocab أو أنه تالف.';
+
+  @override
+  String downloadPartial(int done, int total) {
+    return 'تم تنزيل $done من $total. حاول مرة أخرى لتنزيل الباقي.';
+  }
+
+  @override
+  String get voiceUnavailable => 'لا يوجد صوت لهذه اللغة على جهازك.';
+
+  @override
+  String get libraryUnavailable => 'المكتبة عبر الإنترنت غير متاحة حاليًا.';
 }

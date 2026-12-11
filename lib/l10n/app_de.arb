@@ -321,5 +321,44 @@
   "speedNormal": "Normal (1.0x)",
   "speedFast": "Schnell (1.25x)",
   "dailyReminderNotifTitle": "📚 Nayza Vocab: Zeit zum Wiederholen!",
-  "dailyReminderNotifBody": "Vergiss nicht, heute deine schwierigen Wörter zu üben 🚀"
+  "dailyReminderNotifBody": "Vergiss nicht, heute deine schwierigen Wörter zu üben 🚀",
+  "fieldRequired": "Bitte ausfüllen",
+  "incompleteRowsWarning": "Unvollständige Zeilen: {count}. Gib Wort und Übersetzung ein.",
+  "@incompleteRowsWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteReadyCount": "Bereit zum Hinzufügen: {count}",
+  "@pasteReadyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteSkippedCount": "Nicht erkannt: {count}. Setze - oder = zwischen Wort und Übersetzung.",
+  "@pasteSkippedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importInvalidFile": "Diese Datei ist keine Nayza-Vocab-Sicherung oder beschädigt.",
+  "downloadPartial": "{done} von {total} heruntergeladen. Versuche den Rest erneut.",
+  "@downloadPartial": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceUnavailable": "Auf deinem Gerät gibt es keine Stimme für diese Sprache.",
+  "libraryUnavailable": "Die Online-Bibliothek ist derzeit nicht verfügbar."
 }

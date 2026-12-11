@@ -4,6 +4,7 @@ import 'package:nayza_vocab/core/services/analytics_service.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/folder_model.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/vocab_set_model.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/word_model.dart';
+import 'package:nayza_vocab/features/vocabulary/domain/services/vocab_link_repairer.dart';
 import 'package:nayza_vocab/features/vocabulary/domain/services/word_mastery_calculator.dart';
 import 'package:uuid/uuid.dart';
 
@@ -27,11 +28,14 @@ class VocabSetProvider with ChangeNotifier {
   List<FolderModel> get folders => _folders;
 
   void _loadData() {
-    _vocabSets = _vocabSetBox.values.toList();
-    _vocabSets.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-
     _folders = _folderBox.values.toList();
     _folders.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+
+    final folderIds = _folders.map((f) => f.id).toSet();
+    _vocabSets = _vocabSetBox.values
+        .map((s) => VocabLinkRepairer.repair(s, folderIds))
+        .toList();
+    _vocabSets.sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
     _clearCache();
     notifyListeners();
@@ -153,14 +157,6 @@ class VocabSetProvider with ChangeNotifier {
     await updateVocabSet(set.copyWith(words: updatedWords));
   }
 
-  List<String> getAllTranslations() {
-    return _vocabSets
-        .expand((s) => s.words)
-        .map((w) => w.translation.trim())
-        .toSet()
-        .toList();
-  }
-
   List<WordModel> getDifficultWords() {
     return _cachedDifficultWords ??= _vocabSets
         .expand((s) => s.words)
@@ -177,9 +173,9 @@ class VocabSetProvider with ChangeNotifier {
         WordMasteryCalculator.groupIntoVirtualSets(allDifficult);
   }
 
-  Future<void> importData(List<VocabSetModel> sets, List<dynamic> foldersJson) async {
-    for (var f in foldersJson) {
-      await _folderBox.put(f['id'], FolderModel.fromMap(Map<String, dynamic>.from(f as Map)));
+  Future<void> importData(List<VocabSetModel> sets, List<FolderModel> folders) async {
+    for (final folder in folders) {
+      await _folderBox.put(folder.id, folder);
     }
     for (var s in sets) {
       await _vocabSetBox.put(s.id, s);

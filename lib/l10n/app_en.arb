@@ -321,5 +321,44 @@
   "speedNormal": "Normal (1.0x)",
   "speedFast": "Fast (1.25x)",
   "dailyReminderNotifTitle": "📚 Nayza Vocab: Repetition Time!",
-  "dailyReminderNotifBody": "Don't forget to practice your difficult words today 🚀"
+  "dailyReminderNotifBody": "Don't forget to practice your difficult words today 🚀",
+  "fieldRequired": "Fill this in",
+  "incompleteRowsWarning": "Incomplete rows: {count}. Enter both the word and its translation.",
+  "@incompleteRowsWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteReadyCount": "Ready to add: {count}",
+  "@pasteReadyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteSkippedCount": "Not recognized: {count}. Put - or = between the word and translation.",
+  "@pasteSkippedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importInvalidFile": "This file is not a Nayza Vocab backup or it is damaged.",
+  "downloadPartial": "Downloaded {done} of {total}. Try again for the rest.",
+  "@downloadPartial": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceUnavailable": "Your device has no voice for this language.",
+  "libraryUnavailable": "The online library is not available right now."
 }

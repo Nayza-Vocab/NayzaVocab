@@ -5,19 +5,19 @@ import 'export_helper/export_helper.dart'
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kIsWeb, debugPrint;
 import 'package:file_picker/file_picker.dart' as fp;
+import 'package:nayza_vocab/core/error/failures.dart';
+import 'package:nayza_vocab/core/services/backup_parser.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/vocab_set_model.dart';
-import 'package:uuid/uuid.dart';
 import 'dart:io' show File;
 
 class DataService {
-  static const String _appIdentifier = 'NayzaVocab_Backup';
   static const int _currentVersion = 1;
 
   /// Exports the provided sets and optional folders as JSON.
   static Future<void> exportSets(List<VocabSetModel> sets, {List<dynamic>? folders}) async {
     try {
       final exportData = {
-        'app': _appIdentifier,
+        'app': BackupParser.appIdentifier,
         'version': _currentVersion,
         'exportedAt': DateTime.now().toIso8601String(),
         'sets': sets.map((s) => s.toMap()).toList(),
@@ -41,7 +41,7 @@ class DataService {
   static Future<void> shareSingleSet(VocabSetModel set, {required String subject, required String message}) async {
     try {
       final exportData = {
-        'app': _appIdentifier,
+        'app': BackupParser.appIdentifier,
         'version': _currentVersion,
         'exportedAt': DateTime.now().toIso8601String(),
         'sets': [set.toMap()], // Wrapped as a single-set backup
@@ -62,81 +62,27 @@ class DataService {
     }
   }
 
-  /// Opens a file picker and parses JSON backup files.
-  /// Returns a Map with 'sets' and optionally 'folders'.
-  static Future<Map<String, dynamic>> importData({required String importedSuffix}) async {
+  /// Opens a file picker and parses a JSON backup file.
+  /// Returns null when the user cancels; throws [ImportFailure] for bad files.
+  static Future<ImportedBackup?> importData({required String importedSuffix}) async {
+    final result = await fp.FilePicker.platform.pickFiles(
+      type: fp.FileType.custom,
+      allowedExtensions: ['json'],
+      withData: kIsWeb,
+    );
+    if (result == null || result.files.isEmpty) return null;
+
+    final content = await _readContent(result.files.first);
+    return BackupParser.parse(content, importedSuffix: importedSuffix);
+  }
+
+  static Future<String> _readContent(fp.PlatformFile file) async {
     try {
-      final result = await fp.FilePicker.platform.pickFiles(
-        type: fp.FileType.custom,
-        allowedExtensions: ['json'],
-        withData: kIsWeb,
-      );
-
-      if (result == null || result.files.isEmpty) return {};
-
-      String content;
-      if (kIsWeb) {
-        final bytes = result.files.first.bytes;
-        if (bytes == null) throw Exception("Fayl ma'lumotlari bo'sh.");
-        content = utf8.decode(bytes);
-      } else {
-        final file = File(result.files.first.path!);
-        content = await file.readAsString();
-      }
-
-      final uuid = const Uuid();
-      final dynamic decoded = jsonDecode(content);
-      if (decoded is! Map<String, dynamic>) throw Exception('Noto\'g\'ri format.');
-      
-      final Map<String, dynamic> data = decoded;
-      
-      if (data['app'] != _appIdentifier) {
-        throw Exception('Ushbu fayl Nayza Vocab’ga tegishli emas yoki formati noto\'g\'ri.');
-      }
-
-      final List<dynamic> setsJson = (data['sets'] as List<dynamic>?) ?? [];
-      final List<dynamic> foldersJson = (data['folders'] as List<dynamic>?) ?? [];
-      
-      final List<VocabSetModel> importedSets = [];
-      final Map<String, String> folderIdMapping = {}; // Old ID -> New ID
-
-      // 1. Process Folders first
-      for (var fJson in foldersJson) {
-        final Map<String, dynamic> fMap = Map<String, dynamic>.from(fJson as Map<dynamic, dynamic>);
-        final oldId = fMap['id'] as String;
-        final newId = uuid.v4();
-        folderIdMapping[oldId] = newId;
-        
-        fMap['id'] = newId;
-        fMap['title'] = '${fMap['title']} $importedSuffix';
-      }
-
-      // 2. Process Sets
-      for (var sJson in setsJson) {
-        final Map<String, dynamic> setMap = Map<String, dynamic>.from(sJson as Map<dynamic, dynamic>);
-        final baseSet = VocabSetModel.fromMap(setMap);
-        
-        final oldFolderId = setMap['folderId'] as String?;
-        final newFolderId = oldFolderId != null ? folderIdMapping[oldFolderId] : null;
-
-        final freshSet = VocabSetModel(
-          id: uuid.v4(),
-          title: '${baseSet.title} $importedSuffix',
-          createdAt: DateTime.now(),
-          words: baseSet.words.map((w) => w.copyWith(id: uuid.v4())).toList(),
-          folderId: newFolderId,
-        );
-        
-        importedSets.add(freshSet);
-      }
-
-      return {
-        'sets': importedSets,
-        'folders': foldersJson, // These now have new IDs and titles
-      };
-    } catch (e) {
-      debugPrint('DataService: Import Error: $e');
-      rethrow;
+      if (!kIsWeb) return await File(file.path!).readAsString();
+      return utf8.decode(file.bytes!);
+    } catch (e, stack) {
+      debugPrint('DataService: Import read error: $e\n$stack');
+      throw const ImportFailure('The backup file could not be read');
     }
   }
 }

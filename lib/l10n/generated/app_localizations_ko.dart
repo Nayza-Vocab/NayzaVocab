@@ -682,4 +682,36 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get dailyReminderNotifBody => '오늘 어려운 단어를 연습하는 것을 잊지 마세요 🚀';
+
+  @override
+  String get fieldRequired => '입력하세요';
+
+  @override
+  String incompleteRowsWarning(int count) {
+    return '미완성 행: $count. 단어와 번역을 모두 입력하세요.';
+  }
+
+  @override
+  String pasteReadyCount(int count) {
+    return '추가 준비됨: $count';
+  }
+
+  @override
+  String pasteSkippedCount(int count) {
+    return '인식되지 않음: $count. 단어와 번역 사이에 - 또는 =를 넣으세요.';
+  }
+
+  @override
+  String get importInvalidFile => '이 파일은 Nayza Vocab 백업이 아니거나 손상되었습니다.';
+
+  @override
+  String downloadPartial(int done, int total) {
+    return '$total개 중 $done개 다운로드됨. 나머지는 다시 시도하세요.';
+  }
+
+  @override
+  String get voiceUnavailable => '기기에 이 언어의 음성이 없습니다.';
+
+  @override
+  String get libraryUnavailable => '지금은 온라인 라이브러리를 사용할 수 없습니다.';
 }

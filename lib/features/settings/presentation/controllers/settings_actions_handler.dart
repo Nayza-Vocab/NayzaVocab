@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:nayza_vocab/core/error/failures.dart';
 import 'package:nayza_vocab/core/services/data_service.dart';
 import 'package:nayza_vocab/core/services/notification_service.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
 import 'package:nayza_vocab/features/settings/presentation/dialogs/reset_confirm_dialog.dart';
 import 'package:nayza_vocab/features/settings/presentation/provider/settings_provider.dart';
-import 'package:nayza_vocab/features/vocabulary/data/models/vocab_set_model.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/provider/vocab_set_provider.dart';
 import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
 import 'package:provider/provider.dart';
@@ -55,24 +55,24 @@ class SettingsActionsHandler {
     final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context)!;
     try {
-      final data = await DataService.importData(importedSuffix: l10n.importedSuffix);
-      if (data.isEmpty) return;
+      final backup = await DataService.importData(importedSuffix: l10n.importedSuffix);
+      if (backup == null || !context.mounted) return;
 
-      final List<VocabSetModel> sets = data['sets'] as List<VocabSetModel>;
-      final List<dynamic> folders = data['folders'] as List<dynamic>;
-
-      if (!context.mounted) return;
-      await context.read<VocabSetProvider>().importData(sets, folders);
+      await context.read<VocabSetProvider>().importData(backup.sets, backup.folders);
 
       messenger.showSnackBar(
-        SnackBar(content: Text(l10n.importSuccess(sets.length))),
+        SnackBar(content: Text(l10n.importSuccess(backup.sets.length))),
       );
     } catch (e, stack) {
       debugPrint('Import error: $e\n$stack');
       if (!context.mounted) return;
       messenger.showSnackBar(
         SnackBar(
-          content: Text(l10n.importError(e.toString())),
+          content: Text(
+            e is ImportFailure
+                ? l10n.importInvalidFile
+                : l10n.importError(e.toString()),
+          ),
           backgroundColor: AppTheme.error.withValues(alpha: 0.8),
         ),
       );

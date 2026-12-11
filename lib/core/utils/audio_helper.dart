@@ -1,6 +1,7 @@
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, debugPrint;
+import 'package:nayza_vocab/core/utils/language_codes.dart';
 import 'package:vibration/vibration.dart';
 import 'dart:async';
 import 'dart:io' show Platform;
@@ -82,7 +83,11 @@ class AudioHelper {
     }
   }
 
-  Future<void> speak(String text, {String? langCode}) async {
+  Future<void> speak(
+    String text, {
+    String? langCode,
+    void Function()? onVoiceUnavailable,
+  }) async {
     if (isMuted || text.isEmpty) return;
     
     // Prevent duplicate calls in rapid succession
@@ -95,9 +100,14 @@ class AudioHelper {
     _debounceTimer = Timer(const Duration(milliseconds: 300), () async {
       try {
         if (!_isTtsInitialized) await _initHelper();
-        String locale = _normalizeLocale(langCode, text);
-        final dynamic avail = await _tts.isLanguageAvailable(locale);
-        if (avail is! bool || !avail) locale = 'en-US';
+        final locale = LanguageCodes.speechLocale(langCode, text);
+        final dynamic available = await _tts.isLanguageAvailable(locale);
+        // Browsers load voices lazily and may report false too early.
+        if (available == false && !kIsWeb) {
+          debugPrint('🔊 [AudioHelper] No voice for $locale');
+          onVoiceUnavailable?.call();
+          return;
+        }
 
         await _tts.stop();
         await _tts.setLanguage(locale);
@@ -110,16 +120,6 @@ class AudioHelper {
         debugPrint('🔊 [AudioHelper] TTS Exception: $e');
       }
     });
-  }
-
-  String _normalizeLocale(String? code, String text) {
-    if (code != null) {
-      final c = code.toLowerCase();
-      if (c.contains('uz')) return 'uz-UZ';
-      if (c.contains('ru')) return 'ru-RU';
-      if (c.contains('en')) return 'en-US';
-    }
-    return RegExp(r'[а-яА-ЯёЁ]').hasMatch(text) ? 'ru-RU' : 'en-US';
   }
 
   Future<void> playSuccess() async {

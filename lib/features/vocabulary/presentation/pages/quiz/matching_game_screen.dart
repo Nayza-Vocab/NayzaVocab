@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nayza_vocab/core/router/quiz_route_args.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
 import 'package:nayza_vocab/core/utils/audio_helper.dart';
 import 'package:nayza_vocab/features/settings/presentation/provider/settings_provider.dart';
@@ -143,10 +144,7 @@ class _MatchingGameScreenState extends State<MatchingGameScreen> {
   }
 
   void _showSummary() {
-    context.pushReplacementNamed('quiz-results', extra: {
-      'mode': QuizMode.matching,
-      'direction': QuizDirection.originalToTranslation,
-    });
+    context.pushReplacementNamed('quiz-results', extra: const QuizRouteArgs(mode: QuizMode.matching));
   }
 
   @override

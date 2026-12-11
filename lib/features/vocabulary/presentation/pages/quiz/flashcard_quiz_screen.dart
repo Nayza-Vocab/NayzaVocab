@@ -2,8 +2,10 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:nayza_vocab/core/router/quiz_route_args.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
 import 'package:nayza_vocab/core/utils/audio_helper.dart';
+import 'package:nayza_vocab/core/utils/speech_feedback.dart';
 import 'package:nayza_vocab/core/widgets/nayza_widgets.dart';
 import 'package:nayza_vocab/features/settings/presentation/provider/settings_provider.dart';
 import 'package:nayza_vocab/features/vocabulary/domain/entities/quiz_models.dart';
@@ -76,10 +78,10 @@ class _FlashcardQuizScreenState extends State<FlashcardQuizScreen>
   }
 
   void _showSummary() {
-    context.pushReplacementNamed('quiz-results', extra: {
-      'mode': QuizMode.flashcard,
-      'direction': widget.direction,
-    });
+    context.pushReplacementNamed('quiz-results', extra: QuizRouteArgs(
+      mode: QuizMode.flashcard,
+      direction: widget.direction,
+    ));
   }
 
   @override
@@ -158,10 +160,10 @@ class _FlashcardQuizScreenState extends State<FlashcardQuizScreen>
                     flipAnimation: _flipAnimation,
                     onFlip: _flipCard,
                     onSpeakFront: !isReversed && !speakLang.startsWith('uz')
-                        ? () => _audioHelper.speak(speakText, langCode: speakLang)
+                        ? () => speakWithFeedback(context, speakText, langCode: speakLang)
                         : null,
                     onSpeakBack: isReversed && !speakLang.startsWith('uz')
-                        ? () => _audioHelper.speak(speakText, langCode: speakLang)
+                        ? () => speakWithFeedback(context, speakText, langCode: speakLang)
                         : null,
                   ),
                 ),

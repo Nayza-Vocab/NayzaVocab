@@ -57,6 +57,22 @@ void main() {
       expect((captured.first as VocabSetModel).id, '123');
     });
 
+    test('importData saves folders and sets under their own IDs', () async {
+      final folder = FolderModel(id: 'f', title: 'F', createdAt: DateTime(2026));
+      final set = VocabSetModel(
+        id: 's',
+        title: 'S',
+        words: [],
+        createdAt: DateTime(2026),
+        folderId: 'f',
+      );
+
+      await provider.importData([set], [folder]);
+
+      verify(() => mockFolderBox.put('f', folder)).called(1);
+      verify(() => mockBox.put('s', set)).called(1);
+    });
+
     test('deleteVocabSet removes from box and reloads', () async {
       when(() => mockBox.delete(any<dynamic>())).thenAnswer((_) async => {});
       

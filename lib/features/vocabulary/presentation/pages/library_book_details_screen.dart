@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
-import 'package:nayza_vocab/features/vocabulary/data/models/folder_model.dart';
+import 'package:nayza_vocab/features/vocabulary/presentation/controllers/library_installer.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/provider/library_provider.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/provider/vocab_set_provider.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/widgets/book_details_header.dart';
+import 'package:nayza_vocab/features/vocabulary/presentation/widgets/library_empty_state.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/widgets/library_unit_item.dart';
 import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
 import 'package:provider/provider.dart';
@@ -29,7 +30,10 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
   }
 
   Future<void> _loadUnits() async {
-    final units = await context.read<LibraryProvider>().fetchUnits(widget.bookId);
+    final library = context.read<LibraryProvider>();
+    final units = await library.fetchUnits(widget.bookId);
+    // Books are missing when the page is opened by a direct link.
+    if (library.getBookById(widget.bookId) == null) await library.fetchBooks();
     if (!mounted) return;
     setState(() {
       _units = units;
@@ -37,83 +41,46 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
     });
   }
 
-  Future<String> _getOrCreateFolder() async {
-    final vocab = context.read<VocabSetProvider>();
-    final lib = context.read<LibraryProvider>();
-    final bookTitle = (lib.books.firstWhere((b) => b['id'] == widget.bookId)['title'] as String?) ?? '';
-    final existing = vocab.folders.cast<FolderModel?>().firstWhere((f) => f?.title == bookTitle, orElse: () => null);
-    if (existing != null) return existing.id;
-    await vocab.createFolder(bookTitle);
-    return vocab.folders.firstWhere((f) => f.title == bookTitle).id;
+  void _retry() {
+    setState(() => _isLoading = true);
+    _loadUnits();
   }
 
-  bool _isUnitAlreadyInstalled(String title) {
-    return context.read<VocabSetProvider>().vocabSets.any((s) => s.title == title);
-  }
-
-  Future<void> _downloadUnit(
-    Map<String, dynamic> unit, {
-    String? targetFolderId,
-    bool silent = false,
-  }) async {
-    final l10n = AppLocalizations.of(context)!;
-    final scaffoldMessenger = ScaffoldMessenger.of(context);
-    final unitTitle = unit['title'].toString();
-
-    if (_isUnitAlreadyInstalled(unitTitle)) {
-      if (!silent) scaffoldMessenger.showSnackBar(SnackBar(content: Text('$unitTitle ${l10n.installed}')));
-      return;
-    }
-
-    if (!silent) scaffoldMessenger.showSnackBar(SnackBar(content: Text('$unitTitle ${l10n.downloading}')));
-    final folderId = targetFolderId ?? await _getOrCreateFolder();
-    if (!mounted) return;
-    final set = await context.read<LibraryProvider>().downloadUnitAsSet(unit);
-
-    if (set != null && mounted) {
-      await context.read<VocabSetProvider>().addSet(set.copyWith(folderId: folderId));
-      if (!silent) {
-        scaffoldMessenger.clearSnackBars();
-        scaffoldMessenger.showSnackBar(SnackBar(
-          content: Text(l10n.importSuccess(1)),
-          backgroundColor: AppTheme.success.withValues(alpha: 0.9),
-        ));
-      }
-    } else if (!silent) {
-      scaffoldMessenger.showSnackBar(SnackBar(content: Text(l10n.noInternetMessage)));
-    }
-  }
-
-  Future<void> _downloadAll() async {
+  Future<void> _download(
+    LibraryInstaller installer,
+    List<Map<String, dynamic>> units,
+  ) async {
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
-    final uninstalled = _units.where((u) => !_isUnitAlreadyInstalled((u['title'] as String?) ?? '')).toList();
+    final missing = units.where((u) => !installer.isInstalled(u)).toList();
 
-    if (uninstalled.isEmpty) {
+    if (missing.isEmpty) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.installed)));
       return;
     }
 
-    messenger.showSnackBar(SnackBar(content: Text(l10n.downloading), duration: const Duration(seconds: 3)));
-    final folderId = await _getOrCreateFolder();
+    messenger.showSnackBar(SnackBar(content: Text(l10n.downloading)));
+    final saved = await installer.install(missing);
+    final isComplete = saved == missing.length;
 
-    try {
-      await Future.wait(uninstalled.map((u) => _downloadUnit(u, targetFolderId: folderId, silent: true)));
-      messenger.clearSnackBars();
-      messenger.showSnackBar(SnackBar(
-        content: Text(l10n.importSuccess(uninstalled.length)),
-        backgroundColor: AppTheme.success.withValues(alpha: 0.9),
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(
+        content: Text(_resultMessage(l10n, saved, missing.length)),
+        backgroundColor: isComplete ? AppTheme.success.withValues(alpha: 0.9) : null,
       ));
-    } catch (e, stack) {
-      debugPrint('Download all error: $e\n$stack');
-      messenger.showSnackBar(SnackBar(content: Text(l10n.noInternetMessage)));
-    }
+  }
+
+  String _resultMessage(AppLocalizations l10n, int saved, int total) {
+    if (saved == 0) return l10n.noInternetMessage;
+    if (saved < total) return l10n.downloadPartial(saved, total);
+    return l10n.importSuccess(saved);
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<LibraryProvider>();
-    final book = provider.books.firstWhere((b) => b['id'] == widget.bookId);
+    final book = context.watch<LibraryProvider>().getBookById(widget.bookId);
+    final bookTitle = book?['title'] as String? ?? '';
 
     return PopScope(
       canPop: context.canPop(),
@@ -129,7 +96,7 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(
-            book['title'].toString().toUpperCase(),
+            bookTitle.toUpperCase(),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -144,35 +111,57 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
             },
           ),
         ),
-        body: _isLoading
-            ? const Center(child: CircularProgressIndicator(color: AppTheme.electricGold))
-            : CustomScrollView(
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: BookDetailsHeader(
-                      book: book,
-                      unitsCount: _units.length,
-                      onDownloadAll: _downloadAll,
-                    ),
-                  ),
-                  SliverPadding(
-                    padding: const EdgeInsets.all(16),
-                    sliver: SliverList(
-                      delegate: SliverChildBuilderDelegate(
-                        (context, index) {
-                          final unit = _units[index];
-                          return LibraryUnitItem(
-                            unit: unit,
-                            onDownload: () => _downloadUnit(unit),
-                          );
-                        },
-                        childCount: _units.length,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+        body: _buildBody(book, bookTitle),
       ),
+    );
+  }
+
+  Widget _buildBody(Map<String, dynamic>? book, String bookTitle) {
+    if (_isLoading) {
+      return const Center(child: CircularProgressIndicator(color: AppTheme.electricGold));
+    }
+    if (book == null) {
+      final l10n = AppLocalizations.of(context)!;
+      return LibraryEmptyState(
+        icon: LucideIcons.wifiOff,
+        title: l10n.connectionError,
+        message: l10n.noInternetMessage,
+        buttonText: l10n.tryAgain,
+        onRetry: _retry,
+      );
+    }
+
+    final installer = LibraryInstaller(
+      library: context.read<LibraryProvider>(),
+      vocab: context.watch<VocabSetProvider>(),
+      bookTitle: bookTitle,
+      targetLang: book['target_lang'] as String?,
+    );
+
+    return CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(
+          child: BookDetailsHeader(
+            book: book,
+            unitsCount: _units.length,
+            onDownloadAll: () => _download(installer, _units),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.all(16),
+          sliver: SliverList.builder(
+            itemCount: _units.length,
+            itemBuilder: (context, index) {
+              final unit = _units[index];
+              return LibraryUnitItem(
+                unit: unit,
+                isInstalled: installer.isInstalled(unit),
+                onDownload: () => _download(installer, [unit]),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }

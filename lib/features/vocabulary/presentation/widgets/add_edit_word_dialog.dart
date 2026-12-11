@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
+import 'package:nayza_vocab/core/utils/language_codes.dart';
 import 'package:nayza_vocab/core/widgets/nayza_widgets.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/word_model.dart';
-import 'package:uuid/uuid.dart';
+import 'package:nayza_vocab/features/vocabulary/presentation/widgets/language_selector_dropdown.dart';
 import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:uuid/uuid.dart';
 
 class AddEditWordDialog extends StatefulWidget {
   final WordModel? word;
@@ -20,14 +21,16 @@ class _AddEditWordDialogState extends State<AddEditWordDialog> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _originalController;
   late final TextEditingController _translationController;
-  String _selectedLangCode = 'en-US';
+  String _selectedLangCode = LanguageCodes.fallback;
 
   @override
   void initState() {
     super.initState();
     _originalController = TextEditingController(text: widget.word?.original ?? '');
     _translationController = TextEditingController(text: widget.word?.translation ?? '');
-    _selectedLangCode = widget.word?.langCode ?? 'en-US';
+    final langCode = widget.word?.langCode;
+    _selectedLangCode =
+        LanguageCodes.normalize(langCode) ?? langCode ?? LanguageCodes.fallback;
   }
 
   @override
@@ -47,8 +50,8 @@ class _AddEditWordDialogState extends State<AddEditWordDialog> {
 
     final newWord = WordModel(
       id: widget.word?.id ?? const Uuid().v4(),
-      original: _originalController.text,
-      translation: _translationController.text,
+      original: _originalController.text.trim(),
+      translation: _translationController.text.trim(),
       langCode: _selectedLangCode,
       isDifficult: widget.word?.isDifficult ?? false,
       wrongAttempts: widget.word?.wrongAttempts ?? 0,
@@ -75,33 +78,20 @@ class _AddEditWordDialogState extends State<AddEditWordDialog> {
             NayzaTextField(
               controller: _originalController,
               label: l10n.wordPlaceholder,
-              hint: 'Word',
-              validator: (v) => v!.isEmpty ? l10n.atLeastOneWordWarning : null,
+              hint: l10n.wordPlaceholder,
+              validator: (v) => (v ?? '').trim().isEmpty ? l10n.fieldRequired : null,
             ),
             const SizedBox(height: 16),
             NayzaTextField(
               controller: _translationController,
               label: l10n.translationPlaceholder,
-              hint: 'Translation',
-              validator: (v) => v!.isEmpty ? l10n.atLeastOneWordWarning : null,
+              hint: l10n.translationPlaceholder,
+              validator: (v) => (v ?? '').trim().isEmpty ? l10n.fieldRequired : null,
             ),
             const SizedBox(height: 16),
-            DropdownButtonFormField<String>(
-              initialValue: _selectedLangCode,
-              decoration: InputDecoration(
-                labelText: l10n.languageLabel,
-                prefixIcon: const Icon(LucideIcons.languages, size: 20, color: Color(0xFFFFD700)),
-              ),
-              dropdownColor: AppTheme.surfaceNavy,
-              items: [
-                DropdownMenuItem(value: 'en-US', child: Text(l10n.englishLang)),
-                DropdownMenuItem(value: 'ar-SA', child: Text(l10n.arabicLang)),
-                DropdownMenuItem(value: 'de-DE', child: Text(l10n.germanLang)),
-                DropdownMenuItem(value: 'ko-KR', child: Text(l10n.koreanLang)),
-                DropdownMenuItem(value: 'ru-RU', child: Text(l10n.russianLang)),
-                DropdownMenuItem(value: 'uz-UZ', child: Text(l10n.uzbekLang)),
-              ],
-              onChanged: (v) => setState(() => _selectedLangCode = v!),
+            LanguageSelectorDropdown(
+              selectedLangCode: _selectedLangCode,
+              onChanged: (v) => setState(() => _selectedLangCode = v),
             ),
           ],
         ),

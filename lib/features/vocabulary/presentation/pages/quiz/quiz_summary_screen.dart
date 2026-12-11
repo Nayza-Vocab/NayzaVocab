@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:nayza_vocab/core/router/quiz_route_args.dart';
 import 'package:nayza_vocab/core/services/analytics_service.dart';
 import 'package:nayza_vocab/core/services/review_service.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
@@ -115,10 +116,10 @@ class _QuizSummaryScreenState extends State<QuizSummaryScreen> {
                      ? 'flashcard-quiz' 
                      : (widget.mode == QuizMode.matching ? 'matching-game' : 'quiz');
                      
-                   context.pushReplacementNamed(targetRoute, extra: {
-                     'mode': widget.mode ?? QuizMode.choice,
-                     'direction': widget.direction ?? QuizDirection.originalToTranslation,
-                   });
+                   context.pushReplacementNamed(targetRoute, extra: QuizRouteArgs(
+                     mode: widget.mode ?? QuizMode.choice,
+                     direction: widget.direction ?? QuizDirection.originalToTranslation,
+                   ));
                 },
               ),
               const SizedBox(height: 12),

@@ -1,19 +1,18 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
-import 'package:nayza_vocab/core/widgets/nayza_text_field.dart';
-import 'package:nayza_vocab/features/vocabulary/data/models/word_model.dart';
+import 'package:nayza_vocab/core/utils/language_codes.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/dialogs/smart_paste_dialog.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/provider/vocab_set_provider.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/widgets/create_set_action_bar.dart';
-import 'package:nayza_vocab/features/vocabulary/presentation/widgets/folder_selector_dropdown.dart';
-import 'package:nayza_vocab/features/vocabulary/presentation/widgets/language_selector_dropdown.dart';
+import 'package:nayza_vocab/features/vocabulary/presentation/widgets/create_set_header_fields.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/widgets/word_row_controllers.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/widgets/word_row_item.dart';
 import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
 import 'package:provider/provider.dart';
-import 'package:uuid/uuid.dart';
 
 class CreateSetScreen extends StatefulWidget {
   final String? folderId;
@@ -24,11 +23,14 @@ class CreateSetScreen extends StatefulWidget {
 }
 
 class _CreateSetScreenState extends State<CreateSetScreen> {
+  static const double _estimatedRowHeight = 72;
+
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _titleController = TextEditingController();
   final FocusNode _titleFocusNode = FocusNode();
   final List<WordRowControllers> _rowControllers = [];
-  String _selectedLangCode = 'en-US';
+  String _selectedLangCode = LanguageCodes.fallback;
+  bool _showErrors = false;
   String? _selectedFolderId;
   final ScrollController _scrollController = ScrollController();
 
@@ -49,15 +51,18 @@ class _CreateSetScreenState extends State<CreateSetScreen> {
       if (!shouldFocus) return;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         newController.focusNode.requestFocus();
-        if (_scrollController.hasClients) {
-          _scrollController.animateTo(
-            _scrollController.position.maxScrollExtent,
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeOut,
-          );
-        }
+        _scrollTo(double.infinity);
       });
     });
+  }
+
+  void _scrollTo(double offset) {
+    if (!_scrollController.hasClients) return;
+    _scrollController.animateTo(
+      math.min(offset, _scrollController.position.maxScrollExtent),
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOut,
+    );
   }
 
   void _removeRow(int index) {
@@ -71,54 +76,60 @@ class _CreateSetScreenState extends State<CreateSetScreen> {
     final pairs = await SmartPasteDialog.show(context);
     if (pairs.isEmpty || !mounted) return;
 
-    final newRows = pairs.map((p) {
-      final r = WordRowControllers();
-      r.original.text = p.key;
-      r.translation.text = p.value;
-      return r;
-    }).toList();
+    final newRows = pairs
+        .map((p) => WordRowControllers(original: p.key, translation: p.value))
+        .toList();
 
     setState(() {
       _rowControllers.removeWhere((rc) {
-        final isEmpty = rc.original.text.isEmpty && rc.translation.text.isEmpty;
-        if (isEmpty) rc.dispose();
-        return isEmpty;
+        if (!rc.isEmpty) return false;
+        WidgetsBinding.instance.addPostFrameCallback((_) => rc.dispose());
+        return true;
       });
       _rowControllers.addAll(newRows);
     });
 
-    final l10n = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(l10n.wordCountLabel(pairs.length)),
-        backgroundColor: AppTheme.success,
-      ),
+    _showMessage(
+      AppLocalizations.of(context)!.wordCountLabel(pairs.length),
+      color: AppTheme.success,
     );
   }
 
+  void _showMessage(String text, {Color? color}) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text), backgroundColor: color));
+  }
+
+  /// Rows outside the screen are not built, so the form cannot validate them.
+  bool _reportIncompleteRows() {
+    final count = _rowControllers.where((rc) => rc.isIncomplete).length;
+    if (count == 0) return false;
+
+    setState(() => _showErrors = true);
+    _showMessage(AppLocalizations.of(context)!.incompleteRowsWarning(count));
+
+    final firstIndex = _rowControllers.indexWhere((rc) => rc.isIncomplete);
+    _scrollTo(firstIndex * _estimatedRowHeight);
+    return true;
+  }
+
   Future<void> _saveSet() async {
-    if (!_formKey.currentState!.validate()) return;
+    final isFormValid = _formKey.currentState!.validate();
+    if (_reportIncompleteRows() || !isFormValid) return;
 
     final words = _rowControllers
-        .where((rc) => rc.original.text.isNotEmpty)
-        .map((rc) => WordModel(
-              id: const Uuid().v4(),
-              original: rc.original.text,
-              translation: rc.translation.text,
-              langCode: _selectedLangCode,
-            ))
+        .where((rc) => !rc.isEmpty)
+        .map((rc) => rc.toWord(_selectedLangCode))
         .toList();
 
     if (words.isEmpty) {
-      final l10n = AppLocalizations.of(context)!;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.atLeastOneWordWarning)),
-      );
+      _showMessage(AppLocalizations.of(context)!.atLeastOneWordWarning);
       return;
     }
 
     await context.read<VocabSetProvider>().createVocabSet(
-          _titleController.text,
+          _titleController.text.trim(),
           words,
           folderId: _selectedFolderId,
         );
@@ -155,32 +166,14 @@ class _CreateSetScreenState extends State<CreateSetScreen> {
         key: _formKey,
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: NayzaTextField(
-                controller: _titleController,
-                focusNode: _titleFocusNode,
-                label: l10n.collectionNameLabel,
-                hint: l10n.collectionNameHint,
-                validator: (v) => v!.isEmpty ? l10n.nameRequiredError : null,
-              ),
+            CreateSetHeaderFields(
+              titleController: _titleController,
+              titleFocusNode: _titleFocusNode,
+              selectedLangCode: _selectedLangCode,
+              onLangChanged: (v) => setState(() => _selectedLangCode = v),
+              selectedFolderId: _selectedFolderId,
+              onFolderChanged: (v) => setState(() => _selectedFolderId = v),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: LanguageSelectorDropdown(
-                selectedLangCode: _selectedLangCode,
-                onChanged: (v) => setState(() => _selectedLangCode = v),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: FolderSelectorDropdown(
-                selectedFolderId: _selectedFolderId,
-                onChanged: (v) => setState(() => _selectedFolderId = v),
-              ),
-            ),
-            const SizedBox(height: 16),
             Expanded(
               child: ListView.builder(
                 controller: _scrollController,
@@ -190,6 +183,7 @@ class _CreateSetScreenState extends State<CreateSetScreen> {
                   return WordRowItem(
                     controllers: _rowControllers[index],
                     onRemove: () => _removeRow(index),
+                    showErrors: _showErrors,
                   );
                 },
               ),

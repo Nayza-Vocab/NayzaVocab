@@ -709,4 +709,38 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get dailyReminderNotifBody =>
       'Не забудьте повторить сложные слова сегодня 🚀';
+
+  @override
+  String get fieldRequired => 'Заполните';
+
+  @override
+  String incompleteRowsWarning(int count) {
+    return 'Незаполненных строк: $count. Введите и слово, и перевод.';
+  }
+
+  @override
+  String pasteReadyCount(int count) {
+    return 'Готово к добавлению: $count';
+  }
+
+  @override
+  String pasteSkippedCount(int count) {
+    return 'Не распознано: $count. Поставьте - или = между словом и переводом.';
+  }
+
+  @override
+  String get importInvalidFile =>
+      'Этот файл не является резервной копией Nayza Vocab или повреждён.';
+
+  @override
+  String downloadPartial(int done, int total) {
+    return 'Загружено $done из $total. Попробуйте загрузить остальные ещё раз.';
+  }
+
+  @override
+  String get voiceUnavailable =>
+      'На вашем устройстве нет голоса для этого языка.';
+
+  @override
+  String get libraryUnavailable => 'Онлайн-библиотека сейчас недоступна.';
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
+import 'package:nayza_vocab/core/utils/answer_matcher.dart';
 import 'package:nayza_vocab/features/vocabulary/domain/entities/quiz_models.dart';
 
 class QuizChoiceGrid extends StatelessWidget {
@@ -20,7 +21,7 @@ class QuizChoiceGrid extends StatelessWidget {
   static const List<String> _letters = ['A', 'B', 'C', 'D'];
 
   Widget _buildCard(String opt, String letter) {
-    final isCorrect = opt == question.correctAnswer;
+    final isCorrect = AnswerMatcher.matches(opt, question.correctAnswer);
     final isSelected = opt == selectedAnswer;
 
     Color cardBg = AppTheme.surfaceNavy;

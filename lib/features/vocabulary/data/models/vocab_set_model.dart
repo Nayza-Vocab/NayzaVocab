@@ -20,12 +20,17 @@ class VocabSetModel extends HiveObject {
   @HiveField(4)
   final String? folderId;
 
+  /// Library unit this set was downloaded from; null for the user's own sets.
+  @HiveField(5)
+  final String? sourceUnitId;
+
   VocabSetModel({
     required this.id,
     required this.title,
     required this.words,
     required this.createdAt,
     this.folderId,
+    this.sourceUnitId,
   });
 
   Map<String, dynamic> toMap() {
@@ -35,6 +40,7 @@ class VocabSetModel extends HiveObject {
       'createdAt': createdAt.toIso8601String(),
       'words': words.map((w) => w.toMap()).toList(),
       'folderId': folderId,
+      'sourceUnitId': sourceUnitId,
     };
   }
 
@@ -44,6 +50,7 @@ class VocabSetModel extends HiveObject {
     List<WordModel>? words,
     DateTime? createdAt,
     String? folderId,
+    String? sourceUnitId,
   }) {
     return VocabSetModel(
       id: id ?? this.id,
@@ -51,6 +58,7 @@ class VocabSetModel extends HiveObject {
       words: words ?? this.words,
       createdAt: createdAt ?? this.createdAt,
       folderId: folderId ?? this.folderId,
+      sourceUnitId: sourceUnitId ?? this.sourceUnitId,
     );
   }
 
@@ -59,6 +67,7 @@ class VocabSetModel extends HiveObject {
       id: map['id'] as String? ?? '',
       title: map['title'] as String? ?? 'Untitled Set',
       folderId: map['folderId'] as String?,
+      sourceUnitId: map['sourceUnitId'] as String?,
       createdAt: map['createdAt'] != null 
           ? DateTime.parse(map['createdAt'] as String) 
           : DateTime.now(),

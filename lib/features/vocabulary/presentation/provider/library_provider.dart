@@ -1,12 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:nayza_vocab/core/utils/language_codes.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/vocab_set_model.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/word_model.dart';
 import 'package:uuid/uuid.dart';
 
 class LibraryProvider with ChangeNotifier {
-  final _supabase = Supabase.instance.client;
-  
+  final SupabaseClient? _supabase = _findClient();
+
+  /// Null when Supabase is not configured (no .env) or failed to start.
+  static SupabaseClient? _findClient() {
+    try {
+      return Supabase.instance.client;
+    } catch (e) {
+      debugPrint('LibraryProvider: Supabase is not available: $e');
+      return null;
+    }
+  }
+
+  bool get isAvailable => _supabase != null;
+
   List<Map<String, dynamic>> _books = [];
   bool _isLoading = false;
   String? _error;
@@ -23,6 +36,11 @@ class LibraryProvider with ChangeNotifier {
     final matchesCategory = _selectedCategory == null || book['category'] == _selectedCategory;
     return matchesSearch && matchesLang && matchesCategory;
   }).toList();
+
+  /// Looks in all loaded books, ignoring the current search and filters.
+  Map<String, dynamic>? getBookById(String id) {
+    return _books.where((b) => b['id'].toString() == id).firstOrNull;
+  }
 
   List<String> get categories {
     final cats = _books.map((b) => b['category']?.toString()).whereType<String>().toSet().toList();
@@ -61,12 +79,19 @@ class LibraryProvider with ChangeNotifier {
   }
 
   Future<void> fetchBooks() async {
+    final client = _supabase;
+    if (client == null) {
+      _error = 'Supabase is not configured';
+      notifyListeners();
+      return;
+    }
+
     _isLoading = true;
     _error = null;
     notifyListeners();
 
     try {
-      final response = await _supabase
+      final response = await client
           .from('books')
           .select('*, units(id)')
           .order('created_at', ascending: false);
@@ -81,7 +106,8 @@ class LibraryProvider with ChangeNotifier {
           'unitsCount': count,
         };
       }).toList();
-    } catch (e) {
+    } catch (e, stack) {
+      debugPrint('LibraryProvider: fetchBooks error: $e\n$stack');
       _error = e.toString();
     } finally {
       _isLoading = false;
@@ -91,9 +117,12 @@ class LibraryProvider with ChangeNotifier {
 
   /// Kitobga tegishli unitlarni olish va so'zlar sonini hisoblash
   Future<List<Map<String, dynamic>>> fetchUnits(String bookId) async {
+    final client = _supabase;
+    if (client == null) return [];
+
     try {
       // 'count' bilan birga select qilyapmiz (Relationship mavjud bo'lishi kerak)
-      final response = await _supabase
+      final response = await client
           .from('units')
           .select('*, words(count)')
           .eq('book_id', bookId)
@@ -109,29 +138,40 @@ class LibraryProvider with ChangeNotifier {
           'wordCount': count,
         };
       }).toList();
-    } catch (e) {
+    } catch (e, stack) {
+      debugPrint('LibraryProvider: fetchUnits error: $e\n$stack');
       return [];
     }
   }
 
   /// Unit ichidagi so'zlarni yuklab olish va VocabSetModel-ga o'tkazish
-  Future<VocabSetModel?> downloadUnitAsSet(Map<String, dynamic> unitData) async {
+  Future<VocabSetModel?> downloadUnitAsSet(
+    Map<String, dynamic> unitData, {
+    String? targetLang,
+  }) async {
+    final client = _supabase;
+    if (client == null) return null;
+
     final unitId = unitData['id'].toString();
     _setUnitDownloading(unitId, true);
     
     try {
-      final wordsResponse = await _supabase
+      final wordsResponse = await client
           .from('words')
           .select()
           .eq('unit_id', unitId);
       
       final wordsList = List<Map<String, dynamic>>.from(wordsResponse);
       final newSetId = const Uuid().v4();
+      final langCode = LanguageCodes.normalize(targetLang) ??
+          targetLang ??
+          LanguageCodes.fallback;
 
       final words = wordsList.map((w) => WordModel(
         id: const Uuid().v4(),
-        original: (w['original'] as String?) ?? '',
-        translation: (w['translation'] as String?) ?? '',
+        original: ((w['original'] as String?) ?? '').trim(),
+        translation: ((w['translation'] as String?) ?? '').trim(),
+        langCode: langCode,
         setId: newSetId,
         isDifficult: false,
         wrongAttempts: 0,
@@ -143,9 +183,10 @@ class LibraryProvider with ChangeNotifier {
         title: (unitData['title'] as String?) ?? '',
         words: words,
         createdAt: DateTime.now(),
+        sourceUnitId: unitId,
       );
-    } catch (e) {
-      debugPrint('Error downloading unit: $e');
+    } catch (e, stack) {
+      debugPrint('Error downloading unit: $e\n$stack');
       return null;
     } finally {
       _setUnitDownloading(unitId, false);

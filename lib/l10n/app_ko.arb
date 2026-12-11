@@ -321,5 +321,44 @@
   "speedNormal": "보통 (1.0x)",
   "speedFast": "빠르게 (1.25x)",
   "dailyReminderNotifTitle": "📚 Nayza Vocab: 복습 시간이에요!",
-  "dailyReminderNotifBody": "오늘 어려운 단어를 연습하는 것을 잊지 마세요 🚀"
+  "dailyReminderNotifBody": "오늘 어려운 단어를 연습하는 것을 잊지 마세요 🚀",
+  "fieldRequired": "입력하세요",
+  "incompleteRowsWarning": "미완성 행: {count}. 단어와 번역을 모두 입력하세요.",
+  "@incompleteRowsWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteReadyCount": "추가 준비됨: {count}",
+  "@pasteReadyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteSkippedCount": "인식되지 않음: {count}. 단어와 번역 사이에 - 또는 =를 넣으세요.",
+  "@pasteSkippedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importInvalidFile": "이 파일은 Nayza Vocab 백업이 아니거나 손상되었습니다.",
+  "downloadPartial": "{total}개 중 {done}개 다운로드됨. 나머지는 다시 시도하세요.",
+  "@downloadPartial": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceUnavailable": "기기에 이 언어의 음성이 없습니다.",
+  "libraryUnavailable": "지금은 온라인 라이브러리를 사용할 수 없습니다."
 }

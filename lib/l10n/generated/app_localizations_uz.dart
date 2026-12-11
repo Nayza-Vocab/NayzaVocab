@@ -703,4 +703,37 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get dailyReminderNotifBody =>
       'Bugun qiyin so\'zlarni mashq qilishni unutmang 🚀';
+
+  @override
+  String get fieldRequired => 'To\'ldiring';
+
+  @override
+  String incompleteRowsWarning(int count) {
+    return 'To\'liq emas: $count ta qator. So\'zni ham, tarjimasini ham kiriting.';
+  }
+
+  @override
+  String pasteReadyCount(int count) {
+    return 'Qo\'shishga tayyor: $count';
+  }
+
+  @override
+  String pasteSkippedCount(int count) {
+    return 'Tushunilmadi: $count. So\'z va tarjima orasiga - yoki = qo\'ying.';
+  }
+
+  @override
+  String get importInvalidFile =>
+      'Bu fayl Nayza Vocab zaxirasi emas yoki buzilgan.';
+
+  @override
+  String downloadPartial(int done, int total) {
+    return '$total tadan $done tasi yuklandi. Qolganini qayta yuklab ko\'ring.';
+  }
+
+  @override
+  String get voiceUnavailable => 'Telefoningizda bu til uchun ovoz yo\'q.';
+
+  @override
+  String get libraryUnavailable => 'Onlayn kutubxona hozircha mavjud emas.';
 }

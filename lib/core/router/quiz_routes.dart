@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:nayza_vocab/core/router/quiz_route_args.dart';
 import 'package:nayza_vocab/core/router/route_transitions.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/pages/quiz/flashcard_quiz_screen.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/pages/quiz/matching_game_screen.dart';
@@ -30,10 +31,9 @@ List<RouteBase> getQuizRoutes() {
       path: '/flashcard-quiz',
       name: 'flashcard-quiz',
       pageBuilder: (context, state) {
-        final direction = state.extra as QuizDirection? ??
-            QuizDirection.originalToTranslation;
+        final args = QuizRouteArgs.from(state.extra);
         return buildCustomPageTransition(
-            FlashcardQuizScreen(direction: direction));
+            FlashcardQuizScreen(direction: args.direction));
       },
     ),
     GoRoute(
@@ -46,22 +46,21 @@ List<RouteBase> getQuizRoutes() {
       path: '/quiz',
       name: 'quiz',
       pageBuilder: (context, state) {
-        final extras = state.extra as Map<String, dynamic>? ?? {};
-        final mode = extras['mode'] as QuizMode? ?? QuizMode.choice;
-        final direction = extras['direction'] as QuizDirection? ??
-            QuizDirection.originalToTranslation;
-        return buildCustomPageTransition(
-            QuizScreen(quizMode: mode, direction: direction));
+        final args = QuizRouteArgs.from(state.extra);
+        return buildCustomPageTransition(QuizScreen(
+          quizMode: args.mode ?? QuizMode.choice,
+          direction: args.direction,
+        ));
       },
     ),
     GoRoute(
       path: '/quiz-results',
       name: 'quiz-results',
       pageBuilder: (context, state) {
-        final extras = state.extra as Map<String, dynamic>? ?? {};
+        final args = QuizRouteArgs.from(state.extra);
         return buildCustomPageTransition(QuizSummaryScreen(
-          mode: extras['mode'] as QuizMode?,
-          direction: extras['direction'] as QuizDirection?,
+          mode: args.mode,
+          direction: args.direction,
         ));
       },
     ),

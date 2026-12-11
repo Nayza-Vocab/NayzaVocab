@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:nayza_vocab/core/router/quiz_route_args.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
+import 'package:nayza_vocab/core/utils/answer_matcher.dart';
 import 'package:nayza_vocab/core/utils/audio_helper.dart';
 import 'package:nayza_vocab/core/widgets/nayza_progress_bar.dart';
 import 'package:nayza_vocab/features/settings/presentation/provider/settings_provider.dart';
@@ -59,7 +61,7 @@ class _QuizScreenState extends State<QuizScreen> {
     if (_isAnswered) return;
 
     final currentQuestion = _questions[_currentIndex];
-    final correct = answer.trim().toLowerCase() == currentQuestion.correctAnswer.toLowerCase();
+    final correct = AnswerMatcher.matches(answer, currentQuestion.correctAnswer);
 
     setState(() {
       _isAnswered = true;
@@ -96,10 +98,10 @@ class _QuizScreenState extends State<QuizScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      context.pushReplacementNamed('quiz-results', extra: {
-        'mode': widget.quizMode,
-        'direction': widget.direction,
-      });
+      context.pushReplacementNamed('quiz-results', extra: QuizRouteArgs(
+        mode: widget.quizMode,
+        direction: widget.direction,
+      ));
     }
   }
 
@@ -152,7 +154,6 @@ class _QuizScreenState extends State<QuizScreen> {
                     child: QuizPromptCard(
                       question: question,
                       canPlayAudio: canPlayAudio,
-                      audioHelper: _audioHelper,
                     ),
                   ),
                   const SizedBox(height: 16),

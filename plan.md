@@ -359,14 +359,17 @@ Tekshiruv natijasi ([smart_paste_dialog.dart](lib/features/vocabulary/presentati
 
 ### 1-bosqich: xatolar (P0)
 
-- [ ] S-1 import va papka ID'lari
-- [ ] T-1 tasodifiy variantlar
-- [ ] T-2, Y-3 `trim` va umumiy `normalize()`
-- [ ] F-1, F-2 flashcard route va yo'nalish
-- [ ] K-1, K-2, K-3, K-4, K-5 kutubxona
-- [ ] Y-1, Y-2, Y-16 so'z kiritish
-- [ ] A-1 talaffuz tillari
-- [ ] A-7 yuqoridagilarning har biriga unit test
+**Holati (2026-12-11):** kod va unit testlar yozildi, lekin Flutter SDK yo'qligi uchun `flutter analyze`, `flutter test` va ilovaning o'zi hali ishga tushirilmagan.
+
+- [x] S-1 import va papka ID'lari
+- [x] T-1 tasodifiy variantlar
+- [x] T-2, Y-3 `trim` va umumiy `normalize()`
+- [x] F-1, F-2 flashcard route va yo'nalish
+- [x] K-1, K-2, K-3, K-4, K-5 kutubxona
+- [x] Y-1, Y-2, Y-16 so'z kiritish (yo'l-yo'lakay Y-10, Y-12 va S-2 ham)
+- [x] A-1 talaffuz tillari
+- [x] A-7 asosiy mantiqqa unit testlar (K-2, K-4, K-5, Y-2 va TTS uchun test yo'q, qo'lda tekshiriladi)
+- [ ] `flutter analyze` va `flutter test`ni ishga tushirib, natijani tekshirish
 
 **Tayyor mezoni:** `flutter analyze` va `flutter test` toza. Eksport qilib, ma'lumotni tozalab, import qilinganda papka, to'plam va progress to'liq qaytadi.
 
@@ -374,7 +377,7 @@ Tekshiruv natijasi ([smart_paste_dialog.dart](lib/features/vocabulary/presentati
 
 - [ ] B-1, B-2, B-4 umumiy tugma
 - [ ] P-1, P-5, P-6 to'plam sahifasi
-- [ ] Y-4 dan Y-8 gacha, Y-12, Y-13, Y-17, Y-19 so'z kiritish
+- [ ] Y-4 dan Y-8 gacha, Y-13, Y-17, Y-19 so'z kiritish
 - [ ] T-3, T-4, T-5, T-10 dan T-13 gacha test oqimi
 - [ ] F-3, F-4, F-5 va M-1, M-2, M-3
 - [ ] E-1, E-2, E-3 natija sahifasi
@@ -390,7 +393,7 @@ Tekshiruv natijasi ([smart_paste_dialog.dart](lib/features/vocabulary/presentati
 - [ ] I-1, I-2, I-3 intro
 - [ ] K-6 dan K-10 gacha kutubxona
 - [ ] O-1 dan O-5 gacha profil
-- [ ] S-2, S-3, S-4, X-1 sozlamalar va eksport
+- [ ] S-3, S-4, X-1 sozlamalar va eksport
 - [ ] R-1, R-2, R-6, R-7 rang va shrift
 
 **Tayyor mezoni:** 360x640 ekranda, 1.3 barobar katta shriftda va arab tilida hech bir sahifa buzilmaydi.
