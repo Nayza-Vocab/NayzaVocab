@@ -36,8 +36,6 @@ dependencies:
   go_router: ^14.0.0
   dartz: ^0.10.1
   url_launcher: ^6.3.1
-  supabase_flutter: ^2.8.5
-  flutter_dotenv: ^5.2.1
   http: ^1.2.2
   package_info_plus: ^8.1.2
   flutter_localizations:
@@ -72,6 +70,5 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
-    - .env
     - assets/audio/
     - assets/icon/

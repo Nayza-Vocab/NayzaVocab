@@ -20,9 +20,6 @@ import 'package:nayza_vocab/features/vocabulary/presentation/provider/quiz_provi
 import 'package:nayza_vocab/features/vocabulary/presentation/provider/library_provider.dart';
 import 'package:nayza_vocab/core/router/app_router.dart';
 import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:nayza_vocab/core/constants/supabase_constants.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 
 void main() async {
@@ -46,31 +43,6 @@ void main() async {
     debugPrint('Firebase init error: $e\n$stack');
   }
 
-  // Load environment variables (.env)
-  try {
-    await dotenv.load(fileName: '.env');
-  } catch (e, stack) {
-    debugPrint('Dotenv yuklashda ogohlantirish: $e\n$stack');
-  }
-
-  // Initialize Supabase
-  try {
-    final supabaseUrl = SupabaseConstants.supabaseUrl;
-    final supabaseAnonKey = SupabaseConstants.supabaseAnonKey;
-    if (supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty) {
-      await Supabase.initialize(
-        url: supabaseUrl,
-        anonKey: supabaseAnonKey,
-      );
-    } else {
-      debugPrint('Supabase init skipped: URL or AnonKey is empty');
-    }
-  } catch (e, stack) {
-    debugPrint('Supabase init error: $e\n$stack');
-    try {
-      FirebaseCrashlytics.instance.recordError(e, stack, fatal: false);
-    } catch (_) {}
-  }
   await Hive.initFlutter();
   Hive.registerAdapter(VocabSetModelAdapter());
   Hive.registerAdapter(WordModelAdapter());
