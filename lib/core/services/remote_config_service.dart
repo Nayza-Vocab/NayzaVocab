@@ -13,8 +13,8 @@ class RemoteConfigService {
 
   static const Map<String, Object> _defaults = {
     'review_enabled': true,
-    'review_min_quizzes': 1,
-    'review_min_accuracy': 50,
+    'review_min_quizzes': 5,
+    'review_min_accuracy': 80,
     'review_cooldown_days': 30,
     'min_supported_version': '1.0.0',
   };

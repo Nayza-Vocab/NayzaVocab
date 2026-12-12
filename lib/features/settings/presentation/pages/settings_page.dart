@@ -100,7 +100,7 @@ class SettingsPage extends StatelessWidget {
           const SizedBox(height: 12),
           SettingsCard(
             title: l10n.resetAllData,
-            subtitle: l10n.resetAllDataConfirm,
+            subtitle: l10n.resetDataWarning,
             icon: LucideIcons.trash2,
             iconColor: AppTheme.error,
             onTap: () => SettingsActionsHandler.handleResetAllData(context),

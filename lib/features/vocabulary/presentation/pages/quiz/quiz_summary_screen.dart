@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nayza_vocab/core/router/quiz_route_args.dart';
 import 'package:nayza_vocab/core/services/analytics_service.dart';
 import 'package:nayza_vocab/core/services/review_service.dart';
+import 'package:nayza_vocab/core/services/study_activity_service.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
 import 'package:nayza_vocab/core/widgets/nayza_button.dart';
 import 'package:nayza_vocab/features/vocabulary/data/models/word_model.dart';
@@ -49,6 +50,7 @@ class _QuizSummaryScreenState extends State<QuizSummaryScreen> {
       total: _total,
       correct: _correctCount,
     );
+    StudyActivityService().recordToday();
 
     Future<void>.delayed(const Duration(milliseconds: 1200), () {
       if (!mounted) return;

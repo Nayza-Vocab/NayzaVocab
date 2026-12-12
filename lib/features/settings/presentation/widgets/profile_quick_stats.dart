@@ -54,7 +54,7 @@ class ProfileQuickStats extends StatelessWidget {
               child: _buildCard(
                 title: l10n.folders,
                 value: '$foldersCount',
-                subtitle: l10n.setsCountLabel(foldersCount),
+                subtitle: l10n.folders,
                 icon: LucideIcons.folder,
                 color: AppTheme.info,
               ),
@@ -112,6 +112,13 @@ class ProfileQuickStats extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: AppTheme.textDim, fontSize: 12),
+                ),
+                const SizedBox(height: 2),
+                Text(
                   value,
                   style: TextStyle(
                     color: color,
@@ -123,7 +130,7 @@ class ProfileQuickStats extends StatelessWidget {
                   subtitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: AppTheme.textDim, fontSize: 11),
+                  style: const TextStyle(color: AppTheme.textDim, fontSize: 12),
                 ),
               ],
             ),

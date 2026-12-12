@@ -11,7 +11,9 @@ import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
 import 'package:provider/provider.dart';
 
 class LibraryScreen extends StatefulWidget {
-  const LibraryScreen({super.key});
+  final bool isTab;
+
+  const LibraryScreen({super.key, this.isTab = false});
 
   @override
   State<LibraryScreen> createState() => _LibraryScreenState();
@@ -43,24 +45,27 @@ class _LibraryScreenState extends State<LibraryScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
+          automaticallyImplyLeading: !widget.isTab,
           title: FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
-              l10n.onlineLibraryTitle.toUpperCase(),
-              style: const TextStyle(letterSpacing: 1.2),
+              l10n.onlineLibraryTitle,
+              style: const TextStyle(letterSpacing: 0.4),
             ),
           ),
           centerTitle: true,
-          leading: IconButton(
-            icon: const Icon(LucideIcons.chevronLeft),
-            onPressed: () {
-              if (context.canPop()) {
-                context.pop();
-              } else {
-                context.go('/');
-              }
-            },
-          ),
+          leading: widget.isTab
+              ? null
+              : IconButton(
+                  icon: const Icon(LucideIcons.chevronLeft),
+                  onPressed: () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go('/');
+                    }
+                  },
+                ),
         ),
         body: Column(
           children: [
@@ -85,7 +90,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         : provider.error != null
                             ? l10n.noInternetMessage
                             : l10n.noResultsFound,
-                    buttonText: l10n.tryAgain,
+                    buttonText: provider.error != null ? l10n.tryAgain : l10n.clearFilters,
                     onRetry: () {
                       if (provider.error != null) {
                         provider.fetchBooks();

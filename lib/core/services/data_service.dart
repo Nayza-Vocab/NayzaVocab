@@ -14,7 +14,7 @@ class DataService {
   static const int _currentVersion = 1;
 
   /// Exports the provided sets and optional folders as JSON.
-  static Future<void> exportSets(List<VocabSetModel> sets, {List<dynamic>? folders}) async {
+  static Future<bool> exportSets(List<VocabSetModel> sets, {List<dynamic>? folders}) async {
     try {
       final exportData = {
         'app': BackupParser.appIdentifier,
@@ -28,9 +28,10 @@ class DataService {
       final fileName = 'nayza_backup_${DateTime.now().millisecondsSinceEpoch}.json';
 
       final helper = getExportHelper();
-      await helper.downloadJson(jsonString, fileName);
-      
-      debugPrint('DataService: Export completed successfully.');
+      final result = await helper.downloadJson(jsonString, fileName);
+
+      debugPrint('DataService: Export completed (shared=$result).');
+      return result;
     } catch (e) {
       debugPrint('DataService: Export Error: $e');
       rethrow;

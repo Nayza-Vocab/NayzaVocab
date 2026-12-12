@@ -398,7 +398,7 @@
       }
     }
   },
-  "deleteFolderOnly": "Только папку",
+  "deleteFolderOnly": "Удалить только папку",
   "deleteFolderWithSets": "Удалить с наборами",
   "wordLimitTitle": "Количество слов",
   "allWordsCount": "Все ({count})",
@@ -420,5 +420,22 @@
       }
     }
   },
-  "repeatAll": "Повторить всё"
+  "repeatAll": "Повторить всё",
+  "practiceTab": "Практика",
+  "overallProgress": "Общий прогресс",
+  "deleteFolderWarning": "Удалить «{name}»? Будут удалены {sets} наборов и {words} слов.",
+  "deleteFolderAndSets": "Удалить всё",
+  "previewWords": "Предпросмотр",
+  "openSet": "Открыть",
+  "chooseLanguage": "Выберите язык приложения",
+  "resetDataWarning": "Удаляет все наборы, папки и прогресс",
+  "shareCancelled": "Отправка отменена",
+  "searchAllHint": "Поиск папок, наборов или слов...",
+  "noWordsToPractice": "Сначала создайте или загрузите набор для практики",
+  "privacyPolicy": "Политика конфиденциальности",
+  "nextRankWords": "До следующего звания: {count} слов",
+  "maxRankReached": "Достигнуто высшее звание!",
+  "dailyStreakTitle": "Ежедневная активность",
+  "streakDaysCount": "{count} дн. подряд",
+  "dueForReview": "Пора повторить"
 }

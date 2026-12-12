@@ -1,6 +1,6 @@
 /// Common interface for export helper
 abstract class ExportHelper {
-  Future<void> downloadJson(String jsonString, String fileName);
+  Future<bool> downloadJson(String jsonString, String fileName);
   Future<void> shareFile(String content, String fileName, String subject, String text);
 }
 

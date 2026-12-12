@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
+import 'package:nayza_vocab/features/vocabulary/presentation/widgets/library_flag_badge.dart';
 import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
 
 class LibraryBookCard extends StatelessWidget {
@@ -28,20 +29,10 @@ class LibraryBookCard extends StatelessWidget {
             children: [
               Hero(
                 tag: 'book-cover-${book['id']}',
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.network(
-                    (book['cover_url'] as String?) ?? '',
-                    width: 80,
-                    height: 110,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Container(
-                      width: 80,
-                      height: 110,
-                      color: AppTheme.surfaceNavy,
-                      child: const Icon(LucideIcons.book, color: AppTheme.textDim),
-                    ),
-                  ),
+                child: LibraryFlagBadge(
+                  langCode: book['target_lang'] as String?,
+                  size: 64,
+                  fontSize: 32,
                 ),
               ),
               const SizedBox(width: 16),

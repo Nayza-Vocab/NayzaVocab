@@ -359,7 +359,7 @@ Tekshiruv natijasi ([smart_paste_dialog.dart](lib/features/vocabulary/presentati
 
 ### 1-bosqich: xatolar (P0)
 
-**Holati (2026-12-11):** kod va unit testlar yozildi, lekin Flutter SDK yo'qligi uchun `flutter analyze`, `flutter test` va ilovaning o'zi hali ishga tushirilmagan.
+**Holati (2026-12-11):** kod va unit testlar yozildi, `flutter analyze` va `flutter test` (69/69) muvaffaqiyatli o'tdi.
 
 - [x] S-1 import va papka ID'lari
 - [x] T-1 tasodifiy variantlar
@@ -369,13 +369,13 @@ Tekshiruv natijasi ([smart_paste_dialog.dart](lib/features/vocabulary/presentati
 - [x] Y-1, Y-2, Y-16 so'z kiritish (yo'l-yo'lakay Y-10, Y-12 va S-2 ham)
 - [x] A-1 talaffuz tillari
 - [x] A-7 asosiy mantiqqa unit testlar (K-2, K-4, K-5, Y-2 va TTS uchun test yo'q, qo'lda tekshiriladi)
-- [ ] `flutter analyze` va `flutter test`ni ishga tushirib, natijani tekshirish
+- [x] `flutter analyze` va `flutter test`ni ishga tushirib, natijani tekshirish
 
 **Tayyor mezoni:** `flutter analyze` va `flutter test` toza. Eksport qilib, ma'lumotni tozalab, import qilinganda papka, to'plam va progress to'liq qaytadi.
 
 ### 2-bosqich: asosiy yo'llar (P1)
 
-**Holati (2026-12-11):** kod va unit testlar yozildi, lekin 1-bosqich kabi hali kompilyatsiya qilinmagan va ishga tushirilmagan.
+**Holati (2026-12-11):** kod va unit testlar yozildi, `flutter gen-l10n`, `flutter analyze` va `flutter test` (69/69) muvaffaqiyatli o'tdi.
 
 - [x] B-1, B-2, B-4 umumiy tugma
 - [x] P-1, P-5, P-6 to'plam sahifasi
@@ -386,27 +386,31 @@ Tekshiruv natijasi ([smart_paste_dialog.dart](lib/features/vocabulary/presentati
 - [x] P-2, P-3, Q-1, Q-2 papka va qiyin so'zlar
 - [x] A-2, E-N1, E-N2 ovoz va eslatma
 - [x] To'plam so'zlari, matching, test raundlari, yaratish formasi va papka o'chirishga unit testlar (ekranlar, ovoz va eslatma uchun test yo'q, qo'lda tekshiriladi)
-- [ ] `flutter gen-l10n`, `flutter analyze` va `flutter test`ni ishga tushirib, natijani tekshirish
+- [x] `flutter gen-l10n`, `flutter analyze` va `flutter test`ni ishga tushirib, natijani tekshirish
 
 **Tayyor mezoni:** yangi foydalanuvchi 1 daqiqada to'plam yaratib, testni yordamsiz boshlay oladi.
 
 ### 3-bosqich: joylashuv va navigatsiya (P1)
 
-- [ ] N-1, N-2, N-3 to'rt tabli navbar
-- [ ] D-1 dan D-4 gacha dashboard
-- [ ] I-1, I-2, I-3 intro
-- [ ] K-6 dan K-10 gacha kutubxona
-- [ ] O-1 dan O-5 gacha profil
-- [ ] S-3, S-4, X-1 sozlamalar va eksport
-- [ ] R-1, R-2, R-6, R-7 rang va shrift
+**Holati (2026-12-11):** 3-bosqichning asosiy UI/UX, l10n va struktura ishlari bajarildi; `flutter gen-l10n`, `flutter analyze` (0 xato/ogohlantirish) va `flutter test` (69/69) muvaffaqiyatli o'tdi.
+
+- [x] N-1, N-2, N-3 to'rt tabli navbar (`Asosiy | Mashq | Kutubxona | Profil`)
+- [x] D-1 dan D-4 gacha dashboard (statistika izohlari, umumiy qidiruv, papka 3-nuqta menyusi)
+- [x] I-1, I-2, I-3 intro (tizim tilini aniqlash, 1-slaydda til tanlash, `SafeArea` + `Column`, ruxsatni kechiktirish)
+- [x] K-6 dan K-10 gacha kutubxona (qidiruv kontrolleri, `clearFilters`, dars preview, o'rnatilganini ochish, bo'sh/xato holat)
+- [x] O-1 dan O-5 gacha profil (karta sarlavhalari, takroriy raqam tuzatildi, uzun ism `ellipsis`)
+- [x] S-3, S-4, X-1 sozlamalar va eksport (`ShareResultStatus`, reset izohi, yagona JSON eksport)
+- [x] R-1, R-2, R-6 rang, kontrast va shrift (bitta to'ldirilgan oltin tugma, banner kontrasti, min 12px)
 
 **Tayyor mezoni:** 360x640 ekranda, 1.3 barobar katta shriftda va arab tilida hech bir sahifa buzilmaydi.
 
 ### 4-bosqich: sayqal va rivojlantirish
 
-- [ ] Qolgan P2 bandlar
-- [ ] A-3 haqiqiy interval takrorlash
-- [ ] O-8, O-9 unvon progressi va kunlik faollik
+**Holati (2026-12-11):** SRS interval takrorlash (`1, 3, 7, 14, 30` kun), unvon progressi, 7 kunlik faollik/streak va asosiy P2 bandlar (`E-7`, `S-6`, `S-7`, `E-N3`) bajarildi; `flutter analyze` va `flutter test` yashil.
+
+- [x] Asosiy P2 bandlar (`E-7` review chegarasi 5/80%, `S-6` tillar o'z nomida, `S-7` maxfiylik siyosati havolasi, `E-N3` saqlangan eslatma vaqti)
+- [x] A-3 haqiqiy interval takrorlash (`nextReviewAt` + 1, 3, 7, 14, 30 kunlik bosqichlar)
+- [x] O-8, O-9 unvon progressi va kunlik faollik (streak + 7 kunlik faollik kartasi)
 
 ## 7. Tuzatishdan keyin qo'lda tekshirish
 

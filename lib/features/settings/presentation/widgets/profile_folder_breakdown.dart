@@ -120,6 +120,8 @@ class ProfileFolderBreakdown extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: AppTheme.textMain,
                     fontWeight: FontWeight.bold,
@@ -148,15 +150,20 @@ class ProfileFolderBreakdown extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                '${sets.length} ${l10n.collections.toLowerCase()} • $totalWords ${l10n.wordCountLabel(totalWords)}',
-                style: const TextStyle(color: AppTheme.textDim, fontSize: 11),
+              Expanded(
+                child: Text(
+                  '${sets.length} ${l10n.collections.toLowerCase()} • ${l10n.wordCountLabel(totalWords)}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: AppTheme.textDim, fontSize: 12),
+                ),
               ),
+              const SizedBox(width: 8),
               Text(
                 '$progress%',
                 style: TextStyle(
                   color: progress == 100 ? AppTheme.success : AppTheme.electricGold,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                 ),
               ),

@@ -16,6 +16,7 @@ import 'package:nayza_vocab/features/vocabulary/presentation/pages/folder_detail
 import 'package:nayza_vocab/features/vocabulary/presentation/pages/library_book_details_screen.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/pages/library_screen.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/pages/onboarding_page.dart';
+import 'package:nayza_vocab/features/vocabulary/presentation/pages/practice_tab_page.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/pages/set_details_screen.dart';
 
 class AppRouter {
@@ -136,6 +137,24 @@ class AppRouter {
                   path: '/',
                   name: 'home',
                   builder: (context, state) => const DashboardPage(),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: '/practice',
+                  name: 'practice',
+                  builder: (context, state) => const PracticeTabPage(),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: '/library-tab',
+                  name: 'library-tab',
+                  builder: (context, state) => const LibraryScreen(isTab: true),
                 ),
               ],
             ),

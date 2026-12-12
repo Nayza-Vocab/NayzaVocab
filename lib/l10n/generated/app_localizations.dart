@@ -1453,7 +1453,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteFolderTitle.
   ///
   /// In en, this message translates to:
-  /// **'Delete the folder "{title}"?'**
+  /// **'Delete the folder \"{title}\"?'**
   String deleteFolderTitle(String title);
 
   /// No description provided for @deleteEmptyFolderMessage.
@@ -1471,7 +1471,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteFolderOnly.
   ///
   /// In en, this message translates to:
-  /// **'Only the folder'**
+  /// **'Delete folder only'**
   String get deleteFolderOnly;
 
   /// No description provided for @deleteFolderWithSets.
@@ -1521,6 +1521,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Repeat all'**
   String get repeatAll;
+
+  /// No description provided for @practiceTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice'**
+  String get practiceTab;
+
+  /// No description provided for @overallProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall Progress'**
+  String get overallProgress;
+
+  /// No description provided for @deleteFolderWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"? {sets} sets and {words} words will be deleted.'**
+  String deleteFolderWarning(String name, int sets, int words);
+
+  /// No description provided for @deleteFolderAndSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all'**
+  String get deleteFolderAndSets;
+
+  /// No description provided for @previewWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get previewWords;
+
+  /// No description provided for @openSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openSet;
+
+  /// No description provided for @chooseLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose App Language'**
+  String get chooseLanguage;
+
+  /// No description provided for @resetDataWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes all sets, folders, and progress'**
+  String get resetDataWarning;
+
+  /// No description provided for @shareCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Share cancelled'**
+  String get shareCancelled;
+
+  /// No description provided for @searchAllHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search folders, sets, or words...'**
+  String get searchAllHint;
+
+  /// No description provided for @noWordsToPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or download a set first to start practicing'**
+  String get noWordsToPractice;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @nextRankWords.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} words to next rank'**
+  String nextRankWords(int count);
+
+  /// No description provided for @maxRankReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest rank achieved!'**
+  String get maxRankReached;
+
+  /// No description provided for @dailyStreakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Activity'**
+  String get dailyStreakTitle;
+
+  /// No description provided for @streakDaysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} day streak'**
+  String streakDaysCount(int count);
+
+  /// No description provided for @dueForReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Due for review'**
+  String get dueForReview;
 }
 
 class _AppLocalizationsDelegate

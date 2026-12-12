@@ -398,7 +398,7 @@
       }
     }
   },
-  "deleteFolderOnly": "Nur den Ordner",
+  "deleteFolderOnly": "Nur Ordner löschen",
   "deleteFolderWithSets": "Mit Sammlungen löschen",
   "wordLimitTitle": "Anzahl der Wörter",
   "allWordsCount": "Alle ({count})",
@@ -420,5 +420,22 @@
       }
     }
   },
-  "repeatAll": "Alles wiederholen"
+  "repeatAll": "Alles wiederholen",
+  "practiceTab": "Üben",
+  "overallProgress": "Gesamtfortschritt",
+  "deleteFolderWarning": "\"{name}\" löschen? {sets} Sets und {words} Wörter werden gelöscht.",
+  "deleteFolderAndSets": "Alles löschen",
+  "previewWords": "Vorschau",
+  "openSet": "Öffnen",
+  "chooseLanguage": "App-Sprache wählen",
+  "resetDataWarning": "Löscht alle Sets, Ordner und Fortschritte",
+  "shareCancelled": "Teilen abgebrochen",
+  "searchAllHint": "Ordner, Sets oder Wörter suchen...",
+  "noWordsToPractice": "Erstelle oder lade zuerst ein Set zum Üben",
+  "privacyPolicy": "Datenschutz",
+  "nextRankWords": "{count} Wörter bis zum nächsten Rang",
+  "maxRankReached": "Höchster Rang erreicht!",
+  "dailyStreakTitle": "Tägliche Aktivität",
+  "streakDaysCount": "{count} Tage in Folge",
+  "dueForReview": "Zur Wiederholung fällig"
 }

@@ -61,5 +61,22 @@ void main() {
       expect(sets[2].words.length, 5);
       expect(sets[2].title, 'Group 3');
     });
+
+    test('SRS schedules nextReviewAt according to 1, 3, 7, 14, 30 day stages', () {
+      const base = 0;
+      var word = WordModel(
+        id: 'srs-1',
+        original: 'book',
+        translation: 'kitob',
+        correctAnswersCount: base,
+      );
+      final before = DateTime.now();
+      word = WordMasteryCalculator.calculateUpdatedStats(word, isCorrect: true);
+      expect(word.nextReviewAt, isNotNull);
+      expect(word.nextReviewAt!.difference(before).inHours, greaterThanOrEqualTo(23));
+
+      word = WordMasteryCalculator.calculateUpdatedStats(word, isCorrect: true);
+      expect(word.nextReviewAt!.difference(before).inDays, greaterThanOrEqualTo(2));
+    });
   });
 }

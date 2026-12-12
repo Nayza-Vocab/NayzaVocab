@@ -50,13 +50,16 @@ class DashboardStatsCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                l10n.homeTitle,
-                style: const TextStyle(
-                  color: AppTheme.electricGold,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14,
-                  letterSpacing: 1.2,
+              Expanded(
+                child: Text(
+                  l10n.overallProgress,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: AppTheme.textMain,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
                 ),
               ),
               Container(
@@ -101,7 +104,7 @@ class DashboardStatsCard extends StatelessWidget {
               _StatItem(
                 icon: LucideIcons.checkCircle2,
                 value: '$learnedWords',
-                label: l10n.installed,
+                label: l10n.masteredWords,
                 color: AppTheme.success,
               ),
             ],
@@ -144,6 +147,17 @@ class _StatItem extends StatelessWidget {
                 color: color,
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: AppTheme.textDim,
+                fontSize: 12,
               ),
             ),
           ],

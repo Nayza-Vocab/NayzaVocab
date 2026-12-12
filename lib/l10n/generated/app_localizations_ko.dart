@@ -749,7 +749,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String deleteFolderTitle(String title) {
-    return '"$title" 폴더를 삭제할까요?';
+    return '\"$title\" 폴더를 삭제할까요?';
   }
 
   @override
@@ -761,7 +761,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get deleteFolderOnly => '폴더만';
+  String get deleteFolderOnly => '폴더만 삭제';
 
   @override
   String get deleteFolderWithSets => '단어장까지 삭제';
@@ -790,4 +790,61 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get repeatAll => '전체 다시 풀기';
+
+  @override
+  String get practiceTab => '연습';
+
+  @override
+  String get overallProgress => '전체 진행률';
+
+  @override
+  String deleteFolderWarning(String name, int sets, int words) {
+    return '\"$name\"을(를) 삭제할까요? $sets개 세트와 $words개 단어가 삭제됩니다.';
+  }
+
+  @override
+  String get deleteFolderAndSets => '모두 삭제';
+
+  @override
+  String get previewWords => '미리보기';
+
+  @override
+  String get openSet => '열기';
+
+  @override
+  String get chooseLanguage => '앱 언어 선택';
+
+  @override
+  String get resetDataWarning => '모든 세트, 폴더 및 진행 상황이 삭제됩니다';
+
+  @override
+  String get shareCancelled => '공유가 취소되었습니다';
+
+  @override
+  String get searchAllHint => '폴더, 세트 또는 단어 검색...';
+
+  @override
+  String get noWordsToPractice => '연습을 시작하려면 먼저 세트를 추가하거나 다운로드하세요';
+
+  @override
+  String get privacyPolicy => '개인정보 처리방침';
+
+  @override
+  String nextRankWords(int count) {
+    return '다음 등급까지 $count단어';
+  }
+
+  @override
+  String get maxRankReached => '최고 등급을 달성했습니다!';
+
+  @override
+  String get dailyStreakTitle => '일일 활동';
+
+  @override
+  String streakDaysCount(int count) {
+    return '$count일 연속';
+  }
+
+  @override
+  String get dueForReview => '복습 필요';
 }

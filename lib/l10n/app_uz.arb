@@ -398,7 +398,7 @@
       }
     }
   },
-  "deleteFolderOnly": "Faqat papkani",
+  "deleteFolderOnly": "Faqat papkani o'chirish",
   "deleteFolderWithSets": "To'plamlari bilan o'chirish",
   "wordLimitTitle": "So'zlar soni",
   "allWordsCount": "Hammasi ({count})",
@@ -420,5 +420,22 @@
       }
     }
   },
-  "repeatAll": "Hammasini qaytadan"
+  "repeatAll": "Hammasini qaytadan",
+  "practiceTab": "Mashq",
+  "overallProgress": "Umumiy natija",
+  "deleteFolderWarning": "\"{name}\" o'chirilsinmi? {sets} ta to'plam va {words} ta so'z o'chadi.",
+  "deleteFolderAndSets": "Hammasini o'chirish",
+  "previewWords": "Ko'rib chiqish",
+  "openSet": "Ochish",
+  "chooseLanguage": "Ilova tilini tanlang",
+  "resetDataWarning": "Barcha to'plam va progressni o'chiradi",
+  "shareCancelled": "Ulashish bekor qilindi",
+  "searchAllHint": "Papka, to'plam yoki so'z qidirish...",
+  "noWordsToPractice": "Mashq qilish uchun avval to'plam yarating yoki yuklang",
+  "privacyPolicy": "Maxfiylik siyosati",
+  "nextRankWords": "Keyingi unvongacha: {count} ta so'z",
+  "maxRankReached": "Eng yuqori unvonga yetdingiz!",
+  "dailyStreakTitle": "Kunlik faollik",
+  "streakDaysCount": "{count} kun ketma-ket",
+  "dueForReview": "Takrorlash vaqti kelgan"
 }

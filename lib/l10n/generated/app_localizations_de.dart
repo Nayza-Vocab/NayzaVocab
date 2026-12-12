@@ -790,7 +790,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get deleteFolderOnly => 'Nur den Ordner';
+  String get deleteFolderOnly => 'Nur Ordner löschen';
 
   @override
   String get deleteFolderWithSets => 'Mit Sammlungen löschen';
@@ -819,4 +819,61 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get repeatAll => 'Alles wiederholen';
+
+  @override
+  String get practiceTab => 'Üben';
+
+  @override
+  String get overallProgress => 'Gesamtfortschritt';
+
+  @override
+  String deleteFolderWarning(String name, int sets, int words) {
+    return '\"$name\" löschen? $sets Sets und $words Wörter werden gelöscht.';
+  }
+
+  @override
+  String get deleteFolderAndSets => 'Alles löschen';
+
+  @override
+  String get previewWords => 'Vorschau';
+
+  @override
+  String get openSet => 'Öffnen';
+
+  @override
+  String get chooseLanguage => 'App-Sprache wählen';
+
+  @override
+  String get resetDataWarning => 'Löscht alle Sets, Ordner und Fortschritte';
+
+  @override
+  String get shareCancelled => 'Teilen abgebrochen';
+
+  @override
+  String get searchAllHint => 'Ordner, Sets oder Wörter suchen...';
+
+  @override
+  String get noWordsToPractice => 'Erstelle oder lade zuerst ein Set zum Üben';
+
+  @override
+  String get privacyPolicy => 'Datenschutz';
+
+  @override
+  String nextRankWords(int count) {
+    return '$count Wörter bis zum nächsten Rang';
+  }
+
+  @override
+  String get maxRankReached => 'Höchster Rang erreicht!';
+
+  @override
+  String get dailyStreakTitle => 'Tägliche Aktivität';
+
+  @override
+  String streakDaysCount(int count) {
+    return '$count Tage in Folge';
+  }
+
+  @override
+  String get dueForReview => 'Zur Wiederholung fällig';
 }

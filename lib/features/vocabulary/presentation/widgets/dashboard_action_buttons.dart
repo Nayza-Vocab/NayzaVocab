@@ -26,6 +26,7 @@ class DashboardActionButtons extends StatelessWidget {
           Expanded(
             child: NayzaButton(
               text: l10n.matchingGame,
+              variant: NayzaButtonVariant.outlined,
               icon: LucideIcons.layoutGrid,
               onPressed: () => context.pushNamed(
                 'select-collections',

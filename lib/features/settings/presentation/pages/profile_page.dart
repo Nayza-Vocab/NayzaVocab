@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
+import 'package:nayza_vocab/features/settings/presentation/widgets/profile_activity_card.dart';
 import 'package:nayza_vocab/features/settings/presentation/widgets/profile_folder_breakdown.dart';
 import 'package:nayza_vocab/features/settings/presentation/widgets/profile_header.dart';
 import 'package:nayza_vocab/features/settings/presentation/widgets/profile_quick_stats.dart';
@@ -48,6 +49,8 @@ class ProfilePage extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
         children: [
           ProfileHeader(masteredWordsCount: learnedWords),
+          const ProfileActivityCard(),
+          const SizedBox(height: 12),
           ProfileQuickStats(
             totalWords: totalWords,
             masteredWords: learnedWords,

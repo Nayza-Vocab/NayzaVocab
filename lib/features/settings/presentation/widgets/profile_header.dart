@@ -64,27 +64,35 @@ class ProfileHeader extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 14),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              settings.userName,
-              style: const TextStyle(
-                color: AppTheme.textMain,
-                fontSize: 22,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.5,
+        if (settings.userName != null && settings.userName!.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(
+                child: Text(
+                  settings.userName!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: AppTheme.textMain,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.5,
+                  ),
+                ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
+            ],
+          ),
+        ],
+        const SizedBox(height: 10),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _buildBadge(LucideIcons.user, l10n.yearsOld(settings.userAge), AppTheme.info),
-            const SizedBox(width: 8),
+            if (settings.userAge != null) ...[
+              _buildBadge(LucideIcons.user, l10n.yearsOld(settings.userAge!), AppTheme.info),
+              const SizedBox(width: 8),
+            ],
             _buildBadge(LucideIcons.languages, settings.targetLanguage, AppTheme.electricGold),
           ],
         ),
@@ -105,9 +113,20 @@ class ProfileHeader extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 8),
+        Text(
+          _nextRankText(masteredWordsCount, l10n),
+          style: const TextStyle(color: AppTheme.textDim, fontSize: 12),
+        ),
+        const SizedBox(height: 16),
       ],
     );
+  }
+
+  String _nextRankText(int count, AppLocalizations l10n) {
+    if (count >= 300) return l10n.maxRankReached;
+    final nextTarget = count >= 100 ? 300 : (count >= 25 ? 100 : 25);
+    return l10n.nextRankWords(nextTarget - count);
   }
 
   Widget _buildBadge(IconData icon, String label, Color color) {

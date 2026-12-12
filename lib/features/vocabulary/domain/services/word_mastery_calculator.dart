@@ -2,6 +2,8 @@ import 'package:nayza_vocab/features/vocabulary/data/models/vocab_set_model.dart
 import 'package:nayza_vocab/features/vocabulary/data/models/word_model.dart';
 
 class WordMasteryCalculator {
+  static const List<int> srsIntervalsDays = [1, 3, 7, 14, 30];
+
   static WordModel calculateUpdatedStats(
     WordModel oldWord, {
     required bool isCorrect,
@@ -25,11 +27,21 @@ class WordMasteryCalculator {
       }
     }
 
+    final now = DateTime.now();
+    final DateTime nextReviewAt;
+    if (isCorrect) {
+      final index = (newCorrectCount - 1).clamp(0, srsIntervalsDays.length - 1);
+      nextReviewAt = now.add(Duration(days: srsIntervalsDays[index]));
+    } else {
+      nextReviewAt = now.add(const Duration(hours: 12));
+    }
+
     return oldWord.copyWith(
       correctAnswersCount: newCorrectCount,
       wrongAttempts: newWrongCount,
       isDifficult: willBeDifficult,
-      lastTestedAt: DateTime.now(),
+      lastTestedAt: now,
+      nextReviewAt: nextReviewAt,
     );
   }
 

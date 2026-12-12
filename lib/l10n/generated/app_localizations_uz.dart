@@ -773,7 +773,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String deleteFolderTitle(String title) {
-    return '"$title" papkasi o\'chirilsinmi?';
+    return '\"$title\" papkasi o\'chirilsinmi?';
   }
 
   @override
@@ -785,7 +785,7 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get deleteFolderOnly => 'Faqat papkani';
+  String get deleteFolderOnly => 'Faqat papkani o\'chirish';
 
   @override
   String get deleteFolderWithSets => 'To\'plamlari bilan o\'chirish';
@@ -814,4 +814,62 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get repeatAll => 'Hammasini qaytadan';
+
+  @override
+  String get practiceTab => 'Mashq';
+
+  @override
+  String get overallProgress => 'Umumiy natija';
+
+  @override
+  String deleteFolderWarning(String name, int sets, int words) {
+    return '\"$name\" o\'chirilsinmi? $sets ta to\'plam va $words ta so\'z o\'chadi.';
+  }
+
+  @override
+  String get deleteFolderAndSets => 'Hammasini o\'chirish';
+
+  @override
+  String get previewWords => 'Ko\'rib chiqish';
+
+  @override
+  String get openSet => 'Ochish';
+
+  @override
+  String get chooseLanguage => 'Ilova tilini tanlang';
+
+  @override
+  String get resetDataWarning => 'Barcha to\'plam va progressni o\'chiradi';
+
+  @override
+  String get shareCancelled => 'Ulashish bekor qilindi';
+
+  @override
+  String get searchAllHint => 'Papka, to\'plam yoki so\'z qidirish...';
+
+  @override
+  String get noWordsToPractice =>
+      'Mashq qilish uchun avval to\'plam yarating yoki yuklang';
+
+  @override
+  String get privacyPolicy => 'Maxfiylik siyosati';
+
+  @override
+  String nextRankWords(int count) {
+    return 'Keyingi unvongacha: $count ta so\'z';
+  }
+
+  @override
+  String get maxRankReached => 'Eng yuqori unvonga yetdingiz!';
+
+  @override
+  String get dailyStreakTitle => 'Kunlik faollik';
+
+  @override
+  String streakDaysCount(int count) {
+    return '$count kun ketma-ket';
+  }
+
+  @override
+  String get dueForReview => 'Takrorlash vaqti kelgan';
 }

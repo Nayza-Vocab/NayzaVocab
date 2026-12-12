@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nayza_vocab/core/theme/app_theme.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/controllers/library_installer.dart';
+import 'package:nayza_vocab/features/vocabulary/presentation/dialogs/library_unit_preview_sheet.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/provider/library_provider.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/provider/vocab_set_provider.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/widgets/book_details_header.dart';
@@ -120,7 +121,7 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator(color: AppTheme.electricGold));
     }
-    if (book == null) {
+    if (book == null || _units.isEmpty) {
       final l10n = AppLocalizations.of(context)!;
       return LibraryEmptyState(
         icon: LucideIcons.wifiOff,
@@ -131,9 +132,10 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
       );
     }
 
+    final vocab = context.watch<VocabSetProvider>();
     final installer = LibraryInstaller(
       library: context.read<LibraryProvider>(),
-      vocab: context.watch<VocabSetProvider>(),
+      vocab: vocab,
       bookTitle: bookTitle,
       targetLang: book['target_lang'] as String?,
     );
@@ -153,10 +155,26 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
             itemCount: _units.length,
             itemBuilder: (context, index) {
               final unit = _units[index];
+              final unitId = unit['id']?.toString();
+              final installed = installer.isInstalled(unit);
               return LibraryUnitItem(
                 unit: unit,
-                isInstalled: installer.isInstalled(unit),
+                isInstalled: installed,
                 onDownload: () => _download(installer, [unit]),
+                onTap: () {
+                  if (installed && unitId != null) {
+                    final match = vocab.vocabSets.where((s) => s.sourceUnitId == unitId).firstOrNull;
+                    if (match != null) {
+                      context.pushNamed('set-details', pathParameters: {'id': match.id});
+                      return;
+                    }
+                  }
+                  LibraryUnitPreviewSheet.show(
+                    context,
+                    unit: unit,
+                    onDownload: () => _download(installer, [unit]),
+                  );
+                },
               );
             },
           ),

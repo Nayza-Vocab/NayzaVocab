@@ -398,7 +398,7 @@
       }
     }
   },
-  "deleteFolderOnly": "폴더만",
+  "deleteFolderOnly": "폴더만 삭제",
   "deleteFolderWithSets": "단어장까지 삭제",
   "wordLimitTitle": "단어 수",
   "allWordsCount": "전체 ({count})",
@@ -420,5 +420,22 @@
       }
     }
   },
-  "repeatAll": "전체 다시 풀기"
+  "repeatAll": "전체 다시 풀기",
+  "practiceTab": "연습",
+  "overallProgress": "전체 진행률",
+  "deleteFolderWarning": "\"{name}\"을(를) 삭제할까요? {sets}개 세트와 {words}개 단어가 삭제됩니다.",
+  "deleteFolderAndSets": "모두 삭제",
+  "previewWords": "미리보기",
+  "openSet": "열기",
+  "chooseLanguage": "앱 언어 선택",
+  "resetDataWarning": "모든 세트, 폴더 및 진행 상황이 삭제됩니다",
+  "shareCancelled": "공유가 취소되었습니다",
+  "searchAllHint": "폴더, 세트 또는 단어 검색...",
+  "noWordsToPractice": "연습을 시작하려면 먼저 세트를 추가하거나 다운로드하세요",
+  "privacyPolicy": "개인정보 처리방침",
+  "nextRankWords": "다음 등급까지 {count}단어",
+  "maxRankReached": "최고 등급을 달성했습니다!",
+  "dailyStreakTitle": "일일 활동",
+  "streakDaysCount": "{count}일 연속",
+  "dueForReview": "복습 필요"
 }

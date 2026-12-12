@@ -791,7 +791,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get deleteFolderOnly => 'Только папку';
+  String get deleteFolderOnly => 'Удалить только папку';
 
   @override
   String get deleteFolderWithSets => 'Удалить с наборами';
@@ -820,4 +820,62 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get repeatAll => 'Повторить всё';
+
+  @override
+  String get practiceTab => 'Практика';
+
+  @override
+  String get overallProgress => 'Общий прогресс';
+
+  @override
+  String deleteFolderWarning(String name, int sets, int words) {
+    return 'Удалить «$name»? Будут удалены $sets наборов и $words слов.';
+  }
+
+  @override
+  String get deleteFolderAndSets => 'Удалить всё';
+
+  @override
+  String get previewWords => 'Предпросмотр';
+
+  @override
+  String get openSet => 'Открыть';
+
+  @override
+  String get chooseLanguage => 'Выберите язык приложения';
+
+  @override
+  String get resetDataWarning => 'Удаляет все наборы, папки и прогресс';
+
+  @override
+  String get shareCancelled => 'Отправка отменена';
+
+  @override
+  String get searchAllHint => 'Поиск папок, наборов или слов...';
+
+  @override
+  String get noWordsToPractice =>
+      'Сначала создайте или загрузите набор для практики';
+
+  @override
+  String get privacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String nextRankWords(int count) {
+    return 'До следующего звания: $count слов';
+  }
+
+  @override
+  String get maxRankReached => 'Достигнуто высшее звание!';
+
+  @override
+  String get dailyStreakTitle => 'Ежедневная активность';
+
+  @override
+  String streakDaysCount(int count) {
+    return '$count дн. подряд';
+  }
+
+  @override
+  String get dueForReview => 'Пора повторить';
 }

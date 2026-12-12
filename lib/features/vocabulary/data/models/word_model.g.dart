@@ -26,13 +26,14 @@ class WordModelAdapter extends TypeAdapter<WordModel> {
       correctAnswersCount: fields[6] as int,
       lastTestedAt: fields[7] as DateTime?,
       setId: fields[8] as String,
+      nextReviewAt: fields[9] as DateTime?,
     );
   }
 
   @override
   void write(BinaryWriter writer, WordModel obj) {
     writer
-      ..writeByte(9)
+      ..writeByte(10)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -50,7 +51,9 @@ class WordModelAdapter extends TypeAdapter<WordModel> {
       ..writeByte(7)
       ..write(obj.lastTestedAt)
       ..writeByte(8)
-      ..write(obj.setId);
+      ..write(obj.setId)
+      ..writeByte(9)
+      ..write(obj.nextReviewAt);
   }
 
   @override

@@ -6,20 +6,23 @@ import 'export_helper.dart';
 
 class MobileExportHelper implements ExportHelper {
   @override
-  Future<void> downloadJson(String jsonString, String fileName) async {
+  Future<bool> downloadJson(String jsonString, String fileName) async {
     final tempDir = await getTemporaryDirectory();
     final file = File('${tempDir.path}/$fileName');
     await file.writeAsString(jsonString);
 
     try {
-      // ignore: deprecated_member_use
-      await Share.shareXFiles(
-        [XFile(file.path)],
-        subject: 'Nayza Vocab Backup',
-        text: 'Mening Nayza Vocab to\'plamlarim zaxira nusxasi.',
+      final result = await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path)],
+          subject: 'Nayza Vocab Backup',
+          text: 'Mening Nayza Vocab to\'plamlarim zaxira nusxasi.',
+        ),
       );
+      return result.status != ShareResultStatus.dismissed;
     } catch (e) {
       debugPrint('🔊 [MobileExport] Share Error: $e');
+      return false;
     }
   }
 

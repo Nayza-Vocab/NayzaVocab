@@ -44,8 +44,8 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: widget.settings.userName);
-    _ageController = TextEditingController(text: widget.settings.userAge.toString());
+    _nameController = TextEditingController(text: widget.settings.userName ?? '');
+    _ageController = TextEditingController(text: widget.settings.userAge?.toString() ?? '');
     _selectedTargetLang = _languages.contains(widget.settings.targetLanguage)
         ? widget.settings.targetLanguage
         : 'English';
@@ -61,7 +61,8 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
   Future<void> _handleSave() async {
     if (!_formKey.currentState!.validate()) return;
 
-    final age = int.tryParse(_ageController.text.trim()) ?? 20;
+    final ageText = _ageController.text.trim();
+    final age = ageText.isEmpty ? null : int.tryParse(ageText);
     await widget.settings.updateProfile(
       name: _nameController.text,
       age: age,
@@ -95,16 +96,17 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
                 controller: _nameController,
                 label: l10n.userName,
                 hint: l10n.userNameHint,
-                validator: (v) => v!.trim().isEmpty ? l10n.nameRequiredError : null,
               ),
               const SizedBox(height: 16),
               NayzaTextField(
                 controller: _ageController,
                 label: l10n.userAge,
-                hint: '20',
+                hint: '',
                 keyboardType: TextInputType.number,
                 validator: (v) {
-                  final n = int.tryParse(v!.trim());
+                  final raw = v?.trim() ?? '';
+                  if (raw.isEmpty) return null;
+                  final n = int.tryParse(raw);
                   if (n == null || n <= 0 || n > 120) return l10n.invalidAgeError;
                   return null;
                 },

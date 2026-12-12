@@ -25,13 +25,15 @@ class FolderCard extends StatelessWidget {
     );
 
     final isDifficult = folder.id == 'difficult';
+    final isSpecial = isDifficult || folder.id == 'uncategorized';
     final iconColor = isDifficult ? AppTheme.error : AppTheme.electricGold;
     final iconData = isDifficult ? LucideIcons.flame : LucideIcons.folder;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12.0),
       child: Material(
-        color: Colors.transparent,
+        color: AppTheme.surfaceNavy,
+        borderRadius: BorderRadius.circular(18),
         child: InkWell(
           onTap: () {
             if (isDifficult) {
@@ -40,21 +42,13 @@ class FolderCard extends StatelessWidget {
             }
             context.pushNamed('folder-details', pathParameters: {'id': folder.id});
           },
-          onLongPress: isDifficult ? null : onLongPress,
+          onLongPress: isSpecial ? null : onLongPress,
           borderRadius: BorderRadius.circular(18),
           child: Container(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 8, 14),
             decoration: BoxDecoration(
-              color: AppTheme.surfaceNavy,
               borderRadius: BorderRadius.circular(18),
               border: Border.all(color: AppTheme.borderNavy, width: 1.2),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.15),
-                  blurRadius: 8,
-                  offset: const Offset(0, 3),
-                ),
-              ],
             ),
             child: Row(
               children: [
@@ -91,7 +85,18 @@ class FolderCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Icon(LucideIcons.chevronRight, color: AppTheme.textDim, size: 18),
+                if (!isSpecial && onLongPress != null)
+                  IconButton(
+                    icon: const Icon(LucideIcons.moreVertical, color: AppTheme.textDim, size: 20),
+                    tooltip: l10n.rename,
+                    onPressed: onLongPress,
+                    constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                  )
+                else
+                  const Padding(
+                    padding: EdgeInsets.all(12),
+                    child: Icon(LucideIcons.chevronRight, color: AppTheme.textDim, size: 18),
+                  ),
               ],
             ),
           ),

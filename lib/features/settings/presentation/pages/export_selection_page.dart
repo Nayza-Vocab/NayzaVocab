@@ -69,41 +69,26 @@ class _ExportSelectionPageState extends State<ExportSelectionPage> {
         ),
       );
 
-      if (selectedSets.length == 1) {
-        final set = selectedSets.first;
-        final lang = set.words.isNotEmpty
-            ? (set.words.first.langCode?.toUpperCase() ?? 'N/A')
-            : 'N/A';
-        await DataService.shareSingleSet(
-          set,
-          subject: l10n.shareSubject(set.title),
-          message: l10n.shareMessage(
-            set.title,
-            lang,
-            set.words.length.toString(),
-          ),
-        );
-      } else {
-        final usedFolderIds =
-            selectedSets.map((s) => s.folderId).whereType<String>().toSet();
-        final selectedFolders = provider.folders
-            .where((f) => usedFolderIds.contains(f.id))
-            .map((f) => f.toMap())
-            .toList();
-        await DataService.exportSets(selectedSets, folders: selectedFolders);
-      }
+      final usedFolderIds =
+          selectedSets.map((s) => s.folderId).whereType<String>().toSet();
+      final selectedFolders = provider.folders
+          .where((f) => usedFolderIds.contains(f.id))
+          .map((f) => f.toMap())
+          .toList();
+      final exported = await DataService.exportSets(
+        selectedSets,
+        folders: selectedFolders,
+      );
 
       if (mounted) {
         context.pop();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(selectedSets.length == 1
-                ? l10n.shareSuccess
-                : l10n.exportSuccess),
-            backgroundColor: AppTheme.success.withValues(alpha: 0.9),
+            content: Text(exported ? l10n.exportSuccess : l10n.shareCancelled),
+            backgroundColor: exported ? AppTheme.success.withValues(alpha: 0.9) : null,
           ),
         );
-        context.pop();
+        if (exported) context.pop();
       }
     } catch (e) {
       if (mounted) {

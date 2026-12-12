@@ -70,6 +70,16 @@ class _AppInfoSectionState extends State<AppInfoSection> {
           icon: LucideIcons.info,
           onTap: _openPlayStore,
         ),
+        const SizedBox(height: 12),
+        SettingsCard(
+          title: l10n.privacyPolicy,
+          subtitle: 'nayzavocab.vercel.app',
+          icon: LucideIcons.shieldCheck,
+          onTap: () => launchUrl(
+            Uri.parse('https://nayzavocab.vercel.app/privacy.html'),
+            mode: LaunchMode.externalApplication,
+          ),
+        ),
       ],
     );
   }

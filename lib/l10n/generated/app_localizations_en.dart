@@ -773,7 +773,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deleteFolderTitle(String title) {
-    return 'Delete the folder "$title"?';
+    return 'Delete the folder \"$title\"?';
   }
 
   @override
@@ -785,7 +785,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get deleteFolderOnly => 'Only the folder';
+  String get deleteFolderOnly => 'Delete folder only';
 
   @override
   String get deleteFolderWithSets => 'Delete with sets';
@@ -814,4 +814,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get repeatAll => 'Repeat all';
+
+  @override
+  String get practiceTab => 'Practice';
+
+  @override
+  String get overallProgress => 'Overall Progress';
+
+  @override
+  String deleteFolderWarning(String name, int sets, int words) {
+    return 'Delete \"$name\"? $sets sets and $words words will be deleted.';
+  }
+
+  @override
+  String get deleteFolderAndSets => 'Delete all';
+
+  @override
+  String get previewWords => 'Preview';
+
+  @override
+  String get openSet => 'Open';
+
+  @override
+  String get chooseLanguage => 'Choose App Language';
+
+  @override
+  String get resetDataWarning => 'Deletes all sets, folders, and progress';
+
+  @override
+  String get shareCancelled => 'Share cancelled';
+
+  @override
+  String get searchAllHint => 'Search folders, sets, or words...';
+
+  @override
+  String get noWordsToPractice =>
+      'Add or download a set first to start practicing';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String nextRankWords(int count) {
+    return '$count words to next rank';
+  }
+
+  @override
+  String get maxRankReached => 'Highest rank achieved!';
+
+  @override
+  String get dailyStreakTitle => 'Daily Activity';
+
+  @override
+  String streakDaysCount(int count) {
+    return '$count day streak';
+  }
+
+  @override
+  String get dueForReview => 'Due for review';
 }

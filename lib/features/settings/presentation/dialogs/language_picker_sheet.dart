@@ -28,17 +28,17 @@ class LanguagePickerSheet extends StatelessWidget {
   static String getLanguageName(String code, AppLocalizations l10n) {
     switch (code) {
       case 'uz':
-        return '${l10n.uzbek} 🇺🇿';
+        return "O'zbekcha 🇺🇿";
       case 'ru':
-        return '${l10n.russian} 🇷🇺';
+        return 'Русский 🇷🇺';
       case 'en':
-        return '${l10n.english} 🇬🇧';
+        return 'English 🇬🇧';
       case 'ar':
-        return '${l10n.arabicLang} 🇸🇦';
+        return 'العربية 🇸🇦';
       case 'de':
-        return '${l10n.germanLang} 🇩🇪';
+        return 'Deutsch 🇩🇪';
       case 'ko':
-        return '${l10n.koreanLang} 🇰🇷';
+        return '한국어 🇰🇷';
       default:
         return code;
     }
@@ -72,12 +72,12 @@ class LanguagePickerSheet extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          _buildOption(context, 'uz', '${l10n.uzbek} 🇺🇿'),
-          _buildOption(context, 'ru', '${l10n.russian} 🇷🇺'),
-          _buildOption(context, 'en', '${l10n.english} 🇬🇧'),
-          _buildOption(context, 'ar', '${l10n.arabicLang} 🇸🇦'),
-          _buildOption(context, 'de', '${l10n.germanLang} 🇩🇪'),
-          _buildOption(context, 'ko', '${l10n.koreanLang} 🇰🇷'),
+          _buildOption(context, 'uz', "O'zbekcha 🇺🇿"),
+          _buildOption(context, 'ru', 'Русский 🇷🇺'),
+          _buildOption(context, 'en', 'English 🇬🇧'),
+          _buildOption(context, 'ar', 'العربية 🇸🇦'),
+          _buildOption(context, 'de', 'Deutsch 🇩🇪'),
+          _buildOption(context, 'ko', '한국어 🇰🇷'),
           const SizedBox(height: 24),
         ],
       ),

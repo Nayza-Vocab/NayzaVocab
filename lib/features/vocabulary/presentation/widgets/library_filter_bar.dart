@@ -5,31 +5,43 @@ import 'package:nayza_vocab/features/vocabulary/presentation/provider/library_pr
 import 'package:nayza_vocab/l10n/generated/app_localizations.dart';
 import 'package:provider/provider.dart';
 
-class LibraryFilterBar extends StatelessWidget {
+class LibraryFilterBar extends StatefulWidget {
   const LibraryFilterBar({super.key});
 
-  Widget _buildFilterChip(
-    BuildContext context,
-    String? value,
-    String label, {
-    required bool isLang,
-  }) {
+  @override
+  State<LibraryFilterBar> createState() => _LibraryFilterBarState();
+}
+
+class _LibraryFilterBarState extends State<LibraryFilterBar> {
+  late final TextEditingController _searchController;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController = TextEditingController(
+      text: context.read<LibraryProvider>().searchQuery,
+    );
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  Widget _buildLangChip(BuildContext context, String? value, String label) {
     final provider = context.read<LibraryProvider>();
-    final isSelected =
-        isLang ? provider.selectedLang == value : provider.selectedCategory == value;
+    final isSelected = provider.selectedLang == value;
 
     return Padding(
-      padding: const EdgeInsets.only(right: 8),
+      padding: const EdgeInsetsDirectional.only(end: 8),
       child: ChoiceChip(
-        label: Text(label, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold)),
+        label: Text(label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
         selected: isSelected,
-        onSelected: (_) {
-          if (isLang) {
-            provider.setSelectedLang(value);
-          } else {
-            provider.setSelectedCategory(value);
-          }
-        },
+        showCheckmark: false,
+        visualDensity: VisualDensity.compact,
+        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        onSelected: (_) => provider.setSelectedLang(value),
         selectedColor: AppTheme.electricGold.withValues(alpha: 0.2),
         backgroundColor: AppTheme.darkNavy,
         labelStyle: TextStyle(color: isSelected ? AppTheme.electricGold : AppTheme.textDim),
@@ -43,56 +55,56 @@ class LibraryFilterBar extends StatelessWidget {
     final provider = context.watch<LibraryProvider>();
     final l10n = AppLocalizations.of(context)!;
 
+    if (provider.searchQuery.isEmpty && _searchController.text.isNotEmpty) {
+      _searchController.clear();
+    }
+
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
       decoration: BoxDecoration(
         color: AppTheme.surfaceNavy.withValues(alpha: 0.5),
         border: const Border(bottom: BorderSide(color: AppTheme.borderNavy)),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           TextField(
+            controller: _searchController,
             onChanged: provider.setSearchQuery,
+            style: const TextStyle(fontSize: 14),
             decoration: InputDecoration(
               hintText: l10n.searchHint,
-              prefixIcon: const Icon(LucideIcons.search, size: 20),
+              isDense: true,
+              contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+              prefixIcon: const Icon(LucideIcons.search, size: 18),
+              prefixIconConstraints: const BoxConstraints(minWidth: 40, minHeight: 38),
+              suffixIcon: _searchController.text.isNotEmpty
+                  ? IconButton(
+                      icon: const Icon(LucideIcons.x, size: 18),
+                      onPressed: () {
+                        _searchController.clear();
+                        provider.setSearchQuery('');
+                      },
+                    )
+                  : null,
               filled: true,
               fillColor: AppTheme.darkNavy,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                _buildFilterChip(context, null, l10n.all.toUpperCase(), isLang: true),
-                _buildFilterChip(context, 'en', l10n.englishLang.toUpperCase(), isLang: true),
-                _buildFilterChip(context, 'ru', l10n.russianLang.toUpperCase(), isLang: true),
-                _buildFilterChip(context, 'ar', l10n.arabicLang.toUpperCase(), isLang: true),
-                _buildFilterChip(context, 'de', l10n.germanLang.toUpperCase(), isLang: true),
-                _buildFilterChip(context, 'ko', l10n.koreanLang.toUpperCase(), isLang: true),
+                _buildLangChip(context, null, l10n.all),
+                _buildLangChip(context, 'en', l10n.englishLang),
+                _buildLangChip(context, 'ru', l10n.russianLang),
+                _buildLangChip(context, 'ar', l10n.arabicLang),
+                _buildLangChip(context, 'de', l10n.germanLang),
+                _buildLangChip(context, 'ko', l10n.koreanLang),
               ],
             ),
           ),
-          if (provider.categories.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  _buildFilterChip(context, null, l10n.allTopics.toUpperCase(), isLang: false),
-                  ...provider.categories.map(
-                    (cat) => _buildFilterChip(
-                      context,
-                      cat,
-                      cat.toUpperCase(),
-                      isLang: false,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
         ],
       ),
     );

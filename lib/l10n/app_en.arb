@@ -398,7 +398,7 @@
       }
     }
   },
-  "deleteFolderOnly": "Only the folder",
+  "deleteFolderOnly": "Delete folder only",
   "deleteFolderWithSets": "Delete with sets",
   "wordLimitTitle": "Number of words",
   "allWordsCount": "All ({count})",
@@ -420,5 +420,49 @@
       }
     }
   },
-  "repeatAll": "Repeat all"
+  "repeatAll": "Repeat all",
+  "practiceTab": "Practice",
+  "overallProgress": "Overall Progress",
+  "deleteFolderWarning": "Delete \"{name}\"? {sets} sets and {words} words will be deleted.",
+  "@deleteFolderWarning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteFolderAndSets": "Delete all",
+  "previewWords": "Preview",
+  "openSet": "Open",
+  "chooseLanguage": "Choose App Language",
+  "resetDataWarning": "Deletes all sets, folders, and progress",
+  "shareCancelled": "Share cancelled",
+  "searchAllHint": "Search folders, sets, or words...",
+  "noWordsToPractice": "Add or download a set first to start practicing",
+  "privacyPolicy": "Privacy Policy",
+  "nextRankWords": "{count} words to next rank",
+  "@nextRankWords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "maxRankReached": "Highest rank achieved!",
+  "dailyStreakTitle": "Daily Activity",
+  "streakDaysCount": "{count} day streak",
+  "@streakDaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dueForReview": "Due for review"
 }

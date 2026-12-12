@@ -769,7 +769,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String deleteFolderTitle(String title) {
-    return 'حذف المجلد "$title"؟';
+    return 'حذف المجلد \"$title\"؟';
   }
 
   @override
@@ -781,7 +781,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get deleteFolderOnly => 'المجلد فقط';
+  String get deleteFolderOnly => 'حذف المجلد فقط';
 
   @override
   String get deleteFolderWithSets => 'حذف مع المجموعات';
@@ -810,4 +810,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get repeatAll => 'إعادة الكل';
+
+  @override
+  String get practiceTab => 'تدريب';
+
+  @override
+  String get overallProgress => 'التقدم العام';
+
+  @override
+  String deleteFolderWarning(String name, int sets, int words) {
+    return 'حذف \"$name\"؟ سيتم حذف $sets مجموعات و $words كلمات.';
+  }
+
+  @override
+  String get deleteFolderAndSets => 'حذف الكل';
+
+  @override
+  String get previewWords => 'معاينة';
+
+  @override
+  String get openSet => 'فتح';
+
+  @override
+  String get chooseLanguage => 'اختر لغة التطبيق';
+
+  @override
+  String get resetDataWarning => 'يحذف جميع المجموعات والمجلدات والتقدم';
+
+  @override
+  String get shareCancelled => 'تم إلغاء المشاركة';
+
+  @override
+  String get searchAllHint => 'ابحث عن المجلدات أو المجموعات أو الكلمات...';
+
+  @override
+  String get noWordsToPractice => 'أضف أو نزّل مجموعة أولاً لبدء التدريب';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String nextRankWords(int count) {
+    return 'متبقي $count كلمة للرتبة التالية';
+  }
+
+  @override
+  String get maxRankReached => 'وصلت إلى أعلى رتبة!';
+
+  @override
+  String get dailyStreakTitle => 'النشاط اليومي';
+
+  @override
+  String streakDaysCount(int count) {
+    return 'سلسلة $count يوم';
+  }
+
+  @override
+  String get dueForReview => 'مستحق للمراجعة';
 }

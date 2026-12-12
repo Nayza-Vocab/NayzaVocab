@@ -22,9 +22,7 @@ class _MainScreenState extends State<MainScreen> {
   void initState() {
     super.initState();
     NotificationService.pendingPayload.addListener(_openFromNotification);
-    // Senior: Check notifications and request permissions after frame is rendered
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      NotificationService().requestPermissions();
       _openFromNotification();
     });
   }
@@ -65,7 +63,6 @@ class _MainScreenState extends State<MainScreen> {
       bottomNavigationBar: NayzaBottomBar(
         currentIndex: widget.navigationShell.currentIndex,
         onTap: _onTap,
-        onCentralTap: () => context.pushNamed('online-library'),
       ),
     );
   }

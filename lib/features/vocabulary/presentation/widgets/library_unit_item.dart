@@ -9,12 +9,14 @@ class LibraryUnitItem extends StatelessWidget {
   final Map<String, dynamic> unit;
   final bool isInstalled;
   final VoidCallback onDownload;
+  final VoidCallback? onTap;
 
   const LibraryUnitItem({
     super.key,
     required this.unit,
     required this.isInstalled,
     required this.onDownload,
+    this.onTap,
   });
 
   @override
@@ -32,6 +34,7 @@ class LibraryUnitItem extends StatelessWidget {
               ? AppTheme.surfaceNavy.withValues(alpha: 0.3)
               : AppTheme.surfaceNavy,
           child: ListTile(
+            onTap: onTap,
             leading: Container(
               width: 32,
               height: 32,

@@ -29,10 +29,12 @@ class WordModel extends HiveObject {
   final DateTime? lastTestedAt;
 
   /// [HiveField 8] — Parent set ID for O(1) lookup.
-  /// Enables markCorrect/markIncorrect to find the parent set directly
-  /// without scanning all sets (eliminates O(N×M) loop).
   @HiveField(8)
   final String setId;
+
+  /// [HiveField 9] — Scheduled next SRS review timestamp.
+  @HiveField(9)
+  final DateTime? nextReviewAt;
 
   WordModel({
     required this.id,
@@ -44,10 +46,15 @@ class WordModel extends HiveObject {
     this.correctAnswersCount = 0,
     this.lastTestedAt,
     this.setId = '',
+    this.nextReviewAt,
   });
 
   /// A word is considered learned once correctly answered at least once AND not marked difficult.
   bool get isLearned => correctAnswersCount >= 1 && !isDifficult;
+
+  /// True when the word has never been scheduled or its SRS interval has elapsed.
+  bool get isDueForReview =>
+      nextReviewAt == null || !DateTime.now().isBefore(nextReviewAt!);
 
   WordModel copyWith({
     String? id,
@@ -59,6 +66,7 @@ class WordModel extends HiveObject {
     int? correctAnswersCount,
     DateTime? lastTestedAt,
     String? setId,
+    DateTime? nextReviewAt,
   }) {
     return WordModel(
       id: id ?? this.id,
@@ -70,6 +78,7 @@ class WordModel extends HiveObject {
       correctAnswersCount: correctAnswersCount ?? this.correctAnswersCount,
       lastTestedAt: lastTestedAt ?? this.lastTestedAt,
       setId: setId ?? this.setId,
+      nextReviewAt: nextReviewAt ?? this.nextReviewAt,
     );
   }
 
@@ -84,6 +93,7 @@ class WordModel extends HiveObject {
       'correctAnswersCount': correctAnswersCount,
       'lastTestedAt': lastTestedAt?.toIso8601String(),
       'setId': setId,
+      'nextReviewAt': nextReviewAt?.toIso8601String(),
     };
   }
 
@@ -96,8 +106,13 @@ class WordModel extends HiveObject {
       isDifficult: map['isDifficult'] as bool? ?? false,
       wrongAttempts: map['wrongAttempts'] as int? ?? 0,
       correctAnswersCount: map['correctAnswersCount'] as int? ?? 0,
-      lastTestedAt: map['lastTestedAt'] != null ? DateTime.parse(map['lastTestedAt'] as String) : null,
+      lastTestedAt: map['lastTestedAt'] != null
+          ? DateTime.parse(map['lastTestedAt'] as String)
+          : null,
       setId: map['setId'] as String? ?? '',
+      nextReviewAt: map['nextReviewAt'] != null
+          ? DateTime.parse(map['nextReviewAt'] as String)
+          : null,
     );
   }
 }

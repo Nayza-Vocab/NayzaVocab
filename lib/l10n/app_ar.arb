@@ -398,7 +398,7 @@
       }
     }
   },
-  "deleteFolderOnly": "المجلد فقط",
+  "deleteFolderOnly": "حذف المجلد فقط",
   "deleteFolderWithSets": "حذف مع المجموعات",
   "wordLimitTitle": "عدد الكلمات",
   "allWordsCount": "الكل ({count})",
@@ -420,5 +420,22 @@
       }
     }
   },
-  "repeatAll": "إعادة الكل"
+  "repeatAll": "إعادة الكل",
+  "practiceTab": "تدريب",
+  "overallProgress": "التقدم العام",
+  "deleteFolderWarning": "حذف \"{name}\"؟ سيتم حذف {sets} مجموعات و {words} كلمات.",
+  "deleteFolderAndSets": "حذف الكل",
+  "previewWords": "معاينة",
+  "openSet": "فتح",
+  "chooseLanguage": "اختر لغة التطبيق",
+  "resetDataWarning": "يحذف جميع المجموعات والمجلدات والتقدم",
+  "shareCancelled": "تم إلغاء المشاركة",
+  "searchAllHint": "ابحث عن المجلدات أو المجموعات أو الكلمات...",
+  "noWordsToPractice": "أضف أو نزّل مجموعة أولاً لبدء التدريب",
+  "privacyPolicy": "سياسة الخصوصية",
+  "nextRankWords": "متبقي {count} كلمة للرتبة التالية",
+  "maxRankReached": "وصلت إلى أعلى رتبة!",
+  "dailyStreakTitle": "النشاط اليومي",
+  "streakDaysCount": "سلسلة {count} يوم",
+  "dueForReview": "مستحق للمراجعة"
 }

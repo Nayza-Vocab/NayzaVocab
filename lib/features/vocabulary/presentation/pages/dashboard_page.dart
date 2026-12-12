@@ -11,6 +11,7 @@ import 'package:nayza_vocab/features/vocabulary/presentation/dialogs/folder_opti
 import 'package:nayza_vocab/features/vocabulary/presentation/provider/vocab_set_provider.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/widgets/dashboard_action_buttons.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/widgets/dashboard_recent_sets.dart';
+import 'package:nayza_vocab/features/vocabulary/presentation/widgets/dashboard_search_results.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/widgets/dashboard_stats_card.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/widgets/difficult_words_banner.dart';
 import 'package:nayza_vocab/features/vocabulary/presentation/widgets/folder_card.dart';
@@ -61,15 +62,13 @@ class _DashboardPageState extends State<DashboardPage> {
     final vocabSetProvider = context.watch<VocabSetProvider>();
     final l10n = AppLocalizations.of(context)!;
 
-    final filteredFolders = vocabSetProvider.folders.where((f) {
-      return f.title.toLowerCase().contains(_searchQuery.toLowerCase());
-    }).toList();
-
+    final folders = vocabSetProvider.folders;
     final uncategorizedSets = vocabSetProvider.getSetsByFolder(null);
+    final isSearching = _searchQuery.trim().isNotEmpty;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.appTitle.toUpperCase()),
+        title: Text(l10n.appTitle),
         actions: [
           const MuteButton(),
           IconButton(
@@ -81,25 +80,17 @@ class _DashboardPageState extends State<DashboardPage> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.only(bottom: 24),
+        padding: const EdgeInsets.only(bottom: 96),
         children: [
-          DashboardStatsCard(provider: vocabSetProvider),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
-            child: DifficultWordsBanner(provider: vocabSetProvider),
-          ),
-          const DashboardActionButtons(),
-          if (_searchQuery.isEmpty)
-            DashboardRecentSets(provider: vocabSetProvider),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
             child: TextField(
               controller: _searchController,
               onChanged: _onSearchChanged,
               decoration: InputDecoration(
-                hintText: l10n.searchHint,
+                hintText: l10n.searchAllHint,
                 prefixIcon: const Icon(LucideIcons.search, color: AppTheme.textDim),
-                suffixIcon: _searchQuery.isNotEmpty
+                suffixIcon: isSearching
                     ? IconButton(
                         icon: const Icon(LucideIcons.x, size: 20),
                         onPressed: () {
@@ -112,49 +103,64 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-            child: Text(
-              l10n.myCollectionsHeader,
-              style: const TextStyle(
-                color: AppTheme.textDim,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1.2,
-                fontSize: 13,
-              ),
-            ),
-          ),
-          if (filteredFolders.isEmpty && uncategorizedSets.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(32.0),
-              child: Center(
-                child: Text(
-                  _searchQuery.isEmpty ? l10n.noCollections : l10n.noResults,
-                  style: const TextStyle(color: AppTheme.textDim),
-                ),
-              ),
+          if (isSearching)
+            DashboardSearchResults(
+              query: _searchQuery,
+              provider: vocabSetProvider,
+              onFolderOptions: (folder) => _showFolderOptions(context, folder),
             )
           else ...[
-            ...filteredFolders.map(
-              (folder) => Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: FolderCard(
-                  folder: folder,
-                  onLongPress: () => _showFolderOptions(context, folder),
+            DashboardStatsCard(provider: vocabSetProvider),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+              child: DifficultWordsBanner(provider: vocabSetProvider),
+            ),
+            const DashboardActionButtons(),
+            DashboardRecentSets(provider: vocabSetProvider),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+              child: Text(
+                l10n.myCollectionsHeader,
+                style: const TextStyle(
+                  color: AppTheme.textDim,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.2,
+                  fontSize: 13,
                 ),
               ),
             ),
-            if (uncategorizedSets.isNotEmpty)
+            if (folders.isEmpty && uncategorizedSets.isEmpty)
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: FolderCard(
-                  folder: FolderModel(
-                    id: 'uncategorized',
-                    title: l10n.noFolder,
-                    createdAt: DateTime.now(),
+                padding: const EdgeInsets.all(32.0),
+                child: Center(
+                  child: Text(
+                    l10n.noCollections,
+                    style: const TextStyle(color: AppTheme.textDim),
+                  ),
+                ),
+              )
+            else ...[
+              ...folders.map(
+                (folder) => Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: FolderCard(
+                    folder: folder,
+                    onLongPress: () => _showFolderOptions(context, folder),
                   ),
                 ),
               ),
+              if (uncategorizedSets.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: FolderCard(
+                    folder: FolderModel(
+                      id: 'uncategorized',
+                      title: l10n.noFolder,
+                      createdAt: DateTime.now(),
+                    ),
+                  ),
+                ),
+            ],
           ],
         ],
       ),

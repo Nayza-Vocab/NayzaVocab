@@ -22,9 +22,17 @@ class SettingsActionsHandler {
 
   static Future<void> handleScheduleReminder(BuildContext context, SettingsProvider provider) async {
     final l10n = AppLocalizations.of(context)!;
+    final savedStr = provider.getReminderTimeStr();
+    TimeOfDay initial = const TimeOfDay(hour: 10, minute: 0);
+    if (savedStr != null && savedStr.contains(':')) {
+      final parts = savedStr.split(':');
+      final h = int.tryParse(parts[0]);
+      final m = int.tryParse(parts[1]);
+      if (h != null && m != null) initial = TimeOfDay(hour: h, minute: m);
+    }
     final TimeOfDay? picked = await showTimePicker(
       context: context,
-      initialTime: const TimeOfDay(hour: 10, minute: 0),
+      initialTime: initial,
       builder: (context, child) => Theme(
         data: AppTheme.darkTheme.copyWith(
           colorScheme: const ColorScheme.dark(
